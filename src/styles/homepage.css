@@ -727,3 +727,32 @@
     gap: 0.75rem;
   }
 }
+/* Intrinsic wrapping also supports enlarged text without clipping numeric claims or footer links. */
+.footer-identity {
+  flex-wrap: wrap;
+}
+@media (max-width: 47.999rem) {
+  .statistic,
+  .statistic:nth-child(2),
+  .statistic:nth-child(3) {
+    flex-wrap: wrap;
+  }
+  .statistic bdi {
+    font-size: clamp(3rem, 18vw, 5rem);
+  }
+}
+.published-statistics {
+  container-type: inline-size;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+@container (max-width: 36rem) {
+  .statistic:nth-child(2),
+  .statistic:nth-child(3) {
+    padding-block-start: 0;
+  }
+}
+@media (max-width: 69.999rem) {
+  .company-editorial {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+}

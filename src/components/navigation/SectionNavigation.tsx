@@ -41,6 +41,9 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
     const measure = () => schedule(true);
     const resize = new ResizeObserver(measure);
     targets.forEach((target) => resize.observe(target));
+    const header = document.querySelector('.global-header');
+    if (header) resize.observe(header);
+    if (disclosure.current) resize.observe(disclosure.current);
     const outside = (event: PointerEvent) => {
       if (
         event.target instanceof Node &&

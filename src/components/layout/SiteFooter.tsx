@@ -53,14 +53,14 @@ export function SiteFooter() {
               {company.contacts.office.city} — {company.contacts.office.description}
             </ExternalLink>
           </address>
-          <div className="footer-social" aria-label="حسابات التواصل الاجتماعي">
+          <nav className="footer-social" aria-label="حسابات التواصل الاجتماعي">
             <ExternalLink href={company.contacts.social.x}>
               <span lang="en">X</span>
             </ExternalLink>
             <ExternalLink href={company.contacts.social.tiktok}>
               <span lang="en">TikTok</span>
             </ExternalLink>
-          </div>
+          </nav>
         </div>
       </div>
       <div className="opening-colophon footer-colophon">

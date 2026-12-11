@@ -250,7 +250,10 @@ export async function mountSculpture(
     controls.active = visible && !document.hidden && !closed;
     if (store) {
       store.getState().setFrameloop(controls.active ? 'demand' : 'never');
-      if (controls.active) store.getState().invalidate();
+      if (controls.active) {
+        scroll();
+        store.getState().invalidate();
+      }
     }
   };
   const fail = () => {
@@ -283,6 +286,7 @@ export async function mountSculpture(
     wake();
   };
   const scroll = () => {
+    if (!controls.active) return;
     const hero = stage.closest('.hero-opening') ?? stage;
     const rect = hero.getBoundingClientRect();
     controls.scroll = Math.max(0, Math.min(1, -rect.top / rect.height));

@@ -1,7 +1,10 @@
 import { chromium, expect } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
 import { mkdir, writeFile } from 'node:fs/promises';
-await mkdir('artifacts/phase04', { recursive: true });
+const phase = process.env.MEASURE_PHASE ?? 'phase04';
+if (!/^phase[0-9]{2}$/.test(phase)) throw new Error('Invalid local evidence phase.');
+const directory = `artifacts/${phase}`;
+await mkdir(directory, { recursive: true });
 const browser = await chromium.launch();
 const results = [];
 for (const [width, height] of [
@@ -131,4 +134,4 @@ for (const [width, height] of [
   await context.close();
 }
 await browser.close();
-await writeFile('artifacts/phase04/performance.json', JSON.stringify(results, null, 2));
+await writeFile(`${directory}/performance.json`, JSON.stringify(results, null, 2));

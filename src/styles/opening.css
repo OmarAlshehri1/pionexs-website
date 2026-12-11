@@ -302,10 +302,6 @@ html:has(.home-opening) {
   padding-block-start: 1rem;
   font-size: 0.75rem;
 }
-.opening-colophon > div {
-  display: flex;
-  gap: 1.5rem;
-}
 .opening-colophon a {
   display: inline-flex;
   align-items: center;
@@ -551,9 +547,6 @@ html:has(.home-opening) {
     font-size: 0.9375rem;
   }
 
-  .contact-number {
-    grid-column: 1;
-  }
   .contact-number {
     min-inline-size: 0;
     max-inline-size: 100%;
