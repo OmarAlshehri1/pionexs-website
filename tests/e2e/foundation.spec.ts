@@ -39,12 +39,9 @@ test('semantic Arabic-first preview has no runtime or console errors', async ({ 
   await expect(page.getByRole('main')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.locator('canvas')).toHaveCount(0);
-  await expect(page.locator('nav')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'التنقل الرئيسي', exact: true })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'أقسام الصفحة', exact: true })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeVisible();
-  await expect(page.locator('[lang="en"]').filter({ hasText: 'PIONEERS law' })).toHaveAttribute(
-    'dir',
-    'ltr',
-  );
   expect(errors).toEqual([]);
 });
 
@@ -87,8 +84,13 @@ test('short landscape and 200% text remain within the viewport', async ({ page }
     '32px',
   );
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.setViewportSize({ width: 320, height: 800 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 1000 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `200% text at ${width}px`,
+    ).toBe(true);
+  }
 });
 
 test('essential identity remains server-rendered with JavaScript disabled', async ({
@@ -101,9 +103,9 @@ test('essential identity remains server-rendered with JavaScript disabled', asyn
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByAltText('رمز رواد القانون والصحة')).toBeVisible();
-  await expect(
-    page.getByText('بتكاتف هامات قانونية وطبية متخصصة نفتخر بتقديم الخدمات القانونية لكم.'),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'بتكاتف هامات قانونية وطبية متخصصة نفتخر بتقديم الخدمات القانونية لكم.',
+  );
   await context.close();
 });
 

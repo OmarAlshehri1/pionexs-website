@@ -6,6 +6,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 export function MobileMenu({ children }: { children: ReactNode }) {
   const details = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
+  const focusWithin = useRef(false);
 
   useEffect(() => {
     const menu = details.current;
@@ -22,15 +23,20 @@ export function MobileMenu({ children }: { children: ReactNode }) {
       }
     };
     const pointerdown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) close();
+      if (event.target instanceof Node && !menu.contains(event.target)) {
+        focusWithin.current = false;
+        close();
+      }
     };
     const media = matchMedia('(min-width: 70rem)');
     const resize = () => {
       if (media.matches) {
-        const hadFocus = menu.contains(document.activeElement);
+        // CSS may hide the disclosure and clear activeElement before this callback runs.
+        const hadFocus = focusWithin.current || menu.contains(document.activeElement);
         close();
         if (hadFocus)
           menu.closest('header')?.querySelector<HTMLAnchorElement>('.header-brand')?.focus();
+        focusWithin.current = false;
       }
     };
     document.addEventListener('keydown', keydown);
@@ -47,12 +53,17 @@ export function MobileMenu({ children }: { children: ReactNode }) {
     <details
       className="mobile-menu"
       ref={details}
+      onFocus={() => {
+        focusWithin.current = true;
+      }}
       onBlur={(event) => {
         if (
           event.relatedTarget instanceof Node &&
           !event.currentTarget.contains(event.relatedTarget)
-        )
+        ) {
+          focusWithin.current = false;
           event.currentTarget.open = false;
+        }
       }}
     >
       <summary ref={summary} aria-label="القائمة الرئيسية" aria-controls="mobile-global-navigation">

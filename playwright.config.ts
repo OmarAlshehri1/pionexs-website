@@ -6,12 +6,24 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './tests/e2e',
-  testMatch: development ? 'development.spec.ts' : 'foundation.spec.ts',
+  testMatch: development ? 'development.spec.ts' : ['foundation.spec.ts', 'opening.spec.ts'],
   fullyParallel: true,
+  outputDir: development ? 'test-results/development' : 'test-results/production',
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : 3,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [
+    ['list'],
+    [
+      'html',
+      {
+        open: 'never',
+        outputFolder: development
+          ? 'playwright-report/development'
+          : 'playwright-report/production',
+      },
+    ],
+  ],
   use: { baseURL, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

@@ -22,6 +22,7 @@ test('local-only typography specimen renders loaded Arabic/English fonts', async
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('رواد القانون والصحة');
   await expect(page.getByRole('heading', { name: 'PIONEERS law & healthcare' })).toBeVisible();
+  await expect(page.locator('[lang="en"]')).toHaveAttribute('dir', 'ltr');
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const results = await new AxeBuilder({ page })
