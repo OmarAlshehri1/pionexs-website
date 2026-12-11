@@ -22,6 +22,15 @@ export interface PageSection {
   readonly label: string;
 }
 
+export interface HomeCopy {
+  readonly hero: string;
+  readonly about: string;
+  readonly values: readonly string[];
+  readonly whyChoose: string;
+  readonly closing: string;
+  readonly process: readonly { readonly title: string; readonly description: string }[];
+}
+
 export function defineSections<T extends readonly PageSection[]>(sections: T): T {
   const ids = new Set<string>();
   for (const { id, label } of sections) {
