@@ -38,7 +38,9 @@ test('semantic Arabic-first preview has no runtime or console errors', async ({ 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByRole('main')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('canvas')).toHaveCount(1);
+  await expect(page.locator('canvas')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.brand-symbol')).toHaveAttribute('alt', 'رمز رواد القانون والصحة');
   await expect(page.getByRole('navigation', { name: 'التنقل الرئيسي', exact: true })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'أقسام الصفحة', exact: true })).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeVisible();

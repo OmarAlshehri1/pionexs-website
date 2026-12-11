@@ -6,7 +6,9 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './tests/e2e',
-  testMatch: development ? 'development.spec.ts' : ['foundation.spec.ts', 'opening.spec.ts'],
+  testMatch: development
+    ? 'development.spec.ts'
+    : ['foundation.spec.ts', 'opening.spec.ts', 'sculpture.spec.ts'],
   fullyParallel: true,
   outputDir: development ? 'test-results/development' : 'test-results/production',
   forbidOnly: !!process.env.CI,
