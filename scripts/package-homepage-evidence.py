@@ -16,7 +16,8 @@ directory = root / "artifacts" / phase / "final"
 manifest = json.loads((directory / "manifest.json").read_text())
 images = [item["name"] for item in manifest["files"]]
 recordings = [item["name"] for item in manifest["recordings"]]
-required = ["index.html", "README.txt", "manifest.json", *images, *recordings]
+documents = [item["name"] for item in manifest.get("documents", [])]
+required = ["index.html", "README.txt", "manifest.json", *images, *recordings, *documents]
 if len(required) != len(set(required)):
     raise ValueError("Visual evidence manifest contains duplicate paths.")
 for name in required:
@@ -48,13 +49,19 @@ gallery.feed((directory / "index.html").read_text())
 if sorted(gallery.images) != sorted(images) or sorted(gallery.videos) != sorted(recordings):
     raise ValueError("Gallery and manifest media do not match.")
 for recording in manifest["recordings"]:
+    if recording.get("errors"):
+        raise ValueError("Walkthrough recorded runtime errors.")
     if recording.get("kind") == "concept":
         continue
-    samples = recording["samples"]
-    if samples[0] != 0 or any(b - a > recording["viewport"] + 1 for a, b in zip(samples, samples[1:])):
-        raise ValueError("Walkthrough samples do not cover the page continuously.")
-    if recording["endY"] + recording["viewport"] < recording["pageHeight"] - 2:
-        raise ValueError("Walkthrough does not reach the complete footer.")
+    segments = recording.get("segments", [recording])
+    if recording.get("kind") == "site-tour" and {segment["page"] for segment in segments} != {"home", "about", "services", "contact", "terms", "privacy"}:
+        raise ValueError("Site tour does not cover all six pages.")
+    for segment in segments:
+        samples = segment["samples"]
+        if samples[0] != 0 or any(b - a > segment["viewport"] + 1 or b < a for a, b in zip(samples, samples[1:])):
+            raise ValueError("Walkthrough samples do not cover the page continuously.")
+        if segment["endY"] + segment["viewport"] < segment["pageHeight"] - 2:
+            raise ValueError("Walkthrough does not reach the complete footer.")
 
 archive = directory.parent / f"pionexs-{phase}-visual-review.zip"
 with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=6) as bundle:

@@ -3,10 +3,11 @@
   "status": "draft",
   "productionConfirmationRequired": true,
   "reviewNotes": [
-    "All translations require owner approval; legal translations also require specialist review and are not approved legal documents.",
+    "Company prose and legal translations require owner approval; legal translations also require specialist review and are not approved legal documents. The previously approved English display name and VelonWeb credit retain their approval, without enabling an English locale.",
     "Partner names remain in Arabic pending owner-approved transliteration. Published qualifications, experience periods and conference counts remain unsubstantiated.",
     "British Institute identity, unusual service categorization, legal identity names, cookies, automatic login, comments, payments and advertising provisions require owner/legal review.",
-    "Street rendering and office/map consistency require owner review."
+    "Street rendering and office/map consistency require owner review.",
+    "Confirm translations of باحث مشارك and المحاسبة القانونية with the owner; preserve the strength of published assurance statements rather than silently recasting them as independently verified guarantees."
   ],
   "about": {
     "lead": "As a law firm in Taif, we offer an overview of our legal and medical expertise and our approach to serving clients to the highest professional standards.",
@@ -18,7 +19,7 @@
       {
         "name": "Dr. عبد السلام عبدالله الشهري",
         "role": "Founding partner",
-        "bio": "A family-medicine consultant holding Arab Board certification and a fellowship of the Saudi Commission for Health Specialties. An associate researcher at the University of Liverpool School of Medicine and former deputy director of medical affairs at the Armed Forces Hospitals in Taif. He has held administrative positions including assistant director of health affairs for planning and transformation, and medical director at several private hospitals. Founder of postgraduate family and community medicine programs in Taif and a member of the Saudi Commission’s scientific council for family medicine. He also participates in scientific and legal committees and has presented research papers at more than 50 international conferences in medical and legal fields."
+        "bio": "A family-medicine consultant holding Arab Board certification and a fellowship of the Saudi Commission for Health Specialties. A participating researcher at the University of Liverpool School of Medicine and former deputy director of medical affairs at the Armed Forces Hospitals in Taif. He has held administrative positions including assistant director of health affairs for planning and transformation, and medical director at several private hospitals. Founder of postgraduate family and community medicine programs in Taif and a member of the Saudi Commission’s scientific council for family medicine. He also participates in scientific and legal committees and has presented research papers at more than 50 international conferences in medical and legal fields."
       },
       {
         "name": "Lawyer ابرار عبد السلام الشهري",
@@ -26,8 +27,8 @@
         "bio": "A lawyer and legal consultant specializing in health law, with a master’s degree in health law from Taif University. She has more than seven years of experience in litigation before various courts and judicial authorities, with particular expertise in administrative and medical-error cases. She has provided legal advice to healthcare establishments and companies, is an accredited trainer with the British Institute, and has participated in preparing legal research and scholarly papers."
       }
     ],
-    "team": "A team is formed for each case so that it can be examined from every perspective with combined expertise, seeking complete client satisfaction and successful delivery of the agreed work according to the planned approach. At PIONEERS law & healthcare, we take pride in our teams of lawyers, legal consultants, notaries and arbitrators, alongside consultant physicians in different medical specialties who assist with medical-error cases.",
-    "alliances": "We continually seek integration and work comprehensively with medical, economic, legal and accounting expertise through strategic alliances, distinctive partnerships and cooperation with experts in fields related to the profession. Our alliances apply high standards in medicine, forensic accounting, company and estate liquidation, real-estate and business valuation, and wealth and property management, providing clients with a distinctive chain of strategic support through these specialized alliances."
+    "team": "A team is formed for each case so that it can be examined from every perspective with combined expertise, to ensure complete client satisfaction and successful performance of the work agreed with the client, in accordance with the planned approach. At PIONEERS law & healthcare, we take pride in our teams of lawyers, legal consultants, notaries and arbitrators, alongside consultant physicians in different medical specialties who assist with medical-error cases.",
+    "alliances": "We continually seek integration and work comprehensively with medical, economic, legal and accounting expertise through strategic alliances, distinctive partnerships and cooperation with experts in fields related to the profession. Our alliances apply high standards in medicine, legal accounting, company and estate liquidation, real-estate and business valuation, and wealth and property management, providing clients with a distinctive chain of strategic support through these specialized alliances."
   },
   "legal": {
     "terms": {

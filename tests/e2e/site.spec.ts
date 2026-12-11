@@ -240,3 +240,39 @@ test('zoom-equivalent 200% desktop layout and branded 404 recovery', async ({
   await expect(page.locator('.desktop-global-navigation [aria-current]')).toHaveCount(0);
   await context.close();
 });
+
+test('every page remains navigable at short laptop, landscape mobile and both tablet orientations', async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const id of pages)
+    for (const [width, height] of [
+      [1280, 720],
+      [844, 390],
+      [1024, 768],
+      [768, 1024],
+    ]) {
+      await page.setViewportSize({ width: width!, height: height! });
+      await page.goto(routes[id].ar);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width! + 1,
+      );
+      if (width! < 1120) {
+        await page.locator('.mobile-menu>summary').click();
+        await page.locator('.mobile-menu-panel a').last().focus();
+        await expect(page.locator('.mobile-menu-panel a').last()).toBeInViewport({ ratio: 0.8 });
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.mobile-menu>summary')).toBeFocused();
+        await page.locator('.mobile-section-disclosure>summary').click();
+        const last = page.locator('.mobile-section-disclosure a').last();
+        await last.focus();
+        await expect(last).toBeInViewport({ ratio: 0.8 });
+        await page.keyboard.press('Escape');
+      } else {
+        const last = page.locator('.section-rail a').last();
+        await last.focus();
+        await expect(last).toBeInViewport({ ratio: 0.8 });
+      }
+    }
+});

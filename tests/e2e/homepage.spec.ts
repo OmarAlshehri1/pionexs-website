@@ -138,10 +138,17 @@ test('practice links retain verified destinations and hover/focus do not reflow 
     const entry = entries.nth(index);
     await expect(entry).toHaveAttribute('href', `/services/#${practiceAreas.value[index]!.id}`);
     await entry.scrollIntoViewIfNeeded();
-    const before = await entry.boundingBox();
+    // WebKit may round viewport auto-scroll while positioning the pointer.
+    // Document coordinates still detect actual row movement/reflow.
+    const documentBox = () =>
+      entry.evaluate((el) => {
+        const { x, y, width, height } = el.getBoundingClientRect();
+        return { x: x + scrollX, y: y + scrollY, width, height };
+      });
+    const before = await documentBox();
     await entry.hover();
     await page.waitForTimeout(190);
-    expect(await entry.boundingBox()).toEqual(before);
+    expect(await documentBox()).toEqual(before);
     await expect(entry).toHaveCSS('color', 'rgb(34, 77, 61)');
     expect(await entry.evaluate((el) => getComputedStyle(el, '::before').backgroundColor)).toBe(
       'rgb(227, 199, 167)',
