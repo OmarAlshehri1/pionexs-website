@@ -43,3 +43,7 @@ The owner approved local production-foundation work and explicitly deferred unre
 ## Phase 03 authorization and delivery
 
 The owner explicitly accepted Phase 02 and authorized the premium header, section navigation and hero. That authorization supersedes the historical Phase 02 gate above. Implemented locally: original source-backed Arabic opening, physical left desktop rail, monumental right static symbol, native mobile menu and restrained CSS entrances. No final Three.js scene, remaining homepage sections, secondary pages or English release. Phase 03 is ready for visual review; Phase 04 requires explicit approval. See [review](PHASE_03_REVIEW.md) and [progress](PROGRESS.md).
+
+## Phase 06 authorization and delivery
+
+Owner accepted Phase 05 and authorized cinematic homepage motion, two recorded choreography concepts, premium section/navigation interactions, dedicated mobile motion, profiling and a shareable gallery/ZIP. Implemented locally with native effects and a single deferred demand-rendered scene; no new dependency or verified-content change. All 23 preceding commits are preserved. Actual results, five review passes, limits and remaining production gates are in [PHASE_06_REVIEW.md](PHASE_06_REVIEW.md). Stop before Phase 07 for explicit owner visual approval; secondary pages/publication/push/deploy/WordPress/DNS remain outside this phase.

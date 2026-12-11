@@ -118,26 +118,59 @@ test('process rules progress sequentially and reveal effects do not replay on re
   ).toBe(0);
 });
 
-test('mobile uses shorter effects, secure credit and touch feedback without moving row geometry', async ({
-  page,
+test('mobile uses shorter effects, secure credit and native touch without moving row geometry', async ({
+  browser,
+  baseURL,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  const context = await browser.newContext({
+    baseURL: baseURL!,
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+  });
+  const page = await context.newPage();
   await page.goto('/#practice');
   const row = page.locator('.practice-entry').first();
   await row.scrollIntoViewIfNeeded();
   const box = await row.boundingBox();
-  await row.dispatchEvent('pointerdown', { pointerType: 'touch' });
-  await row.dispatchEvent('pointerup', { pointerType: 'touch' });
-  expect(await row.boundingBox()).toEqual(box);
   await expect(row).toHaveAttribute('href', 'https://pionexs.com/services/');
   expect(
     await page
       .locator('.home-opening')
       .evaluate((el) => getComputedStyle(el).getPropertyValue('--duration-editorial').trim()),
   ).toMatch(/^(430ms|\.43s|0\.43s)$/);
+  type Rect = { x: number; y: number; width: number; height: number };
+  let touchBox: Rect | undefined;
+  await page.exposeFunction('observeNativeTouch', (rect: Rect) => {
+    touchBox = rect;
+  });
+  await row.evaluate((el) =>
+    el.addEventListener(
+      'touchstart',
+      () => {
+        const { x, y, width, height } = el.getBoundingClientRect();
+        void (
+          window as Window & { observeNativeTouch?: (rect: unknown) => Promise<void> }
+        ).observeNativeTouch?.({ x, y, width, height });
+      },
+      { once: true },
+    ),
+  );
+  // Keep this destination check local; no request is sent to the existing service site.
+  await context.route('https://pionexs.com/services/', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: '<title>Test destination</title>',
+    }),
+  );
+  await row.tap();
+  await expect(page).toHaveURL('https://pionexs.com/services/');
+  for (const axis of ['x', 'y', 'width', 'height'] as const)
+    expect(touchBox?.[axis]).toBeCloseTo(box![axis], 3);
   await page.goto('/#contact');
   await expect(page.locator('.mobile-current-number')).toHaveText('06 / 06');
   await expect(page.locator('.footer-credit a')).toHaveAttribute('rel', 'noopener noreferrer');
+  await context.close();
 });
 
 test('motion review tools are unavailable in the production build', async ({ page }) => {

@@ -1,4 +1,35 @@
-# Project progress — Phase 05 complete for visual review
+# Project progress — Phase 06 complete for visual review
+
+Updated: **11 December 2026, Asia/Riyadh**. Owner accepted Phase 05 and authorized Phase 06. **Motion/choreography is implemented and locally validated. Stop before Phase 07 for explicit owner visual approval.** All original 23 commits remain; four coherent Phase 06 increments make **27 total** after the final documentation handoff. Working evidence is local; nothing pushed or deployed.
+
+## Current delivery
+
+Central native effects, one shared event-driven scroll scheduler, coordinated short opening, whole-phrase editorial/value/figure accents, sand practice-row feedback with keyboard/touch equivalence, reversible process numbering/rules and rail/mobile page progress. The selected threshold concept uses one stationary deferred canvas and bounded rotation/scale/position; desktop has a 180px drawing extension/off-axis framing preserving resting projection, mobile none. Original geometry/champagne material/lights/content/fonts remain. No pinning, scroll hijacking or mandatory loader. Compact mobile footer retains every verified link and approved VelonWeb credit.
+
+Five actual rendered review passes compare two choreography concepts, panel continuity, services/statistics/process, mobile/tablet and final timing/safety/profile. Full report: [PHASE_06_REVIEW.md](PHASE_06_REVIEW.md).
+
+- Local production-mode preview: <http://127.0.0.1:3100/>.
+- Gallery: `artifacts/phase06/final/index.html` — 52 screenshots and four actual recordings.
+- Full desktop/mobile slow walkthroughs: **61.80s / 61.88s**; concept comparisons **20.08s each**. Includes loading, complete forward scroll/pauses/footer, reverse scroll, navigation and interactions.
+- ZIP: `artifacts/phase06/pionexs-phase06-visual-review.zip` — **59 files, 54,099,180 bytes / 51.59 MiB**. CRC/source-byte/gallery-reference/continuous-coverage checks pass.
+- SHA-256: `fa75824b6aeb6903c1a072d2c65eab021f27a1af1db14031749081b1208c3466`. No restricted originals/reference captures/source code in the archive; generated evidence remains ignored.
+
+## Executed validation and measurements
+
+Strict TypeScript/ESLint/Prettier, **29 unit/component tests in eight files**, reviewed asset/font/SVG integrity, production build, **147 production browser checks** (**49 each** Chromium/Firefox/WebKit) and **six development checks** pass. No retries/skips in final production run. Audit: **zero vulnerabilities**. Existing nine widths/200% text, CSP/nonces/parser injection/headers/noindex/404s, no-JS content, contact/footer/service destinations, keyboard/menus/anchors/history, fallback and GPU lifecycle coverage retained. Motion cases include reverse progress, live reduced preferences, throwing animation APIs and a queued-callback-after-unmount regression. Tested axe states report zero violations; no full conformance claim.
+
+No dependency/package-lock change. Initial JS **144,823 gzip-equivalent bytes** (+1,657 vs Phase 05), deferred graphics **208,171** (+254), CSS **10,194** (+928). Fonts unchanged; decoded image-body observations add 4,320 bytes for an additional cached use of the existing SVG echo. Software SwiftShader: unchanged 20,164/9,796 triangles and nine calls, zero settled/offscreen additional frames, zero running effects/static scene after reduced motion. CDP profiles cover ~10s forward/reverse scrolling; measured costs and cold shader tasks remain explicit in [PERFORMANCE.md](PERFORMANCE.md). No physical GPU/mobile/field-CWV claim.
+
+## Local history and remaining gate
+
+- `170f435` — feat: orchestrate cinematic homepage motion and sculpture passage
+- `f5e05c8` — fix: reject motion callbacks delivered after cleanup
+- `789862a` — test: validate cinematic motion and package review evidence
+- Final review/native-touch handoff — generated hash in git log.
+
+Await explicit owner visual approval before Phase 07. Physical iOS/Android/GPU/battery/thermal, manual assistive technology/forced colors/native Arabic review, Lighthouse and field CWV remain unmeasured. Existing font/translation/contact/legal/claim/asset and retained-page/media migration production gates remain. No secondary pages, English publication, push/deployment, WordPress or DNS write.
+
+# Historical Phase 05 progress
 
 Updated: **11 December 2026, Asia/Riyadh**. Owner accepted Phase 04 and explicitly authorized Phase 05. **The complete homepage is implemented and locally validated. Stop before Phase 06 for explicit owner visual approval.** All 19 preceding commits are preserved; four coherent Phase 05 increments make 23 total after the final documentation commit. Nothing was pushed or deployed.
 
@@ -191,6 +222,6 @@ Owner accepted Phase 04 and authorized Phase 05; the 19 earlier commits remain i
 
 Three rendered review stages now include desktop section/whole-page rhythm, actual open-ledger vs native accordion study, and mobile/tablet/enlarged-text layouts. After correcting intrinsic reflow and two test selectors, **129 production-browser tests pass**, 43 each Chromium/Firefox/WebKit; **6 development-browser tests pass**. Strict check, **26 unit/component tests**, asset integrity and production build pass. Normal/unavailable/no-JS graphics, original-source content, six anchor groups, rapid scrolling/history, keyboard/native menus, service hover/focus geometry, footer credit/contact, all nine normal/enlarged widths, axe, security and SEO regressions are covered. Final production visual consistency review, complete gallery/videos/ZIP and isolated payload measurements remain in progress.
 
-## Phase 06 implementation checkpoint
+## Historical Phase 06 implementation checkpoint
 
 Owner accepted Phase 05 and authorized Phase 06, preserving the 23-commit baseline. Central native motion effects/shared scroll scheduler, reversible single-scene choreography, section/value/figure accents, directional practice feedback, progressive process rules and persistent page progress are implemented. First two rendered review passes compare actual threshold/recession recordings and full-page sections. Strict checks, 28 unit/component tests, asset integrity and production build pass; expanded production browser run, mobile/polish review, final evidence/profile and gate documentation remain in progress. No completion or physical-device performance claim.

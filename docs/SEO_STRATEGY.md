@@ -62,3 +62,7 @@ The root now has truthful source-backed company/service opening metadata via hom
 ## Phase 05 implemented evidence — 11 December 2026
 
 The complete homepage now exposes all original Arabic sections/footer through server HTML with one H1 and semantic section headings. No English draft import, invented schema, canonical migration or extra sitemap URL. Preview noindex/nofollow, empty sitemap, robots and real 404/development-specimen guards pass production tests. Legacy secondary/legal links retain exact existing destinations. Homepage completion alone does not satisfy production preservation of all six live pages/media.
+
+## Phase 06 implemented evidence — 11 December 2026
+
+Motion enhances complete server HTML; one H1, semantic Arabic sections, exact published figures/descriptions/contact/footer destinations remain. No character-split Arabic, hidden counter values, fake schema, English publication, canonical/redirect migration or new sitemap URL. Native fragment links/history, preview noindex, empty sitemap and genuine 404s pass production checks, including the new guarded motion tool. Secondary pages/media still require complete preservation under an approved production plan.

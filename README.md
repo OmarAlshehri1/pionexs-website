@@ -1,6 +1,6 @@
 # Pionexs — PIONEERS law & healthcare
 
-Arabic-first foundation for **رواد القانون والصحة**. **Phase 05 is implemented and locally validated; awaiting owner visual approval before Phase 06.** The complete sourced Arabic homepage includes the editorial opening, approved original-symbol sculpture/SVG alternative, about/values, rationale/statistics, six practices, four process stages, contact and full footer. This local preview does not replace the six-page live website.
+Arabic-first foundation for **رواد القانون والصحة**. **Phase 06 is implemented and locally validated; awaiting owner visual approval before Phase 07.** The complete sourced Arabic homepage now adds coordinated editorial motion, reversible navigation/process progress and one scroll-choreographed sculpture. It includes the editorial opening, approved original-symbol sculpture/SVG alternative, about/values, rationale/statistics, six practices, four process stages, contact and full footer. This local preview does not replace the six-page live website.
 
 ## Run locally
 
@@ -44,6 +44,7 @@ src/app/                 Arabic document/complete homepage, dev specimen, 404, r
 src/components/          global header, native mobile menu, section index, brand images, skip link
 src/sections/home/       source-backed hero, about, rationale, practices, process and contact
 src/features/            server SVG presentation, lazy Three/Fiber scene and adaptive rendering
+src/motion/              native effects, shared scroll scheduler and bounded scene choreography
 src/config/              environment, route/navigation and locale publication contracts
 src/content/             source-linked Arabic data, company contacts, unapproved English drafts
 src/lib/                 URL safety, security headers/CSP, metadata and JSON-LD utilities
@@ -60,21 +61,22 @@ The header, all homepage content and footer are server-rendered. Native menu enh
 
 ## Design and evidence
 
-See the [Phase 05 review](docs/PHASE_05_REVIEW.md) for the complete content inventory, four creative review passes, validation, measurements and limits. Open `artifacts/phase05/final/index.html` for 57 screenshots and two complete walkthroughs, or share `artifacts/phase05/pionexs-phase05-visual-review.zip` (19.77 MiB). Regenerate against the built port-3100 server:
+See the [Phase 06 review](docs/PHASE_06_REVIEW.md) for motion architecture, two choreography concepts, five review passes, profiling/measurements and limitations. Open `artifacts/phase06/final/index.html` for 52 screenshots, two slow full-page walkthroughs and two concept comparisons, or share `artifacts/phase06/pionexs-phase06-visual-review.zip`.
 
 ```sh
-./scripts/npm.sh exec -- node scripts/capture-homepage.mjs
-MEASURE_PHASE=phase05 ./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs
-python3 scripts/package-homepage-evidence.py
+./scripts/npm.sh exec -- node scripts/capture-motion.mjs
+MEASURE_PHASE=phase06 ./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs
+./scripts/npm.sh exec -- node scripts/profile-motion.mjs
+EVIDENCE_PHASE=phase06 python3 scripts/package-homepage-evidence.py
 ```
 
-The [Phase 04 review](docs/PHASE_04_REVIEW.md) remains the accepted sculpture/geometry/material record; its artifacts are preserved separately.
+Concept capture also needs the local development server on port 3000. Run profiling without simultaneous tests/captures. The [Phase 05 content review](docs/PHASE_05_REVIEW.md) and [Phase 04 sculpture review](docs/PHASE_04_REVIEW.md) remain accepted historical records; earlier artifacts are preserved separately. No new dependency; native effects retain the enforced CSP and complete server HTML.
 
 Official colors: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed interim **Tajawal** Arabic and **Manrope** English are self-hosted (SIL OFL 1.1); Shamel rights remain pending. The isolated symbol uses four original filled vector paths, not a traced replacement. The expanded lockup preserves the supplied raster proportions; a final expanded vector export remains a production-quality asset gate.
 
 Sources: [existing website](https://pionexs.com/), authorized original identity assets, [creative reference](https://grlicalaw.com/). Statistics/services remain unchanged in local records and flagged for production confirmation. English drafts are not imported by routes/components or published.
 
-Phase 05 passed strict `check` (26 unit/component tests), production build, **129 production browser tests** (43 per engine) and **six development tests**. Audit: zero vulnerabilities. All nine approved widths and 200% text reflow are covered. Full-page smoke checks found no console errors/CSP violations in Chromium, Firefox or WebKit. Production CSP and preview noindex remain enforced. No dependencies were added. Software-rendered payload observations are documented; physical-device, manual assistive-technology and field-CWV validation remain outstanding.
+Phase 06 passed strict `check` (29 unit/component tests), production build, **147 production browser tests** (49 per engine) and **six development tests**. Audit: zero vulnerabilities. All nine approved widths and 200% text reflow are covered. Normal browser checks found no console errors/CSP violations in Chromium, Firefox or WebKit; motion-specific tests include live preferences, animation failure, reverse progress and guarded reviews. Production CSP and preview noindex remain enforced. No dependencies were added. Software-rendered payload observations are documented; physical-device, manual assistive-technology and field-CWV validation remain outstanding.
 
 See [progress](docs/PROGRESS.md) for current results and limits. Generated evidence and browser reports remain ignored; original private assets and reference captures are excluded from Git.
 

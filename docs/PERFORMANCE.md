@@ -90,3 +90,32 @@ Reproduce with `./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs` aga
 Final isolated cold loopback observations at 1440×1000 and 390×844: initial JS 143,166 gzip-equivalent bytes / 474,298 decoded (+333 gzip bytes vs Phase 04), deferred graphics 207,917 / 772,681 (+11 gzip bytes), CSS 9,266 gzip (+2,201). Fonts 95,544 decoded and images 82,428 decoded are unchanged. No new package, texture, model, HDR or font. Gzip equivalents are recompressed decoded response bodies, not deployment transfer claims.
 
 Chrome 160.0.8195.19 identifies ANGLE Vulkan SwiftShader software rendering. Desktop/mobile triangles 20,164 / 9,796; nine calls each; zero settled frames in 500ms. Mobile drawing buffer 350×331 reflects the tighter stage; desktop 482×720. Single-run geometry preparation 74.0/42.6ms and first ready frame 1036.5/1001.2ms are cold-JIT/host-sensitive observations, not a controlled hardware regression benchmark. Short observers recorded no layout-shift entries and SVG-image LCP entries at 68/56ms; no final CWV/INP/Lighthouse or hardware/battery/thermal claim. Navigation caches positions; inactive sculpture scroll callbacks avoid layout reads. Raw method/output: `artifacts/phase05/performance.json`, `performance-summary.txt`; reproduce using `MEASURE_PHASE=phase05 ./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs`. Phase 04 measurements are preserved. Full method/table/limitations: [PHASE_05_REVIEW.md](PHASE_05_REVIEW.md).
+
+## Phase 06 implemented measurements — 11 December 2026
+
+| Resource, same local method           | Phase 05  | Phase 06                   | Change                                                                       |
+| ------------------------------------- | --------- | -------------------------- | ---------------------------------------------------------------------------- |
+| Initial JS, gzip equivalent           | 143,166 B | **144,823 B / 141.43 KiB** | **+1,657 B**, shared scheduler/native effects                                |
+| Deferred graphics JS, gzip equivalent | 207,917 B | **208,171 B / 203.29 KiB** | **+254 B**, scene choreography/view framing                                  |
+| CSS, gzip equivalent                  | 9,266 B   | **10,194 B**               | **+928 B**, motion/interaction/responsive rules                              |
+| Fonts, decoded body total             | 95,544 B  | **95,544 B**               | Unchanged                                                                    |
+| Images, decoded body total            | 82,428 B  | **86,748 B**               | +4,320 B: another cached use of the existing symbol SVG for the process echo |
+
+Gzip equivalents recompress decoded response bodies; these are not deployment transfer claims. The additional SVG resource observation reports a 300-byte transfer/4,320-byte decoded body in this run, not a new image asset. Cold unthrottled loopback Chromium 160 identifies **ANGLE Vulkan SwiftShader software rendering**. Initial/deferred decoded scripts are 479,546/773,200 bytes. Desktop/mobile triangles remain 20,164/9,796, nine calls each. Drawing buffers: **482×900 desktop** (formerly 482×720; deliberate 25% height increase), **350×331 mobile** (unchanged). Settled 500ms windows record zero scene frames. Single-run desktop/mobile geometry preparation 60.2/39.2ms and first-ready marks 1034.5/997.5ms are cold host/JIT/shader observations, not controlled hardware benchmarks.
+
+CDP tracing and Performance metrics cover separate ~10s forward/reverse scroll windows after initialization:
+
+| Observed browser profile                                       | Desktop 1440×1000    | Mobile viewport 390×844 |
+| -------------------------------------------------------------- | -------------------- | ----------------------- |
+| Scroll sample duration                                         | 10006.1ms            | 10007.8ms               |
+| Main-thread script duration delta                              | 114.79ms             | 181.74ms                |
+| Layout duration delta / count                                  | 7.55ms / 34          | 9.28ms / 29             |
+| Style recalculation delta                                      | 90.42ms              | 124.63ms                |
+| rAF interval median / p95 / max                                | 16.7 / 33.3 / 33.4ms | 16.7 / 16.8 / 16.8ms    |
+| Observed long tasks overlapping scroll window                  | 0                    | 0                       |
+| Additional scene frames while offscreen / settled (600ms each) | 0 / 0                | 0 / 0                   |
+| Running effects after reduced motion / scene                   | 0 / static           | 0 / static              |
+
+Raw startup tasks include **1407ms desktop / 894ms mobile** during cold software-rendered graphics initialization, before these scroll windows. Any return-to-hero tasks remain visible in the raw long-task list. These costs are not folded into a claim of uniformly smooth rendering. CDP trace Paint totals were 32.28/12.39ms during the sampled window, not GPU timing. Product main content has zero style attributes in both profiles. Native animation/renderer/browser overhead varies with host scheduling. **No stable 60 FPS, physical-device/GPU/battery/thermal, Lighthouse or field Core Web Vitals compliance claim.** Raw records: `artifacts/phase06/performance.json`, `motion-profile.json`, `trace-1440.json`, `trace-390.json`.
+
+Profiling/measurement helpers and complete review: [PHASE_06_REVIEW.md](PHASE_06_REVIEW.md). Run them separately from tests/captures. No dependencies, fonts, texture/HDR/model or original-asset changes.

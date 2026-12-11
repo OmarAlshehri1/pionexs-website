@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Phase 05 accepted; Phase 06 explicitly authorized and in progress. Stop for owner visual approval before Phase 07.** Preserve all 23 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 06 implemented and locally validated; awaiting owner visual approval. Stop for owner visual approval before Phase 07.** Preserve all 23 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement only Phase 06 cinematic motion, single-scene scroll choreography, section transitions and premium interactions. Preserve verified content, original geometry and approved champagne material. Do not build secondary pages or proceed to Phase 07 without explicit approval.

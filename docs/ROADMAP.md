@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phases 01–03 accepted; Phase 04 accepted by owner visual review; Phase 05 implemented and locally validated; awaiting owner visual approval before Phase 06. Phase 06 remains gated.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phases 01–05 accepted; Phase 06 implemented and locally validated; stop for owner visual approval before Phase 07.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
@@ -50,7 +50,7 @@ Implemented locally on 11 December 2026. See PHASE_04_REVIEW.md: original topolo
 
 ## Phase 05 — Complete Homepage Sections
 
-Implemented and locally validated on 11 December 2026. See PHASE_05_REVIEW.md: complete sourced homepage/footer, six-group navigation, four rendered review passes, 26 unit/component tests, 129 production-browser tests, six development-browser tests, strict checks/build and a packaged 57-image/two-recording gallery. Stop before Phase 06 for explicit owner visual approval.
+Implemented and locally validated on 11 December 2026. See PHASE_05_REVIEW.md: complete sourced homepage/footer, six-group navigation, four rendered review passes, 26 unit/component tests, 129 production-browser tests, six development-browser tests, strict checks/build and a packaged 57-image/two-recording gallery. Accepted by the owner; Phase 06 subsequently authorized.
 
 - **Objectives/scope:** finish verified homepage introduction, values/rationale, approved published statistics, six practice families, four-step process and contact/footer composition.
 - **Dependencies:** accepted Phase 04; owner review of any unusual service wording/statistical claims or copy edits; approved licensed media if used.
@@ -62,9 +62,11 @@ Implemented and locally validated on 11 December 2026. See PHASE_05_REVIEW.md: c
 
 ## Phase 06 — Cinematic Motion & Interaction Refinement
 
+Implemented locally on 11 December 2026. See PHASE_06_REVIEW.md for native motion architecture, two recorded sculpture concepts, five rendered review passes, 29 unit/component and 147 production-browser checks, six development checks, build, actual software-browser profiling and packaged evidence. Await explicit owner visual approval before Phase 07.
+
 - **Objectives/scope:** refine continuous choreography and restrained reveals on an already functional homepage, without changing verified content.
 - **Dependencies:** accepted full homepage and scene; scoped timeline architecture and defined static/reduced-motion behavior.
-- **Deliverables:** coordinated GSAP/ScrollTrigger timelines, small hover/navigation transitions, scene pose continuity and documented motion tokens.
+- **Deliverables:** coordinated native animation effects (selected after GSAP/ScrollTrigger evaluation), small hover/navigation transitions, single-scene pose continuity and documented motion tokens.
 - **Acceptance:** no scroll hijacking, long mandatory loader or reading delays; reduced-motion static path; no orphaned timelines/listeners; readable text and focus unaffected by scene layering.
 - **Validation:** actual scroll/pointer/touch recordings, deterministic pose/visual checks, reduced motion, resize/navigation teardown, CPU/GPU profiles and console errors across available browsers.
 - **Git:** commit reviewed choreography changes with measured observations, not arbitrary “polish” history.
