@@ -1,0 +1,48 @@
+# Technical SEO audit and strategy
+
+Public audit: 11 December 2026; six primary HTML pages, robots and sitemap index, using Chrome and public extraction. No Search Console, analytics, rank tracking, search-volume research or field CWV access is claimed.
+
+## Observed baseline
+
+| URL | Published title | Canonical / language |
+| --- | --- | --- |
+| `/` | شركة محاماة في الطائف - مكتب رواد القانون والصحة للمحاماة | Self; Arabic document |
+| `/about/` | مكتب محاماة في الطائف – من نحن \| رواد القانون والصحة | Self; Arabic document |
+| `/services/` | خدمات قانونية في الطائف \| مكتب رواد القانون والصحة للمحاماة | Self; Arabic document |
+| `/contact/` | تواصل مع مكتب محاماة في الطائف - رواد القانون والصحة | Self; Arabic document |
+| `/1الشروط-والأحكام/` | الشروط والأحكام - Pioneers law and healthcare website | Encoded self; Arabic document |
+| `/1سياسة-الخصوصية/` | سياسة الخصوصية - Pioneers law and healthcare website | Encoded self; Arabic document |
+
+Descriptions exist on all six. Home/about/services/contact descriptions refer to Taif and the actual legal offering; legal-page descriptions are long excerpts of their policy content. Home description is: “مكتب رواد القانون والصحة شركة محاماة في الطائف يقدم خدمات قانونية تشمل القضايا التجارية والمدنية والجنائية والطبية،مع فريق متخصص يوفر استشارات قانونية احترافية.” Future metadata must preserve factual meaning and receive editorial review.
+
+No hreflang was observed on the six pages. Main page directives include `max-image-preview:large`, with no observed page-level noindex. This establishes publicly crawlable signals, not actual Google index inclusion. Canonicals use HTTPS/non-www. Host variant behavior was not exhaustively tested.
+
+Home H1 is `home`, with an additional H1 for the closing company heading in extracted content; about H1 is `About`; services H1 is `services`; contact has no H1 in the inspected DOM. Some headings were temporarily empty in `innerText` while source text remained in animation-hidden descendants. Future pages need meaningful Arabic H1, ordered semantic headings and no dependency on reveal code for readability.
+
+Open Graph/Twitter metadata and image references exist. Main OG type is `article` even for corporate landing pages; `og:locale` is `ar_AR`, site name is “Pioneers law and healthcare website - law,” and Twitter uses `summary`. Propose appropriate website metadata, reviewed Arabic regional locale and original share art after naming/asset approval. Do not expose unrelated mockups as share images.
+
+AIOSEO JSON-LD is present: BreadcrumbList, Organization, WebPage and WebSite. Home Organization/WebSite name is **Welcome** and description **law**, a material identity defect. No fabricated ratings should replace it. Portraits and some logo images have empty alt; a logo alt elsewhere contains a keyword phrase. Future alt describes the image/person where verified and avoids keyword stuffing.
+
+Navigation is crawlable, but the footer email href is malformed (`https://inf@pionexs.com/`) and an isolated punctuation link points to the developer domain within copy. Practice links all target services. Correct link mechanics without silently changing the underlying email address or contractual credit.
+
+`robots.txt` returned 200 and generic `Allow: /`, Cloudflare content signals and named AI-crawler restrictions, without a Sitemap line in the observed response. These crawler-specific restrictions are not a generic Googlebot block. Direct reads of sitemap aliases returned 403, whereas ordinary Chrome reached `/sitemap.xml` successfully. Its index references `page-sitemap.xml` with six URLs. Do not bypass restrictions; preserve current search accessibility and verify final robots/sitemap responses in the actual hosting environment.
+
+Publicly observable cost: Elementor/WordPress scripts and icon fonts, many declared Roboto/Almarai faces, WordPress/CDN media, animation-hidden text and a tracking pixel. These are optimization candidates, not measured causes of poor field CWV. No Lighthouse score or field metric was measured.
+
+## Proposed implementation
+
+- Retain current Arabic URLs per [URL_MIGRATION.md](URL_MIGRATION.md). Use a centralized typed route map for navigation, canonical, sitemap, alternate locales and breadcrumbs; never derive URLs from ad hoc translated strings.
+- Render essential content, links and one meaningful H1 on the server. Decorative WebGL is never the only carrier of brand meaning, service names or contact information.
+- Centralize per-page localized title/description, canonical origin, language/direction and share metadata. Escape JSON-LD safely, including `<` in serialization; accept only reviewed typed content, no arbitrary HTML.
+- Initially Arabic only. Publish `/en/` counterparts after approved translation. Then emit reciprocal `ar`/`en` hreflang for existing equivalent pages, self entries and a deliberate `x-default` where appropriate. Do not point alternates at redirects or nonexistent routes.
+- Generate XML sitemap from public canonical 200 routes only, with truthful modification dates. Robots should reference it. Exclude previews, unpublished translations, API endpoints and redirects.
+- Preview: access protection where supported plus `X-Robots-Tag: noindex, nofollow` and page robots metadata. Do not rely on robots disallow alone to prevent indexation; crawlers must be able to see noindex unless access is denied. Production configuration must assert indexable pages and correct origin before release.
+- Use Organization/LegalService data only from verified visible information: approved display name, site URL, telephone and adequately verified address fields. Exclude registration, hours, geo coordinates, ratings, reviews, prices and service-area expansions unless verified. Do not create separate office entities for an uncertain map label.
+- Add BreadcrumbList to applicable nested pages, with real URLs and visible breadcrumbs. Avoid a meaningless homepage-only breadcrumb solely for schema volume.
+- Keep name/address/phone consistent with verified Taif presence. Future Arabic/English content should answer actual service questions and local intent naturally, with no invented outcomes, keyword stuffing or duplicate thin location pages.
+
+## Release and monitoring
+
+Validate raw HTML with JS disabled, heading order, canonical singularity, metadata, reciprocal hreflang where published, JSON-LD parsing and Schema.org/Google validation. Not every valid LegalService property produces a Google rich result. Crawl all internal links and migration rows in preview; then recheck production headers, robots and sitemap after authorized cutover. Obtain authorized Search Console verification without assuming the public verification token grants account access. Submit sitemap and monitor coverage, redirects/404s and landing-page performance against a recorded baseline.
+
+Sources: [production](https://pionexs.com/), [sitemap](https://pionexs.com/sitemap.xml), [robots](https://pionexs.com/robots.txt), [Google localized versions guidance](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google site migration guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
