@@ -26,6 +26,18 @@ describe('original symbol topology', () => {
     expect(position.count / 3).toBeLessThanOrEqual(30000);
     expect(Array.from(position.array).every(Number.isFinite)).toBe(true);
     expect(Array.from(geometry.getAttribute('normal').array).every(Number.isFinite)).toBe(true);
+    // Outward cap winding must agree with the normal after baking SVG's y reflection.
+    const normal = geometry.getAttribute('normal');
+    for (const group of geometry.groups.filter((group) => group.materialIndex === 0)) {
+      for (let i = group.start; i < group.start + group.count; i += 3) {
+        const ax = position.getX(i + 1) - position.getX(i);
+        const ay = position.getY(i + 1) - position.getY(i);
+        const bx = position.getX(i + 2) - position.getX(i);
+        const by = position.getY(i + 2) - position.getY(i);
+        expect((ax * by - ay * bx) * normal.getZ(i)).toBeGreaterThanOrEqual(-1e-9);
+        expect(Math.abs(normal.getZ(i))).toBeCloseTo(1, 5);
+      }
+    }
     geometry.dispose();
   });
 });

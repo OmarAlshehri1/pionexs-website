@@ -1,0 +1,427 @@
+import { createRoot, extend, useFrame, useThree } from '@react-three/fiber';
+import type { RootStore } from '@react-three/fiber';
+import { Component, useRef } from 'react';
+import type { ReactNode } from 'react';
+import {
+  ACESFilmicToneMapping,
+  Color,
+  DataTexture,
+  DirectionalLight,
+  Group,
+  HemisphereLight,
+  LinearFilter,
+  RepeatWrapping,
+  Mesh,
+  MeshBasicMaterial,
+  MeshPhysicalMaterial,
+  PerspectiveCamera,
+  OrthographicCamera,
+  PlaneGeometry,
+  PMREMGenerator,
+  RGBAFormat,
+  Scene,
+  SRGBColorSpace,
+  Vector3,
+  WebGLRenderer,
+} from 'three';
+import type { WebGLRenderTarget } from 'three';
+import { extrudeSymbol, symbolShapes } from './geometry';
+import { dampPose, introductoryPose } from './quality';
+import { materialDirections, sculpturePalette } from './art-direction';
+import type { SceneReview } from './art-direction';
+
+extend({ Group, Mesh, HemisphereLight, DirectionalLight });
+
+class SceneBoundary extends Component<
+  { children: ReactNode; onFailure: () => void },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFailure();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+type Controls = {
+  x: number;
+  y: number;
+  scroll: number;
+  mobile: boolean;
+  front: boolean;
+  active: boolean;
+};
+
+function brushedTexture(ceramic: boolean, low: boolean) {
+  const size = low ? 64 : 128;
+  const data = new Uint8Array(size * size * 4);
+  let seed = 47;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let y = 0; y < size; y++) {
+    const grain = random();
+    for (let x = 0; x < size; x++) {
+      const value = Math.round(
+        128 + (ceramic ? random() - 0.5 : grain - 0.5 + random() * 0.12) * 24,
+      );
+      const i = (y * size + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = value;
+      data[i + 3] = 255;
+    }
+  }
+  const texture = new DataTexture(data, size, size, RGBAFormat);
+  texture.wrapS = texture.wrapT = RepeatWrapping;
+  texture.magFilter = texture.minFilter = LinearFilter;
+  texture.repeat.set(2, 12);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** Procedural photographic softboxes; no downloaded HDR, stock image or baked proprietary light rig. */
+function studioEnvironment(renderer: WebGLRenderer, low: boolean) {
+  const studio = new Scene();
+  studio.background = new Color(sculpturePalette.forest).multiplyScalar(0.16);
+  const panels = [
+    { position: [-3, 4, 4], size: [3, 6], power: 5.5 },
+    { position: [4, 1, 2], size: [1.3, 5], power: 3 },
+    { position: [0, 5, -3], size: [4, 2], power: 7 },
+  ];
+  for (const panel of panels) {
+    const mesh = new Mesh(
+      new PlaneGeometry(...(panel.size as [number, number])),
+      new MeshBasicMaterial({
+        color: new Color(sculpturePalette.paper).multiplyScalar(panel.power),
+      }),
+    );
+    mesh.position.fromArray(panel.position);
+    mesh.lookAt(0, 0, 0);
+    studio.add(mesh);
+  }
+  const pmrem = new PMREMGenerator(renderer);
+  const target = pmrem.fromScene(studio, 0.04, 0.1, 30, { size: low ? 64 : 128 });
+  pmrem.dispose();
+  studio.traverse((object) => {
+    if (object instanceof Mesh) {
+      object.geometry.dispose();
+      (object.material as MeshBasicMaterial).dispose();
+    }
+  });
+  return target;
+}
+
+function shadowTexture() {
+  const size = 64,
+    data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const radius = Math.hypot((x - 31.5) / 31.5, (y - 31.5) / 31.5);
+      data[(y * size + x) * 4 + 3] = Math.round(Math.pow(Math.max(0, 1 - radius), 2.4) * 180);
+    }
+  const texture = new DataTexture(data, size, size, RGBAFormat);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function Sculpture({
+  mesh,
+  controls,
+  report,
+  ready,
+  lighting,
+}: {
+  mesh: Mesh;
+  controls: Controls;
+  report: (data: {
+    pose: string;
+    frames: number;
+    triangles: number;
+    calls: number;
+    lowered: boolean;
+  }) => void;
+  ready: () => void;
+  lighting: string;
+}) {
+  const group = useRef<Group>(null);
+  const { invalidate, gl, setDpr } = useThree();
+  const samples = useRef({ slow: 0, frames: 0, lowered: false });
+  useFrame((_, delta) => {
+    if (!group.current || !controls.active) return;
+    const target = controls.front
+      ? { x: 0, y: 0, z: 0, offsetY: 0 }
+      : introductoryPose(controls.x, controls.y, controls.scroll, controls.mobile);
+    const rotation = group.current.rotation;
+    rotation.x = dampPose(rotation.x, target.x, delta);
+    rotation.y = dampPose(rotation.y, target.y, delta);
+    rotation.z = dampPose(rotation.z, target.z, delta);
+    group.current.position.y = dampPose(group.current.position.y, target.offsetY, delta);
+    const error =
+      Math.abs(rotation.x - target.x) +
+      Math.abs(rotation.y - target.y) +
+      Math.abs(rotation.z - target.z) +
+      Math.abs(group.current.position.y - target.offsetY);
+    if (error > 0.0003) invalidate();
+    report({
+      pose: `${rotation.x.toFixed(4)},${rotation.y.toFixed(4)}`,
+      frames: ++samples.current.frames,
+      triangles: gl.info.render.triangles,
+      calls: gl.info.render.calls,
+      lowered: samples.current.lowered,
+    });
+    // Downgrade once after sustained slow moving frames, never upgrade/restart an idle loop.
+    if (delta > 0.032 && delta < 0.15) samples.current.slow++;
+    if (samples.current.slow > 18 && !samples.current.lowered) {
+      samples.current.lowered = true;
+      setDpr(1);
+    }
+  });
+  return (
+    <>
+      <hemisphereLight args={[sculpturePalette.paper, sculpturePalette.forest, 0.65]} />
+      <directionalLight
+        position={lighting === 'raking' ? [-5, 1, 2] : [-3, 5, 5]}
+        color={sculpturePalette.paper}
+        intensity={lighting === 'soft' ? 1.1 : 2.1}
+      />
+      <directionalLight
+        position={[4, 0, 3]}
+        color={sculpturePalette.sand}
+        intensity={lighting === 'soft' ? 1.2 : 0.5}
+      />
+      <directionalLight
+        position={[2, 4, -3]}
+        color={sculpturePalette.paper}
+        intensity={lighting === 'raking' ? 3 : 1.6}
+      />
+      <group ref={group} rotation={controls.front ? [0, 0, 0] : [0.055, -0.26, -0.025]}>
+        <primitive object={mesh} onAfterRender={ready} />
+      </group>
+    </>
+  );
+}
+
+export async function mountSculpture(
+  canvas: HTMLCanvasElement,
+  context: WebGL2RenderingContext,
+  quality: { low: boolean; dpr: number },
+  review: SceneReview = {},
+) {
+  const stage = canvas.parentElement!;
+  // R3F calls setSize without updateStyle=false. CSS owns dimensions under style-src-attr none.
+  const renderer = new WebGLRenderer({
+    canvas,
+    context,
+    alpha: true,
+    antialias: !quality.low,
+    powerPreference: 'low-power',
+  });
+  // WebGLRenderer installs setSize as an instance function, so a prototype override
+  // would be shadowed. Wrap the actual instance method and prohibit CSS writes.
+  const resizeDrawingBuffer = renderer.setSize.bind(renderer);
+  renderer.setSize = (width, height) => resizeDrawingBuffer(width, height, false);
+  renderer.setClearColor(0, 0);
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const root = createRoot(canvas);
+  const scene = new Scene();
+  let store: RootStore | undefined;
+  let environment: WebGLRenderTarget | undefined;
+  let closed = false;
+  let visible = true;
+  let readyFrame = 0;
+  const abort = new AbortController();
+  const geometries: { dispose: () => void }[] = [];
+  const controls: Controls = {
+    x: 0,
+    y: 0,
+    scroll: 0,
+    mobile: false,
+    front: review.front ?? false,
+    active: true,
+  };
+  const active = () => {
+    controls.active = visible && !document.hidden && !closed;
+    if (store) {
+      store.getState().setFrameloop(controls.active ? 'demand' : 'never');
+      if (controls.active) store.getState().invalidate();
+    }
+  };
+  const fail = () => {
+    stage.dataset.scene = 'failed';
+    cleanup();
+  };
+  const lost = (event: Event) => {
+    event.preventDefault();
+    fail();
+  };
+  const resize = new ResizeObserver(() => {
+    void configure().catch(fail);
+  });
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry?.isIntersecting ?? false;
+    active();
+  });
+  const wake = () => {
+    if (controls.active) store?.getState().invalidate();
+  };
+  const pointer = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse' || controls.mobile) return;
+    const rect = stage.getBoundingClientRect();
+    controls.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    controls.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    wake();
+  };
+  const leave = () => {
+    controls.x = controls.y = 0;
+    wake();
+  };
+  const scroll = () => {
+    const hero = stage.closest('.hero-opening') ?? stage;
+    const rect = hero.getBoundingClientRect();
+    controls.scroll = Math.max(0, Math.min(1, -rect.top / rect.height));
+    wake();
+  };
+  async function configure() {
+    if (closed) return;
+    const { width, height } = stage.getBoundingClientRect();
+    controls.mobile = matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+    const aspect = width / Math.max(height, 1);
+    const distance = controls.mobile ? 7.7 : 8.5;
+    const camera = review.orthographic
+      ? new OrthographicCamera(-2.25 * aspect, 2.25 * aspect, 2.25, -2.25, 0.1, 40)
+      : new PerspectiveCamera(controls.mobile ? 33 : 30, aspect, 0.1, 40);
+    if (review.orthographic) (camera as OrthographicCamera & { manual: boolean }).manual = true;
+    camera.position.set(
+      0,
+      review.front ? 0 : 0.08,
+      Math.max(distance, 3.35 / (2 * Math.tan((30 * Math.PI) / 360) * aspect)),
+    );
+    camera.lookAt(new Vector3(0, 0, 0));
+    await root.configure({
+      gl: renderer,
+      scene,
+      camera,
+      size: { width, height, top: 0, left: 0 },
+      dpr: quality.dpr,
+      frameloop: controls.active ? 'demand' : 'never',
+    });
+    wake();
+  }
+  function cleanup() {
+    if (closed) return;
+    closed = true;
+    abort.abort();
+    cancelAnimationFrame(readyFrame);
+    resize.disconnect();
+    visibility.disconnect();
+    canvas.removeEventListener('webglcontextlost', lost);
+    stage.removeEventListener('pointermove', pointer);
+    stage.removeEventListener('pointerleave', leave);
+    window.removeEventListener('scroll', scroll);
+    document.removeEventListener('visibilitychange', active);
+    store?.getState().setFrameloop('never');
+    root.unmount();
+    environment?.dispose();
+    geometries.forEach((resource) => resource.dispose());
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }
+  try {
+    canvas.addEventListener('webglcontextlost', lost);
+    renderer.debug.onShaderError = fail;
+    const response = await fetch('/brand/symbol.svg', { signal: abort.signal });
+    if (!response.ok) throw new Error('Symbol unavailable');
+    performance.mark('brand-geometry-start');
+    const geometry = extrudeSymbol(symbolShapes(await response.text()), review.bevel, review.depth);
+    performance.mark('brand-geometry-end');
+    performance.measure('brand-geometry', 'brand-geometry-start', 'brand-geometry-end');
+    geometries.push(geometry);
+    const direction = materialDirections[review.material ?? 'champagne'];
+    const grain = brushedTexture(review.material === 'ceramic', quality.low);
+    geometries.push(grain);
+    const surface = new MeshPhysicalMaterial({
+      color: sculpturePalette.sand,
+      metalness: direction.metalness,
+      roughness: direction.roughness,
+      bumpMap: grain,
+      bumpScale: direction.bumpScale,
+      envMapIntensity: direction.environment,
+      anisotropy: quality.low || review.material === 'ceramic' ? 0 : 0.22,
+      anisotropyRotation: Math.PI / 2,
+      clearcoat: quality.low ? 0 : 0.08,
+      clearcoatRoughness: 0.55,
+    });
+    const edge = surface.clone();
+    edge.roughness += 0.08;
+    edge.color.multiplyScalar(0.87);
+    geometries.push(surface, edge);
+    const silhouette = new MeshBasicMaterial({ color: '#ffffff', toneMapped: false });
+    geometries.push(silhouette);
+    const mesh = new Mesh(geometry, review.silhouette ? [silhouette, silhouette] : [surface, edge]);
+    environment = studioEnvironment(renderer, quality.low);
+    scene.environment = environment.texture;
+    const shadow = shadowTexture();
+    const floorGeometry = new PlaneGeometry(4.4, 2.2);
+    const floorMaterial = new MeshBasicMaterial({
+      map: shadow,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.6,
+    });
+    const floor = new Mesh(floorGeometry, floorMaterial);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(0.05, -1.84, 0);
+    if (!review.silhouette) scene.add(floor);
+    geometries.push(shadow, floorGeometry, floorMaterial);
+    await configure();
+    if (closed) return cleanup;
+    const ready = () => {
+      if (stage.dataset.scene === 'ready' || readyFrame || closed) return;
+      readyFrame = requestAnimationFrame(() => {
+        if (!closed) {
+          stage.dataset.scene = 'ready';
+          performance.mark('brand-scene-ready');
+          canvas.dataset.triangles = String(renderer.info.render.triangles);
+          canvas.dataset.calls = String(renderer.info.render.calls);
+        }
+      });
+    };
+    store = root.render(
+      <SceneBoundary onFailure={fail}>
+        <Sculpture
+          mesh={mesh}
+          controls={controls}
+          report={(data) => {
+            canvas.dataset.pose = data.pose;
+            canvas.dataset.frames = String(data.frames);
+            canvas.dataset.triangles = String(data.triangles);
+            canvas.dataset.calls = String(data.calls);
+            if (data.lowered) canvas.dataset.quality = 'adaptive-low';
+          }}
+          ready={ready}
+          lighting={review.lighting ?? 'gallery'}
+        />
+      </SceneBoundary>,
+    );
+    canvas.dataset.quality = quality.low ? 'low' : 'high';
+    resize.observe(stage);
+    visibility.observe(stage);
+    stage.addEventListener('pointermove', pointer, { passive: true });
+    stage.addEventListener('pointerleave', leave, { passive: true });
+    window.addEventListener('scroll', scroll, { passive: true });
+    document.addEventListener('visibilitychange', active);
+    scroll();
+    active();
+    return cleanup;
+  } catch (error) {
+    cleanup();
+    throw error;
+  }
+}

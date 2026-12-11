@@ -2,6 +2,8 @@
   --focus: var(--brand-paper);
   --header-height: 7rem;
   --opening-gutter: clamp(2rem, 4vw, 5rem);
+  --opening-rail-width: clamp(14rem, 20vw, 25rem);
+  --opening-content-left: calc(var(--opening-rail-width) + 1.5rem);
   background: var(--brand-forest);
   color: var(--brand-paper);
 }
@@ -30,8 +32,8 @@ html:has(.home-opening) {
 }
 .header-brand {
   display: block;
-  inline-size: 13rem;
-  block-size: 6rem;
+  inline-size: 16rem;
+  block-size: 6.5rem;
   flex: 0 0 auto;
 }
 .header-wordmark {
@@ -56,7 +58,7 @@ html:has(.home-opening) {
   align-items: center;
   min-block-size: 3rem;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 .global-links a::after {
   content: '';
@@ -87,7 +89,7 @@ html:has(.home-opening) {
   z-index: var(--layer-navigation);
   left: var(--opening-gutter);
   top: 45svh;
-  inline-size: 10rem;
+  inline-size: 11rem;
   max-block-size: calc(100svh - var(--header-height) - 3rem);
   overflow-y: auto;
   color: var(--brand-paper);
@@ -99,6 +101,9 @@ html:has(.home-opening) {
   padding: 0;
   margin: 0;
 }
+.section-rail ul {
+  padding-inline: 0.3rem;
+}
 .section-rail a {
   display: flex;
   direction: ltr;
@@ -106,7 +111,7 @@ html:has(.home-opening) {
   gap: 0.7rem;
   min-block-size: 3rem;
   text-decoration: none;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 .section-dot {
   display: block;
@@ -128,7 +133,7 @@ html:has(.home-opening) {
 }
 .section-number {
   font-family: var(--font-english), sans-serif;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
 }
 .rail-progress {
   display: flex;
@@ -159,6 +164,7 @@ html:has(.home-opening) {
 
 .hero-opening {
   position: relative;
+  isolation: isolate;
   display: grid;
   direction: ltr;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -167,7 +173,7 @@ html:has(.home-opening) {
   row-gap: 2rem;
   align-content: center;
   min-block-size: calc(100svh - var(--header-height));
-  margin-left: clamp(14rem, 20vw, 25rem);
+  margin-left: var(--opening-content-left);
   margin-right: var(--opening-gutter);
   padding-block: 3.5rem 5rem;
 }
@@ -278,7 +284,7 @@ html:has(.home-opening) {
   align-items: start;
   gap: 3rem;
   min-block-size: 28rem;
-  padding: 5rem var(--opening-gutter) 1.5rem clamp(14rem, 20vw, 25rem);
+  padding: 5rem var(--opening-gutter) 1.5rem var(--opening-content-left);
   color: var(--brand-forest);
   background: var(--brand-paper);
 }
@@ -287,7 +293,7 @@ html:has(.home-opening) {
   position: absolute;
   inset-block: 0;
   left: 0;
-  inline-size: clamp(14rem, 20vw, 25rem);
+  inline-size: var(--opening-rail-width);
   background: var(--brand-forest);
 }
 .contact-heading {
@@ -382,7 +388,7 @@ html:has(.home-opening) {
     flex-wrap: wrap;
   }
   .header-brand {
-    inline-size: min(10rem, 44vw);
+    inline-size: min(12rem, 48vw);
     block-size: var(--header-height);
     flex-shrink: 1;
   }
@@ -634,5 +640,70 @@ html:has(.home-opening) {
   .sculpture-stage,
   .mobile-menu-panel {
     animation: none;
+  }
+}
+
+/* Forest-derived studio falloff stays behind the composition, with no image/texture request. */
+.hero-opening::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--opening-gutter)) 0 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 82% 34%,
+      color-mix(in srgb, var(--brand-sand) 9%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      color-mix(in srgb, var(--brand-forest) 78%, black),
+      transparent 68%
+    );
+}
+.sculpture-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-standard);
+}
+.brand-presentation[data-scene='ready'] .sculpture-canvas {
+  opacity: 1;
+}
+.brand-presentation[data-scene='ready'] .sculpture-stage {
+  opacity: 0;
+  animation: none;
+}
+.sculpture-stage {
+  transition: opacity 600ms var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-canvas,
+  .sculpture-stage {
+    transition: none;
+  }
+}
+.sculpture-review {
+  padding: 3rem;
+  background: var(--brand-forest);
+  color: var(--brand-paper);
+}
+.sculpture-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.sculpture-review .brand-presentation {
+  block-size: 34rem;
+}
+@media (max-width: 47.999rem) {
+  .sculpture-review-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
