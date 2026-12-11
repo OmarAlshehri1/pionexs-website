@@ -81,3 +81,9 @@ Controls and tests establish this foundation's observed behavior only, not compl
 ## Phase 03 regression verification
 
 Enforced production CSP, cryptographic request nonces, dynamic SSR/no-store, baseline headers and preview noindex are unchanged. CSS-only entrances, native disclosure and IntersectionObserver require no unsafe-inline/eval, style-attribute, remote-asset or worker exception. All three engines pass production error/header/nonce/parser-injection tests and no-JS opening access. Development stays report-only; typography specimen remains production 404. Dependency graph unchanged; audit zero findings. No HSTS/deploy/provider introduced. Phase 04 must separately verify canvas/assets/workers against the current policy rather than silently broadening it.
+
+## Phase 04 enforced-policy validation
+
+Production policy/header/proxy files are unchanged. All graphics/geometry/environment code and source SVG are locally controlled; no worker, blob, remote image/font/environment or eval permission added. Three's actual instance setSize is wrapped to avoid canvas style attributes; R3F uses direct createRoot rather than Canvas helper wrappers. Normal initialized scenes pass console/page-error and CSP-violation assertions in Chromium, Firefox and WebKit. Parser-inserted unnonced script blocking/fresh nonce/SSR/no-store/header regressions remain passing. Deferred-chunk failure is caught; context loss releases resources and restores SVG. Blocked-resource tests intentionally produce network failures and are distinguished from normal-console checks.
+
+Final graph clean-installed from exact lockfile; npm ls resolves; audit zero findings. Three/Fiber MIT, type-only package and runtime/transitive notices recorded in licenses/webgl. Development comparison route is production 404. Preview noindex/robots/sitemap/metadata guards remain enforced. These tests are local observations, not a complete production security audit or hosting approval.

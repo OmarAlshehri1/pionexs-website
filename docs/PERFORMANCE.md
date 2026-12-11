@@ -58,3 +58,29 @@ The initial JS target of 180 KiB compressed and font target 150 KiB are met by t
 No dependencies added. Only native-menu enhancement and section observer are client boundaries; hero/header content/static symbol remain server-rendered. CSS entrances finish within 800ms, with no continuous requestAnimationFrame loop or pinned scroll scene. IntersectionObserver reads registered target geometry only on observer/resize/hash updates. Existing local-font and static-image bytes are unchanged; no remote font/photo/lighting downloads.
 
 Cold unthrottled local production at 1440×1000 and 390×844 requested **141,758 script bytes gzip equivalent / 470,145 decoded**, **6,608 CSS bytes gzip equivalent**, **95,544 font bytes**, **82,428 image bytes**. Script delta from Phase 02 is approximately 1.2 KiB gzip equivalent. Raw observations: ignored artifacts/phase03/baseline.json. This is not a Lighthouse/field-CWV or real-device GPU/INP assessment. Phase 04 must budget geometry/materials/DPR and offscreen/disposal behavior while preserving static fallback and the current CSP.
+
+## Phase 04 measured scene and limits
+
+Final production, Chromium 160.0.8195.19, cold browser contexts at 1440×1000 and 390×844, unthrottled loopback server. Final measurements were run after browser suites/captures completed. Actual renderer string: **ANGLE Google Vulkan SwiftShader (LLVM 10.0.0)**, software rendering. This is not a physical GPU/mobile-device profile.
+
+| Observation                                         | 1440 desktop                                        | 390 mobile                      |
+| --------------------------------------------------- | --------------------------------------------------- | ------------------------------- |
+| Initial requested JS                                | 472,816 decoded / **142,833 gzip-equivalent bytes** | Same                            |
+| Deferred Three/Fiber/scene JS                       | 772,655 decoded / **207,906 gzip-equivalent bytes** | Same code; lower rendering tier |
+| CSS                                                 | 7,065 gzip-equivalent bytes                         | Same                            |
+| Fonts                                               | 95,544 decoded bytes                                | Same                            |
+| Images                                              | 82,428 decoded bytes                                | Same original symbol/lockup     |
+| Scene triangles / calls                             | **20,164 / 9**                                      | **9,796 / 9**                   |
+| Drawing buffer at device DPR 1                      | 482×720                                             | 318×390                         |
+| Frames during settled 500ms window                  | **0**                                               | **0**                           |
+| SVG parsing + geometry preparation, one observation | 57.1ms                                              | 38.7ms                          |
+| Deferred import mark → first ready frame            | 163.1ms                                             | 131.9ms                         |
+| Navigation → first ready frame                      | 984.6ms                                             | 976.5ms                         |
+
+Initial JS is ~139.5KiB gzip equivalent, ~1.05KiB above Phase 03; deferred graphics ~203.0KiB, total JS ~342.5KiB gzip equivalent. These are sums of Node gzip over decoded response bodies, **not claimed hosting transfer encodings**. No model/HDR/texture files are downloaded. The unchanged 4,320-byte SVG is reused to construct geometry; procedural textures/reflections are generated locally. Initial JS/font/geometry/call targets remain within their starting budgets. No additional script/worker/remote-origin policy permission was needed.
+
+Rendering waits for document load, visibility and an idle opportunity, with a 750ms scheduling delay and 1.5s idle timeout. Essential SVG/content do not wait. Reported reduced motion/save-data/memory ≤2GiB bypass graphics imports. DPR caps are 1.5 desktop / 1.15 low; slow moving frames downgrade once to 1. Mobile reduces curve/bevel subdivisions, environment/grain resolution and shading features, with antialiased edges. Demand frames stop after settling; offscreen/document-hidden behavior and resource teardown are browser-tested. No claim of sustained 60/30fps or battery/thermal safety without hardware measurements.
+
+Short buffered observer windows reported no layout-shift entries. Initial LCP entries were the SVG IMG at 52ms desktop/36ms mobile on this loopback run; those single unthrottled observations are **not final CWV compliance**, a Lighthouse score, INP measurement or a representative network/device profile. Geometry work still occupies a measurable main-thread task after initial content; representative mobile profiling remains a release concern. Field p75 metrics need post-release evidence.
+
+Reproduce with `./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs` against the built local port 3100 server. Raw resource/body/gzip, mark/measure, browser/renderer, observer and idle evidence is ignored at `artifacts/phase04/performance.json`. Package graph is `artifacts/phase04/dependencies.txt`. Screenshots/recordings and art-direction decisions are in PHASE_04_REVIEW.md.

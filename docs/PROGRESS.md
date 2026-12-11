@@ -1,10 +1,36 @@
-# Phase 04 current work
+# Project progress — Phase 04 complete for visual review
 
-Owner explicitly approved Phase 04 after actual Phase 03 desktop/menu screenshot review on 11 December 2026. All earlier 14 commits are preserved. Phase 04 implementation is in progress; Phase 05 and deployment remain gated.
+Updated: **11 December 2026, Asia/Riyadh**. The owner explicitly accepted Phase 03 screenshot composition and approved Phase 04. **Phase 04 is implemented and locally validated; stop before Phase 05 pending explicit visual approval.** All prior 14 commits are intact. Nothing was pushed or deployed.
 
-Clean `npm ci` succeeded before dependency additions. Exact Three 0.187.0 / Fiber 9.8.2 / @types/three 0.187.0 installed without peer overrides; audit at installation reports zero vulnerabilities. Four new geometry/quality/pose tests pass. Browser rendering and complete final validation are pending. No completion or GPU-performance claim is made at this checkpoint.
+## Current delivery and evidence
 
-# Project progress
+Original SVG → four extruded shapes/seven holes; controlled bevels, planar caps/smoothed walls; selected champagne material after actual satin/ceramic comparisons; procedural studio lighting/reflections/contact-shadow approximation; desktop/mobile cameras; bounded damped pointer/introductory scroll; lazy capacity-gated loading and resilient SVG alternative. Header/rail legibility and contact internal spacing refined. Verified Arabic, original asset hashes, current CSP and publication gates retained.
+
+Six rendered review stages and final 1920/1440/1280/768/390/320 screenshots, comparisons, pointer/scroll/static states and two real-browser videos are documented in [PHASE_04_REVIEW.md](PHASE_04_REVIEW.md). Evidence is ignored under artifacts/phase04, outside tracked source. Local review server: http://127.0.0.1:3100/; development: http://127.0.0.1:3000/.
+
+## Actual final validation
+
+- Clean exact-lockfile npm ci, npm ls --all, strict TypeScript, zero-warning ESLint, formatting, provenance/SVG/font checks and production build pass.
+- Vitest: **25 passed / six files**. Production Playwright: **108 passed**, 36 per Chromium/Firefox/WebKit, no retries/skips. Development Playwright: **6 passed**.
+- All nine widths before/after graphics initialization, 200% root-text, short landscape, keyboard/native menu/no-JS, axe, noindex/metadata/robots/sitemap/404, fresh nonces/parser-injection/header regressions pass. Scene tests cover failed/unsupported context, actual context loss, blocked deferred scripts, preferences, idle/offscreen, simulated visibility and repeated canvas replacement. No unexpected production console/CSP errors in normal scene tests.
+- Dependency audit: **zero vulnerabilities**. Three/Fiber MIT and development-only type dependency exact versions/notices documented. No GSAP/Drei/environment download or unsafe CSP exception.
+- Local production at 1440/390: initial JS **142,833 bytes gzip equivalent**, deferred graphics **207,906 bytes gzip equivalent**; 20,164 desktop / 9,796 mobile triangles, nine calls. Zero rendered frames during each settled 500ms observation. Chromium identifies software SwiftShader. See PERFORMANCE.md for conditions/raw data/limits.
+
+Initial iterations found/corrected source-reflection winding, all-surface normal artifacts, fallback animation layering, renderer inline-style writes, a 4px background overflow and stale Phase 03 no-canvas assertion. An offscreen test was corrected to actually move the stage outside the viewport. Final reported suites pass after corrections; failed diagnostics are not presented as accepted renders.
+
+## Local commits and phase gate
+
+Preserved original 14 commits; five genuine Phase 04 increments make **19 total**:
+
+- `a4ac9c4` feat: establish original brand geometry and rendering controls
+- `f76ecdd` feat: integrate cinematic brand sculpture and adaptive SVG fallback
+- `a7417b9` perf: refine mobile sculpture geometry and antialiasing
+- `35d18ac` test: verify sculpture lifecycle fallback and browser regressions
+- Final documentation commit: records completed review/evidence and owner gate; use git log for its generated hash.
+
+Physical GPU/iOS/Android/battery/thermal, manual assistive technology/forced-colors/native Arabic review, Lighthouse and field CWV are unmeasured. Shadow is procedural approximation. Owner must accept sculpture/composition before authorizing Phase 05. Existing font/translation/photography/legal/contact/content/retained-page production gates remain. No push, deployment, WordPress or DNS write.
+
+# Historical Phase 03 progress
 
 Updated: **11 December 2026, Asia/Riyadh**.
 
@@ -122,6 +148,6 @@ New coherent local work:
 
 No remote push, deployment, DNS modification or live WordPress write occurred. Local server processes belong only to this project; runtime originals and unrelated projects were not modified.
 
-## Phase 04 rendering checkpoint
+## Historical Phase 04 rendering checkpoint
 
 Original-symbol scene, procedural studio, material alternatives, bounded interaction, quality gates, context-loss fallback and responsive integration implemented. Static checks, 24 unit/component tests and production build pass. Full production browser run: **105 passed**, 35 per engine. Additional visibility/low-memory checks and final evidence/payload reporting are in progress. Earlier failing iteration exposed mobile background overflow and a stale no-canvas Phase 03 test; both were corrected before the 105-test passing run. No CSP exception added.

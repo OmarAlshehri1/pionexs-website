@@ -40,3 +40,7 @@ Production image derivatives need sRGB conversion, EXIF removal, explicit dimens
 - Three explicitly allowlisted licensed WOFF2 files under src/styles/fonts total 95,544 bytes; full OFL notices/provenance in licenses/fonts. Source TTFs are outside Git; Shamel and comparison-candidate fonts are not bundled.
 
 Only authorized brand derivatives and documented OFL fonts enter delivery. Original AI/PDF/client documents, source photography and reference screenshots remain excluded. No photo rights have been presumed or model/environment maps downloaded.
+
+## Phase 04 scene resources
+
+Original reviewed SVG/wordmark and font files/hashes are unchanged. Geometry is generated from that same SVG. Studio panels/PMREM, deterministic micrograin and contact-shadow approximation are generated locally; no new raster texture, HDR, sculpture model, stock image or font asset/download. Three/Fiber and supporting software notices live in licenses/webgl, distinct from original brand rights. Development review renders, masks, screenshots and recordings are ignored artifacts/phase04; proprietary reference captures stay outside the repository. No originals/source identity documents modified or added to Git.

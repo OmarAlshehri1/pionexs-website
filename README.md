@@ -1,6 +1,6 @@
 # Pionexs — PIONEERS law & healthcare
 
-Arabic-first foundation for **رواد القانون والصحة**. **Phase 03 is implemented and locally validated; awaiting owner visual approval before Phase 04.** The opening includes the global header, section navigation and editorial hero with a temporary static official symbol. This local preview does not replace the six-page live website.
+Arabic-first foundation for **رواد القانون والصحة**. **Phase 04 is implemented and locally validated; awaiting owner visual approval before Phase 05.** The Arabic opening includes the refined header/rail and original-symbol interactive 3D sculpture, with an immediate SVG alternative. This local preview does not replace the six-page live website.
 
 ## Run locally
 
@@ -14,6 +14,7 @@ Use **Node 24.24.0 LTS / npm 11.21.3**. `.node-version`, `.nvmrc`, package engin
 - Development opening: <http://127.0.0.1:3000/>
 - Built production-mode review: <http://127.0.0.1:3100/> (while the review server runs).
 - Local typography specimen: <http://127.0.0.1:3000/dev/typography/> — development only, 404 in every production build.
+- Sculpture comparisons: <http://127.0.0.1:3000/dev/sculpture/?pass=materials> — development only, production 404.
 - Optional settings: copy `.env.example` to `.env.local`. No secrets are needed. `SITE_ENV` and `APP_ORIGIN` are validated; all current routes remain noindex even with production settings.
 
 To inspect the actual production build locally (port 3000 must be free):
@@ -42,7 +43,7 @@ To inspect the actual production build locally (port 3000 must be free):
 src/app/                 Arabic document/home opening, dev specimen, 404, robots/sitemap
 src/components/          global header, native mobile menu, section index, brand images, skip link
 src/sections/home/       source-backed hero and compact real contact endpoint
-src/features/            stable static brand-presentation boundary for Phase 04
+src/features/            server SVG presentation, lazy Three/Fiber scene and adaptive rendering
 src/config/              environment, route/navigation and locale publication contracts
 src/content/             source-linked Arabic data, company contacts, unapproved English drafts
 src/lib/                 URL safety, security headers/CSP, metadata and JSON-LD utilities
@@ -55,9 +56,11 @@ tests/                  meaningful unit/component and three-browser E2E checks
 .github/workflows/       reproducible quality/browser CI; no deployment jobs
 ```
 
-The header and hero content are server-rendered. Only the native menu enhancement and section-state observer require small client boundaries. Unrebuilt global links use exact verified live-site URLs; the local section index links only to implemented introduction/contact targets. GSAP, Three.js, Fiber and Drei are not installed; no dependencies were added in Phase 03.
+The header and hero content are server-rendered. Native menu enhancement, section observation and an isolated lazy graphics gate use client boundaries. Unrebuilt global links use exact verified live-site URLs; the local section index links only to implemented introduction/contact targets. Three 0.187.0/Fiber 9.8.2 are now isolated behind a dynamic import; GSAP and Drei remain uninstalled. Reduced motion/save-data/low-memory/no-WebGL retain the SVG.
 
 ## Design and evidence
+
+See [Phase 04 review](docs/PHASE_04_REVIEW.md) for geometry, materials, lighting, interactions, evidence and limits. Local captures/recordings: `artifacts/phase04/final/`. Regenerate with `./scripts/npm.sh exec -- node scripts/capture-sculpture.mjs`; measure initial/deferred payload with `./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs`.
 
 Official colors: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed interim **Tajawal** Arabic and **Manrope** English are self-hosted (SIL OFL 1.1); Shamel rights remain pending. The isolated symbol uses four original filled vector paths, not a traced replacement. The expanded lockup preserves the supplied raster proportions; a final expanded vector export remains a production-quality asset gate.
 

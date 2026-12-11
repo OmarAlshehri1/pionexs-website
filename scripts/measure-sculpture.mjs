@@ -55,22 +55,18 @@ for (const [width, height] of [
     measures: performance
       .getEntriesByType('measure')
       .map((x) => ({ name: x.name, duration: x.duration })),
-    resources: performance
-      .getEntriesByType('resource')
-      .map((x) => ({
-        url: x.name,
-        start: x.startTime,
-        transfer: x.transferSize,
-        encoded: x.encodedBodySize,
-        decoded: x.decodedBodySize,
-      })),
-    navigation: performance
-      .getEntriesByType('navigation')
-      .map((x) => ({
-        ttfb: x.responseStart,
-        dom: x.domContentLoadedEventEnd,
-        load: x.loadEventEnd,
-      })),
+    resources: performance.getEntriesByType('resource').map((x) => ({
+      url: x.name,
+      start: x.startTime,
+      transfer: x.transferSize,
+      encoded: x.encodedBodySize,
+      decoded: x.decodedBodySize,
+    })),
+    navigation: performance.getEntriesByType('navigation').map((x) => ({
+      ttfb: x.responseStart,
+      dom: x.domContentLoadedEventEnd,
+      load: x.loadEventEnd,
+    })),
   }));
   const importTime = baseline.marks.find((x) => x.name === 'brand-scene-import').time;
   const scripts = bodies

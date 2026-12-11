@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Phase 04 explicitly authorized by the owner after screenshot review; implementation in progress. Stop for owner visual approval before Phase 05.** Phase 03 was accepted by the owner. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 04 implemented and locally validated under explicit owner authorization; stop for owner visual approval before Phase 05.** Phase 03 was accepted by the owner. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement only Phase 04 original-symbol 3D sculpture, bounded pointer/introductory scroll interaction, adaptive rendering, SVG fallback and requested Phase 03 visual refinements. Do not build all homepage sections, secondary pages or advanced choreography; Phase 05+ requires explicit approval.
