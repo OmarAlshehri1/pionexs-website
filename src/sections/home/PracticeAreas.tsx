@@ -5,6 +5,7 @@ import { SectionHeading } from './SectionHeading';
 export function PracticeAreas() {
   return (
     <section
+      data-motion-section
       id="practice"
       className="homepage-section practice-areas"
       aria-labelledby="practice-title"

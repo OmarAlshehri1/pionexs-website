@@ -26,6 +26,8 @@ import {
 } from 'three';
 import type { WebGLRenderTarget } from 'three';
 import { extrudeSymbol, symbolShapes } from './geometry';
+import { subscribeScroll } from '@/motion/scroll';
+import { sculptureChoreography, type ChoreographyConcept } from '@/motion/system';
 import { dampPose, introductoryPose } from './quality';
 import { materialDirections, sculpturePalette } from './art-direction';
 import type { SceneReview } from './art-direction';
@@ -55,6 +57,7 @@ type Controls = {
   mobile: boolean;
   front: boolean;
   active: boolean;
+  concept: ChoreographyConcept;
 };
 
 function brushedTexture(ceramic: boolean, low: boolean) {
@@ -153,19 +156,29 @@ function Sculpture({
   const samples = useRef({ slow: 0, frames: 0, lowered: false });
   useFrame((_, delta) => {
     if (!group.current || !controls.active) return;
+    const base = introductoryPose(controls.x, controls.y, 0, controls.mobile);
+    const choreography = sculptureChoreography(controls.scroll, controls.mobile, controls.concept);
     const target = controls.front
-      ? { x: 0, y: 0, z: 0, offsetY: 0 }
-      : introductoryPose(controls.x, controls.y, controls.scroll, controls.mobile);
+      ? { x: 0, y: 0, z: 0, offsetY: 0, scale: 1 }
+      : {
+          x: base.x + choreography.x,
+          y: base.y + choreography.y,
+          z: base.z + choreography.z,
+          offsetY: choreography.offsetY,
+          scale: choreography.scale,
+        };
     const rotation = group.current.rotation;
     rotation.x = dampPose(rotation.x, target.x, delta);
     rotation.y = dampPose(rotation.y, target.y, delta);
     rotation.z = dampPose(rotation.z, target.z, delta);
     group.current.position.y = dampPose(group.current.position.y, target.offsetY, delta);
+    group.current.scale.setScalar(dampPose(group.current.scale.x, target.scale, delta));
     const error =
       Math.abs(rotation.x - target.x) +
       Math.abs(rotation.y - target.y) +
       Math.abs(rotation.z - target.z) +
-      Math.abs(group.current.position.y - target.offsetY);
+      Math.abs(group.current.position.y - target.offsetY) +
+      Math.abs(group.current.scale.x - target.scale);
     if (error > 0.0003) invalidate();
     report({
       pose: `${rotation.x.toFixed(4)},${rotation.y.toFixed(4)}`,
@@ -212,7 +225,8 @@ export async function mountSculpture(
   quality: { low: boolean; dpr: number },
   review: SceneReview = {},
 ) {
-  const stage = canvas.parentElement!;
+  const viewport = canvas.parentElement!;
+  const stage = viewport.closest<HTMLElement>('.brand-presentation')!;
   // R3F calls setSize without updateStyle=false. CSS owns dimensions under style-src-attr none.
   const renderer = new WebGLRenderer({
     canvas,
@@ -245,6 +259,10 @@ export async function mountSculpture(
     mobile: false,
     front: review.front ?? false,
     active: true,
+    concept:
+      stage.closest<HTMLElement>('[data-choreography]')?.dataset.choreography === 'recede'
+        ? 'recede'
+        : 'threshold',
   };
   const active = () => {
     controls.active = visible && !document.hidden && !closed;
@@ -285,13 +303,20 @@ export async function mountSculpture(
     controls.x = controls.y = 0;
     wake();
   };
+  let heroTop = 0,
+    heroHeight = 1;
+  const measureHero = () => {
+    const rect = (stage.closest('.hero-opening') ?? stage).getBoundingClientRect();
+    heroTop = rect.top + scrollY;
+    heroHeight = rect.height;
+  };
   const scroll = () => {
     if (!controls.active) return;
-    const hero = stage.closest('.hero-opening') ?? stage;
-    const rect = hero.getBoundingClientRect();
-    controls.scroll = Math.max(0, Math.min(1, -rect.top / rect.height));
+    controls.scroll = Math.max(0, Math.min(1, (scrollY - heroTop) / (heroHeight * 0.8)));
     wake();
   };
+  let unsubscribeScroll = () => {};
+  const heroResize = new ResizeObserver(measureHero);
   async function configure() {
     if (closed) return;
     const { width, height } = stage.getBoundingClientRect();
@@ -301,7 +326,12 @@ export async function mountSculpture(
     const camera = review.orthographic
       ? new OrthographicCamera(-2.25 * aspect, 2.25 * aspect, 2.25, -2.25, 0.1, 40)
       : new PerspectiveCamera(controls.mobile ? 33 : 30, aspect, 0.1, 40);
-    if (review.orthographic) (camera as OrthographicCamera & { manual: boolean }).manual = true;
+    // Extend the single drawing surface below the stage without moving the canvas in CSS.
+    // Off-axis framing preserves the approved original viewport/FOV/resting projection.
+    const drawingHeight = viewport.getBoundingClientRect().height;
+    if (camera instanceof PerspectiveCamera && drawingHeight > height)
+      camera.setViewOffset(width, height, 0, 0, width, drawingHeight);
+    (camera as typeof camera & { manual: boolean }).manual = true;
     camera.position.set(
       0,
       review.front ? 0 : 0.08,
@@ -312,7 +342,7 @@ export async function mountSculpture(
       gl: renderer,
       scene,
       camera,
-      size: { width, height, top: 0, left: 0 },
+      size: { width, height: drawingHeight, top: 0, left: 0 },
       dpr: quality.dpr,
       frameloop: controls.active ? 'demand' : 'never',
     });
@@ -328,7 +358,8 @@ export async function mountSculpture(
     canvas.removeEventListener('webglcontextlost', lost);
     stage.removeEventListener('pointermove', pointer);
     stage.removeEventListener('pointerleave', leave);
-    window.removeEventListener('scroll', scroll);
+    unsubscribeScroll();
+    heroResize.disconnect();
     document.removeEventListener('visibilitychange', active);
     store?.getState().setFrameloop('never');
     root.unmount();
@@ -421,10 +452,13 @@ export async function mountSculpture(
     );
     canvas.dataset.quality = quality.low ? 'low' : 'high';
     resize.observe(stage);
-    visibility.observe(stage);
+    resize.observe(viewport);
+    visibility.observe(viewport);
     stage.addEventListener('pointermove', pointer, { passive: true });
     stage.addEventListener('pointerleave', leave, { passive: true });
-    window.addEventListener('scroll', scroll, { passive: true });
+    measureHero();
+    heroResize.observe(stage.closest('.hero-opening') ?? stage);
+    unsubscribeScroll = subscribeScroll(scroll);
     document.addEventListener('visibilitychange', active);
     scroll();
     active();

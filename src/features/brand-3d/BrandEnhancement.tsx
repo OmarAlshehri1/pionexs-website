@@ -26,7 +26,7 @@ export function BrandEnhancement({ review }: { review?: SceneReview }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
-    const stage = canvas?.parentElement;
+    const stage = canvas?.closest<HTMLElement>('.brand-presentation');
     if (!canvas || !stage) return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const navigatorHints = navigator as ResourceNavigator;
@@ -117,5 +117,9 @@ export function BrandEnhancement({ review }: { review?: SceneReview }) {
       document.removeEventListener('visibilitychange', schedule);
     };
   }, [review, revision]);
-  return <canvas key={revision} ref={canvasRef} className="sculpture-canvas" aria-hidden="true" />;
+  return (
+    <div className="sculpture-viewport" aria-hidden="true">
+      <canvas key={revision} ref={canvasRef} className="sculpture-canvas" aria-hidden="true" />
+    </div>
+  );
 }

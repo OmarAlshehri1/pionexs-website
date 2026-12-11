@@ -6,6 +6,7 @@ export function FirmApproach() {
   const paragraphs = arabicIntroduction.value.whyChoose.split(/(?<=\.)\s+/);
   return (
     <section
+      data-motion-section
       id="approach"
       className="homepage-section firm-approach"
       aria-labelledby="approach-title"
@@ -15,7 +16,9 @@ export function FirmApproach() {
         <SectionHeading section="approach" />
         <div className="approach-copy">
           {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p data-motion-item="copy" key={paragraph}>
+              {paragraph}
+            </p>
           ))}
           <a className="editorial-link" href={company.contacts.phone.href}>
             <span>تواصل معنا</span>
@@ -29,7 +32,7 @@ export function FirmApproach() {
           return (
             <div className="statistic" key={label}>
               <dt>{label}</dt>
-              <dd>
+              <dd data-motion-item="figure">
                 <bdi>{number}</bdi>
                 {unit && <span className="statistic-unit"> {unit}</span>}
               </dd>

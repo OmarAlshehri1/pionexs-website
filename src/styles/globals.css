@@ -2,6 +2,7 @@
 @import './tokens.css';
 @import './opening.css';
 @import './homepage.css';
+@import './motion.css';
 
 @layer base {
   * {

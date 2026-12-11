@@ -11,7 +11,7 @@ export function SectionHeading({ section }: { section: HomeSectionId }) {
         <span className="section-number-rule" />
         <span>{String(homeSections.length).padStart(2, '0')}</span>
       </p>
-      <h2 id={`${section}-title`} className="home-section-title">
+      <h2 data-motion-item="heading" id={`${section}-title`} className="home-section-title">
         {definition.label}
       </h2>
     </header>

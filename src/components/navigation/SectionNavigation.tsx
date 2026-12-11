@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { subscribeScroll } from '@/motion/scroll';
 import type { PageSection } from '@/content/types';
 import { activeSectionId, type SectionPosition } from '@/lib/section-navigation';
 
@@ -52,7 +53,7 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
       )
         disclosure.current.open = false;
     };
-    window.addEventListener('scroll', scroll, { passive: true });
+    const unsubscribe = subscribeScroll(scroll);
     window.addEventListener('resize', measure);
     window.addEventListener('hashchange', measure);
     document.addEventListener('pointerdown', outside);
@@ -62,7 +63,7 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
       disposed = true;
       cancelAnimationFrame(frame);
       resize.disconnect();
-      window.removeEventListener('scroll', scroll);
+      unsubscribe();
       window.removeEventListener('resize', measure);
       window.removeEventListener('hashchange', measure);
       document.removeEventListener('pointerdown', outside);
@@ -91,12 +92,17 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
       <nav className="section-rail" aria-label="أقسام الصفحة" data-tone={tone}>
         <p className="rail-progress" aria-hidden="true">
           <span>{String(index + 1).padStart(2, '0')}</span>
-          <span className="rail-progress-rule" />
+          <span className="rail-progress-rule">
+            <span className="rail-progress-fill" />
+          </span>
           <span>{String(sections.length).padStart(2, '0')}</span>
         </p>
         <ul>{links}</ul>
       </nav>
       <nav className="mobile-section-index" aria-label="أقسام الصفحة للجوال">
+        <span className="mobile-page-progress" aria-hidden="true">
+          <span className="mobile-progress-fill" />
+        </span>
         <details
           ref={disclosure}
           className="mobile-section-disclosure"

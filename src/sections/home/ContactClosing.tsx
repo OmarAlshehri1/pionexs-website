@@ -9,20 +9,21 @@ export function ContactClosing() {
   );
   return (
     <section
+      data-motion-section
       id="contact"
       className="homepage-section opening-contact contact-closing"
       aria-labelledby="contact-title"
       tabIndex={-1}
     >
       <SectionHeading section="contact" />
-      <div className="closing-copy">
+      <div className="closing-copy" data-motion-item="heading">
         <h3>
           <span className="closing-prefix">{prefix}</span>
           <span>{company.displayName.ar}</span>
         </h3>
         <p>{arabicIntroduction.value.closing}</p>
       </div>
-      <a className="contact-number" href={company.contacts.phone.href}>
+      <a data-motion-item="copy" className="contact-number" href={company.contacts.phone.href}>
         <bdi>
           {company.contacts.phone.display.slice(0, 4)}
           <wbr />
@@ -30,7 +31,7 @@ export function ContactClosing() {
         </bdi>
         <span aria-hidden="true">↖</span>
       </a>
-      <a className="contact-email" href={company.contacts.email.href}>
+      <a data-motion-item="copy" className="contact-email" href={company.contacts.email.href}>
         <bdi>{company.contacts.email.address}</bdi>
         <span aria-hidden="true">↖</span>
       </a>

@@ -6,6 +6,7 @@ export function CompanyIntroduction() {
   const paragraphs = arabicIntroduction.value.about.split(/(?<=\.)\s+/);
   return (
     <section
+      data-motion-section
       id="about"
       className="homepage-section company-introduction"
       aria-labelledby="about-title"
@@ -15,7 +16,9 @@ export function CompanyIntroduction() {
       <div className="company-editorial">
         <div className="company-copy">
           {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p data-motion-item="copy" key={paragraph}>
+              {paragraph}
+            </p>
           ))}
           <a href={navigationHref('about')} className="editorial-link">
             <span>تعرف علينا</span>
@@ -24,7 +27,9 @@ export function CompanyIntroduction() {
         </div>
         <ul className="company-values" aria-label="قيمنا">
           {arabicIntroduction.value.values.map((value) => (
-            <li key={value}>{value}</li>
+            <li data-motion-item="value" key={value}>
+              {value}
+            </li>
           ))}
         </ul>
       </div>

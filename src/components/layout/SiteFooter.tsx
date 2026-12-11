@@ -6,8 +6,8 @@ import { ExternalLink } from '@/components/ui/ExternalLink';
 export function SiteFooter() {
   const footer = homeFooter.value;
   return (
-    <footer className="site-footer">
-      <div className="footer-identity">
+    <footer data-motion-section className="site-footer">
+      <div className="footer-identity" data-motion-item="copy">
         <a className="footer-brand" href="#introduction" aria-label={company.displayName.ar}>
           <span className="header-wordmark" aria-hidden="true" />
         </a>
