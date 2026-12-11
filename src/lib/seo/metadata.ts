@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { readEnvironment } from '@/config/environment';
 import { locales, type Locale } from '@/config/locales';
-import { publicPath, type RouteId } from '@/config/routes';
+import { routes, publicPath, type RouteId } from '@/config/routes';
 import { company } from '@/content/company';
 
 export function approvedAlternates(id: RouteId, origin: string) {
@@ -20,9 +20,8 @@ export function canonicalFor(id: RouteId, locale: Locale, env = readEnvironment(
 
 export function foundationMetadata(): Metadata {
   const env = readEnvironment();
-  const title = `أسس الهوية | ${company.displayName.ar}`;
-  const description =
-    'معاينة محلية للخط والألوان والشعار الأصلي لرواد القانون والصحة، خلال مرحلة تأسيس الموقع.';
+  const title = company.displayName.ar;
+  const description = 'الموقع التعريفي لرواد القانون والصحة في الطائف.';
   return {
     metadataBase: new URL(env.origin),
     title,
@@ -47,4 +46,33 @@ export function homeMetadata(): Metadata {
   const description =
     'رواد القانون والصحة شركة محاماة في الطائف متخصصة في المحاماة والاستشارات القانونية والتوثيق.';
   return { ...base, title, description, openGraph: { ...base.openGraph, title, description } };
+}
+
+export const pageDescriptions: Record<RouteId, string> = {
+  home: 'رواد القانون والصحة شركة محاماة في الطائف متخصصة في المحاماة والاستشارات القانونية والتوثيق.',
+  about: 'تعرف على رواد القانون والصحة في الطائف والشركاء المؤسسين وفريق العمل ومنهجية المكتب.',
+  services:
+    'خدمات رواد القانون والصحة في القضايا التجارية والمدنية والجنائية والإدارية والطبية والأحوال الشخصية.',
+  contact:
+    'تواصل مع رواد القانون والصحة عبر الهاتف 0504161167 أو البريد inf@pionexs.com، واطلع على موقع المكتب في الطائف.',
+  terms: 'الشروط والأحكام المنشورة لاستخدام موقع رواد القانون والصحة.',
+  privacy: 'سياسة الخصوصية المنشورة وبيانات التواصل الخاصة بموقع رواد القانون والصحة.',
+};
+export function pageMetadata(id: RouteId): Metadata {
+  const title = `${routes[id].label} | ${company.displayName.ar}`;
+  const description = pageDescriptions[id];
+  const canonical = canonicalFor(id, 'ar');
+  return {
+    ...foundationMetadata(),
+    title,
+    description,
+    ...(canonical ? { alternates: { canonical } } : {}),
+    openGraph: {
+      type: 'website',
+      locale: 'ar_SA',
+      title,
+      description,
+      siteName: company.displayName.ar,
+    },
+  };
 }

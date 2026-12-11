@@ -17,7 +17,7 @@ export function PracticeAreas() {
           <li key={area.id}>
             <a
               className="practice-entry"
-              href={navigationHref('services')}
+              href={`${navigationHref('services')}#${area.id}`}
               aria-labelledby={`practice-${area.id}-title`}
               aria-describedby={`practice-${area.id}-description`}
             >

@@ -3,15 +3,15 @@ import { homeFooter, practiceAreas } from '@/content/ar/home';
 import { globalNavigation, navigationHref, routes } from '@/config/routes';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 
-export function SiteFooter() {
+export function SiteFooter({ startId = 'introduction' }: { startId?: string }) {
   const footer = homeFooter.value;
   return (
     <footer data-motion-section className="site-footer">
       <div className="footer-identity" data-motion-item="copy">
-        <a className="footer-brand" href="#introduction" aria-label={company.displayName.ar}>
+        <a className="footer-brand" href={`#${startId}`} aria-label={company.displayName.ar}>
           <span className="header-wordmark" aria-hidden="true" />
         </a>
-        <a className="editorial-link footer-return" href="#introduction">
+        <a className="editorial-link footer-return" href={`#${startId}`}>
           <span>العودة إلى البداية</span>
           <span aria-hidden="true">↑</span>
         </a>
@@ -34,7 +34,7 @@ export function SiteFooter() {
               const area = practiceAreas.value.find((area) => area.id === id)!;
               return (
                 <li key={id}>
-                  <a href={navigationHref('services')}>{area.title}</a>
+                  <a href={`${navigationHref('services')}#${id}`}>{area.title}</a>
                 </li>
               );
             })}

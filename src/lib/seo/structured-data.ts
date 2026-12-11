@@ -1,3 +1,4 @@
+import { routes, type RouteId } from '@/config/routes';
 import { company } from '@/content/company';
 
 export function organizationStructuredData() {
@@ -19,4 +20,14 @@ export function serializeStructuredData(value: unknown): string {
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
+}
+
+export function pageStructuredData(id: RouteId) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: routes[id].label,
+    inLanguage: 'ar',
+    url: new URL(routes[id].ar, company.canonicalOrigin).href,
+  };
 }

@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   experimental: { agentUpgrade: false },
   poweredByHeader: false,
   trailingSlash: true,
+  async redirects() {
+    return ['/page-sitemap.xml', '/sitemap_index.xml', '/wp-sitemap.xml'].map((source) => ({
+      source,
+      destination: '/sitemap.xml',
+      permanent: true,
+    }));
+  },
   async headers() {
     return [{ source: '/:path*', headers: [...baselineHeaders] }];
   },

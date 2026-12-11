@@ -1,0 +1,206 @@
+{
+  "locale": "en",
+  "status": "draft",
+  "productionConfirmationRequired": true,
+  "reviewNotes": [
+    "All translations require owner approval; legal translations also require specialist review and are not approved legal documents.",
+    "Partner names remain in Arabic pending owner-approved transliteration. Published qualifications, experience periods and conference counts remain unsubstantiated.",
+    "British Institute identity, unusual service categorization, legal identity names, cookies, automatic login, comments, payments and advertising provisions require owner/legal review.",
+    "Street rendering and office/map consistency require owner review."
+  ],
+  "about": {
+    "lead": "As a law firm in Taif, we offer an overview of our legal and medical expertise and our approach to serving clients to the highest professional standards.",
+    "paragraphs": [
+      "PIONEERS law & healthcare is a Taif law firm specializing in legal representation, legal consultation and notarization. It provides integrated justice-related services through a select team of lawyers, consultants, notaries and arbitrators, seeking to uphold justice to the highest standards. Recognizing the importance of specialization, we established a department dedicated to medical-error cases, bringing together lawyers and consultant physicians to provide precise solutions from legal and medical specialists.",
+      "Our professional approach is based on in-depth examination of files, careful legal research and review of the relevant laws and regulations, enabling us to provide a clear perspective and effective strategies for handling cases. We also seek to build relationships of trust and transparency with clients, offering honest legal advice that reflects our commitment to responsibility and excellence."
+    ],
+    "partners": [
+      {
+        "name": "Dr. عبد السلام عبدالله الشهري",
+        "role": "Founding partner",
+        "bio": "A family-medicine consultant holding Arab Board certification and a fellowship of the Saudi Commission for Health Specialties. An associate researcher at the University of Liverpool School of Medicine and former deputy director of medical affairs at the Armed Forces Hospitals in Taif. He has held administrative positions including assistant director of health affairs for planning and transformation, and medical director at several private hospitals. Founder of postgraduate family and community medicine programs in Taif and a member of the Saudi Commission’s scientific council for family medicine. He also participates in scientific and legal committees and has presented research papers at more than 50 international conferences in medical and legal fields."
+      },
+      {
+        "name": "Lawyer ابرار عبد السلام الشهري",
+        "role": "Founding partner",
+        "bio": "A lawyer and legal consultant specializing in health law, with a master’s degree in health law from Taif University. She has more than seven years of experience in litigation before various courts and judicial authorities, with particular expertise in administrative and medical-error cases. She has provided legal advice to healthcare establishments and companies, is an accredited trainer with the British Institute, and has participated in preparing legal research and scholarly papers."
+      }
+    ],
+    "team": "A team is formed for each case so that it can be examined from every perspective with combined expertise, seeking complete client satisfaction and successful delivery of the agreed work according to the planned approach. At PIONEERS law & healthcare, we take pride in our teams of lawyers, legal consultants, notaries and arbitrators, alongside consultant physicians in different medical specialties who assist with medical-error cases.",
+    "alliances": "We continually seek integration and work comprehensively with medical, economic, legal and accounting expertise through strategic alliances, distinctive partnerships and cooperation with experts in fields related to the profession. Our alliances apply high standards in medicine, forensic accounting, company and estate liquidation, real-estate and business valuation, and wealth and property management, providing clients with a distinctive chain of strategic support through these specialized alliances."
+  },
+  "legal": {
+    "terms": {
+      "title": "Terms and conditions",
+      "intro": "By using the Pioneers law & healthcare website, you agree to comply with these terms and conditions. If you do not agree with any of them, please do not use the website. We reserve the right to amend these terms at any time. Your continued use of the website after changes constitutes acceptance of the updated terms. Please review this page periodically to stay informed of updates.",
+      "sections": [
+        {
+          "id": "use",
+          "title": "Use of the website",
+          "paragraphs": [
+            "This website is available for your personal use only and must not be used in a way that violates applicable laws and regulations. You may not republish or distribute any website content without prior written permission. Unlawful use is prohibited, including attempts to hack the website, send unsolicited content or exploit its services for fraudulent purposes. We reserve the right to suspend or terminate your access, without prior notice, if you violate these terms."
+          ]
+        },
+        {
+          "id": "intellectual-property",
+          "title": "Intellectual property rights",
+          "paragraphs": [
+            "All content available on the website, including text, images, logos and designs, is owned by or licensed to Pioneers law & healthcare and protected by local and international copyright and trademark laws. You may not copy, modify, distribute or use any part of this content for commercial purposes without our prior written permission. Infringement of intellectual property rights may result in legal action against the infringer."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookies",
+          "paragraphs": [
+            "The website uses cookies to improve the user experience, provide content aligned with your interests and analyze website performance. Cookies collect information about browsing patterns, including the pages you visit and the time spent on the website. You can manage cookie settings through your browser, but disabling cookies may affect functions such as saving your preferences or automatic sign-in."
+          ]
+        },
+        {
+          "id": "user-content",
+          "title": "Comments and user-submitted content",
+          "paragraphs": [
+            "We welcome users’ comments and contributions, provided that the content is not unlawful, offensive or in breach of third-party rights. Content containing hate speech, threats, defamation or privacy violations is prohibited. We reserve the right to monitor, remove or modify content at our discretion without prior notice. Users remain fully responsible for content they publish, and we accept no legal consequences arising from it."
+          ]
+        },
+        {
+          "id": "external-links",
+          "title": "Links to external websites",
+          "paragraphs": [
+            "The website may contain links to external websites providing additional information or related services. We accept no responsibility for their content or privacy practices. You should review their policies when visiting them. Inclusion of a link does not constitute endorsement of its content, and we do not guarantee its accuracy or security."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "Limitation of liability",
+          "paragraphs": [
+            "Information and services on the website are provided as is, without express or implied warranties. We do not guarantee the accuracy or completeness of the information, which may contain errors or outdated material. We accept no liability for direct or indirect damage arising from use of, or inability to use, the website for any reason, including data loss, technical failures or security breaches."
+          ]
+        },
+        {
+          "id": "amendments",
+          "title": "Amendments to the terms and conditions",
+          "paragraphs": [
+            "We reserve the right to update or amend these terms and conditions at any time. Changes will be published on this page, which you are advised to review periodically. Continued use of the website after changes will constitute acceptance of the new terms."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Contact us",
+          "paragraphs": [
+            "If you have questions about these terms and conditions, you can contact us by email or through the contact channels available on the website. We are committed to responding as soon as possible to support a comfortable and secure user experience.",
+            "inf@pionexs.com"
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "At Pionexs, we place great importance on visitors’ privacy and continually seek to protect their data and ensure transparent and secure use. This policy explains the types of information we collect, how we use it and the controls applied to protect personal data. We maintain confidentiality in accordance with applicable standards and laws and aim to provide a safe experience for all users. If you have questions or require further details about our privacy policy, please contact us through the channels available on the website.",
+      "sections": [
+        {
+          "id": "consent",
+          "title": "Consent",
+          "paragraphs": [
+            "By using the Pionexs website, you agree to this privacy policy and to the collection, processing and use of your data as described in this document. If you disagree with any part of this policy, we recommend that you do not use the website or provide personal information. We seek to keep our policies clear and straightforward and encourage you to review them periodically to ensure continued agreement with future updates."
+          ]
+        },
+        {
+          "id": "information",
+          "title": "Information we collect",
+          "paragraphs": [
+            "When you use our website, we may ask for personal information such as your name, email address, telephone number, home or business address, and other data needed to process your requests and provide the services you require. We also automatically collect certain data when you visit, including your Internet Protocol (IP) address, browser type, Internet Service Provider (ISP), pages visited, visit date and time, browsing duration and device type. This helps us improve technical performance and understand users’ interactions so that we can develop our services. If you purchase services or products through the website, we may need to collect payment information such as bank-card details or transaction information, using secure payment gateways to protect it."
+          ]
+        },
+        {
+          "id": "uses",
+          "title": "How we use information",
+          "paragraphs": [
+            "We use collected information to provide requested services, improve the user experience, personalize content and advertising based on your interests and behavior, and analyze website use to understand preferences and make data-informed service improvements. We also use it to send updates and notices about offers, developments and important changes to our services or policies, improve security against unlawful or fraudulent activity that could threaten users’ privacy, and meet legal and regulatory obligations imposed by competent authorities."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookies and similar technologies",
+          "paragraphs": [
+            "Our website uses cookies to improve browsing and make interaction smoother. Cookies help us remember your settings and preferences, provide a personalized experience, analyze performance, identify and resolve technical issues promptly, and deliver advertising suited to your interests. You may change your browser settings to disable cookies, but this may affect essential website functions and make the experience less efficient."
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Protecting information",
+          "paragraphs": [
+            "We are committed to protecting your data from unauthorized access, unlawful disclosure, unauthorized alteration and misuse. We use security measures such as encryption to protect transmission between users and servers, access controls to prevent unauthorized access to stored information, and regular security updates against potential cyber threats. Despite our efforts, transmission over the Internet may not be completely secure, so we encourage appropriate precautions when sharing personal information online."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "Sharing information with third parties",
+          "paragraphs": [
+            "We do not sell or rent personal data to third parties. We may share certain information with trusted parties for specific purposes, including service providers that help operate the website, process payments or analyze user data, provided they comply with confidentiality and security policies. We may also disclose information to legal authorities where required by a lawful request under applicable laws, or transfer data to a new entity following a merger, acquisition or asset sale, while protecting your privacy in all cases."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "Your data rights",
+          "paragraphs": [
+            "We recognize users’ rights in relation to personal data. You may access data we hold about you and request correction or updating if it is inaccurate. You may request deletion when the data is no longer needed under applicable laws and object to certain uses, such as direct marketing. To exercise these rights, contact us and we will seek to process your request as soon as possible."
+          ]
+        },
+        {
+          "id": "updates",
+          "title": "Privacy policy updates",
+          "paragraphs": [
+            "We may update this policy periodically to reflect changes in our practices or applicable laws. Amendments will be published here, and we will notify you of material changes affecting our handling of your data. We recommend reviewing this page regularly to stay informed. For questions about this privacy policy, contact inf@pionexs.com."
+          ]
+        }
+      ]
+    }
+  },
+  "servicesLead": "We provide comprehensive legal services in Taif based on professionalism, speed and precision in handling all types of cases.",
+  "contact": {
+    "title": "Contact us",
+    "channels": "Contact us",
+    "office": "Our location",
+    "city": "Taif",
+    "address": "Al-Jaish Street, opposite the Saudi Electricity Company",
+    "map": "View location on the map"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About us",
+    "services": "Our services",
+    "contact": "Contact us",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy"
+  },
+  "footer": {
+    "pages": "Main pages",
+    "practices": "Practice areas",
+    "return": "Back to the beginning",
+    "copyright": "All rights reserved by PIONEERS law & healthcare (©2025)",
+    "credit": "Designed & Developed by VelonWeb"
+  },
+  "headings": {
+    "founders": "Founding partners",
+    "team": "Our team",
+    "alliances": "Success partners",
+    "about": "About us",
+    "services": "Our services"
+  },
+  "metadata": {
+    "home": "PIONEERS law & healthcare is a law firm in Taif specializing in legal representation, legal consultation and notarization.",
+    "about": "Learn about PIONEERS law & healthcare in Taif, its founding partners, team and professional approach.",
+    "services": "PIONEERS law & healthcare services in commercial, civil, criminal, administrative, medical and personal-status matters.",
+    "contact": "Contact PIONEERS law & healthcare on 0504161167 or inf@pionexs.com and find its office location in Taif.",
+    "terms": "Published terms and conditions for using the PIONEERS law & healthcare website.",
+    "privacy": "Published privacy policy and contact information for the PIONEERS law & healthcare website."
+  },
+  "metadataTitles": {
+    "home": "PIONEERS law & healthcare | Legal representation and consultation",
+    "about": "About us | PIONEERS law & healthcare",
+    "services": "Our services | PIONEERS law & healthcare",
+    "contact": "Contact us | PIONEERS law & healthcare",
+    "terms": "Terms and conditions | PIONEERS law & healthcare",
+    "privacy": "Privacy policy | PIONEERS law & healthcare"
+  }
+}

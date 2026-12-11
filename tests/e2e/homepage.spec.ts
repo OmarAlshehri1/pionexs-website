@@ -136,7 +136,7 @@ test('practice links retain verified destinations and hover/focus do not reflow 
   await expect(entries).toHaveCount(6);
   for (let index = 0; index < 6; index++) {
     const entry = entries.nth(index);
-    await expect(entry).toHaveAttribute('href', 'https://pionexs.com/services/');
+    await expect(entry).toHaveAttribute('href', `/services/#${practiceAreas.value[index]!.id}`);
     await entry.scrollIntoViewIfNeeded();
     const before = await entry.boundingBox();
     await entry.hover();

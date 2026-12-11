@@ -2,10 +2,10 @@
 
 ## Phase and authorization
 
-Current status: **Phase 06 implemented and locally validated; awaiting owner visual approval. Stop for owner visual approval before Phase 07.** Preserve all 23 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 06 accepted; expanded Phase 07 explicitly authorized and in progress. Stop for owner visual approval before Phase 08.** Preserve all 27 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
-- Implement only Phase 06 cinematic motion, single-scene scroll choreography, section transitions and premium interactions. Preserve verified content, original geometry and approved champagne material. Do not build secondary pages or proceed to Phase 07 without explicit approval.
+- Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Preserve approved homepage threshold choreography and source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.
 - Never push, deploy, change DNS, alter production infrastructure, or modify the live site without explicit approval. Preview deployment also needs approval.
 - Never modify original brand assets or unrelated repositories. Read-only use of an existing inspection tool is permitted; no changes to its installation.
 - Do not spawn agents unless explicitly authorized by the user or applicable instructions.

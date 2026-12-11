@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('global navigation preserves verified live destinations without exposing English', async ({
+test('global navigation uses implemented internal destinations without exposing English', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -18,7 +18,7 @@ test('global navigation preserves verified live destinations without exposing En
   ] as const) {
     await expect(navigation.getByRole('link', { name: label, exact: true })).toHaveAttribute(
       'href',
-      `https://pionexs.com/${slug}/`,
+      `/${slug}/`,
     );
   }
   await expect(page.getByRole('link', { name: 'English', exact: true })).toHaveCount(0);

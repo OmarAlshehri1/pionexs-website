@@ -17,14 +17,12 @@ describe('opening content and navigation contracts', () => {
       'contact',
     ]);
   });
-  it('keeps rebuilt navigation local and sends unrebuilt pages to exact verified live paths', () => {
+  it('keeps all six rebuilt Arabic routes local and English drafts unavailable', () => {
     expect(navigationHref('home')).toBe('/');
-    expect(navigationHref('about')).toBe('https://pionexs.com/about/');
-    expect(navigationHref('services')).toBe('https://pionexs.com/services/');
-    expect(navigationHref('contact')).toBe('https://pionexs.com/contact/');
-    expect(navigationHref('privacy')).toBe(
-      'https://pionexs.com/1%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/',
-    );
+    expect(navigationHref('about')).toBe('/about/');
+    expect(navigationHref('services')).toBe('/services/');
+    expect(navigationHref('contact')).toBe('/contact/');
+    expect(navigationHref('privacy')).toBe('/1سياسة-الخصوصية/');
     expect(navigationHref('home', 'en')).toBeUndefined();
   });
   it('updates to the latest section entering the reading area and recovers when scrolling up', () => {

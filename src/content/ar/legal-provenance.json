@@ -1,0 +1,20 @@
+{
+  "terms": {
+    "url": "https://pionexs.com/1%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85/",
+    "status": 200,
+    "observedAt": "2026-12-11",
+    "normalization": "whitespace only; paragraphs/headings joined with newline; source title duplicates excluded",
+    "sha256": "16616f4d24b21a9d99a383d1513ba74177521d75a1c19f9284c068a08dda5cb5",
+    "blocks": 18,
+    "evidence": "observed publication, not legal approval"
+  },
+  "privacy": {
+    "url": "https://pionexs.com/1%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+    "status": 200,
+    "observedAt": "2026-12-11",
+    "normalization": "whitespace only; paragraphs/headings joined with newline; source title duplicates excluded",
+    "sha256": "014e2c8cdbcea64e6f30f42c0c825afe1a9ea2ee8a316843f2372fbf48c30106",
+    "blocks": 17,
+    "evidence": "observed publication, not legal approval"
+  }
+}

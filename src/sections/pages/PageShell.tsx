@@ -1,0 +1,56 @@
+import '@/styles/pages.css';
+import { headers } from 'next/headers';
+import { pageStructuredData, serializeStructuredData } from '@/lib/seo/structured-data';
+import type { ReactNode } from 'react';
+import { GlobalHeader } from '@/components/layout/GlobalHeader';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SectionNavigation } from '@/components/navigation/SectionNavigation';
+import { HomeMotion } from '@/motion/HomeMotion';
+import { pageSections } from '@/content/ar/pages';
+
+export type SecondaryPageId = keyof typeof pageSections;
+export async function PageShell({
+  page,
+  children,
+}: {
+  page: SecondaryPageId;
+  children: ReactNode;
+}) {
+  const sections = pageSections[page];
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+  return (
+    <div className={`home-opening secondary-page page-${page}`} key={page}>
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: serializeStructuredData(pageStructuredData(page)) }}
+      />
+      <HomeMotion key={`motion:${page}`} />
+      <GlobalHeader current={page} />
+      <SectionNavigation key={`sections:${page}`} sections={sections} />
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
+      <SiteFooter startId="page-top" />
+    </div>
+  );
+}
+export function PageOpening({
+  title,
+  lead,
+  number,
+}: {
+  title: string;
+  lead?: string;
+  number: string;
+}) {
+  return (
+    <header id="page-top" className="page-opening" tabIndex={-1}>
+      <span className="page-edition" aria-hidden="true">
+        {number} / 06
+      </span>
+      <h1>{title}</h1>
+      {lead && <p>{lead}</p>}
+    </header>
+  );
+}

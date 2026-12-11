@@ -1,0 +1,335 @@
+/* Secondary pages: original editorial structures; the approved homepage remains intact. */
+.secondary-page {
+  --page-space: clamp(3.5rem, 7vw, 8rem);
+}
+.page-opening,
+.page-section,
+.legal-document {
+  padding: var(--page-space) var(--opening-gutter) var(--page-space) var(--opening-content-left);
+}
+.page-opening {
+  position: relative;
+  min-block-size: 25rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--brand-paper) 25%, transparent);
+}
+.page-edition {
+  display: block;
+  font:
+    0.8rem var(--font-english),
+    sans-serif;
+  direction: ltr;
+  text-align: right;
+  color: var(--brand-sand);
+  margin-block-end: 2rem;
+}
+.page-opening h1 {
+  font-size: clamp(3.5rem, 7vw, 8rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.page-opening > p {
+  max-inline-size: 32em;
+  margin-block-start: 2rem;
+  font-size: var(--text-lead);
+}
+.page-section {
+  position: relative;
+  isolation: isolate;
+}
+.page-section::before,
+.legal-document::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--opening-rail-width);
+  background: var(--brand-forest);
+  z-index: -1;
+}
+.page-section h2 {
+  font-size: clamp(2.25rem, 4vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.4;
+  margin-block-end: 2.5rem;
+}
+.page-prose {
+  font-size: var(--text-body);
+  line-height: 2;
+  max-inline-size: 45em;
+}
+.page-prose p + p {
+  margin-block-start: 1.75rem;
+}
+.about-profile {
+  background: var(--brand-paper);
+  color: var(--brand-forest);
+  --focus: var(--brand-forest);
+}
+.profile-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 4rem;
+}
+.about-values {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-self: end;
+}
+.about-values li {
+  font-size: clamp(2.25rem, 4vw, 4.5rem);
+  border-block-end: 1px solid var(--border);
+  padding-block: 1rem;
+}
+.founders-section {
+  background: var(--brand-forest);
+}
+.founder-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 4rem;
+  padding-block: 3rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--brand-paper) 30%, transparent);
+}
+.profile-index {
+  font:
+    clamp(3rem, 6vw, 6rem)/1 var(--font-english),
+    sans-serif;
+  color: var(--brand-sand);
+}
+.profile-role {
+  margin-block: 1.5rem 0.75rem;
+  color: var(--brand-sand);
+}
+.founder-profile h3 {
+  font-size: clamp(1.7rem, 2.5vw, 2.75rem);
+  font-weight: 400;
+}
+.founder-profile > p {
+  font-size: var(--text-body);
+  line-height: 2;
+}
+.team-section {
+  background: var(--brand-sand);
+  color: var(--brand-forest);
+  --focus: var(--brand-forest);
+}
+.alliances-section {
+  background: var(--brand-paper);
+  color: var(--brand-forest);
+  --focus: var(--brand-forest);
+}
+.service-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  background: var(--brand-paper);
+  color: var(--brand-forest);
+  --focus: var(--brand-forest);
+}
+.service-chapter:nth-of-type(even) {
+  background: var(--brand-sand);
+}
+.chapter-index {
+  display: block;
+  font:
+    clamp(4rem, 8vw, 8rem)/1 var(--font-english),
+    sans-serif;
+  margin-block-end: 2rem;
+}
+.service-chapter-title p {
+  max-inline-size: 30em;
+  font-size: var(--text-body);
+}
+.service-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-self: center;
+}
+.service-items li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid currentColor;
+  font-size: var(--text-body);
+}
+.service-items li > span {
+  font:
+    0.75rem var(--font-english),
+    sans-serif;
+  padding-block-start: 0.4rem;
+}
+.contact-directory h2 {
+  font-size: 1.1rem;
+  color: var(--brand-sand);
+}
+.directory-phone,
+.directory-email {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  text-decoration: none;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--brand-sand);
+  overflow-wrap: anywhere;
+}
+.directory-phone {
+  font:
+    clamp(2rem, 6vw, 7rem)/1.5 var(--font-english),
+    sans-serif;
+  color: var(--brand-sand);
+}
+.directory-email {
+  font-size: clamp(1.2rem, 2.7vw, 3rem);
+}
+.directory-social {
+  display: flex;
+  gap: 2rem;
+  margin-block-start: 2rem;
+}
+.office-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  background: var(--brand-paper);
+  color: var(--brand-forest);
+  --focus: var(--brand-forest);
+}
+.office-city {
+  font-size: var(--text-lead);
+  margin-block-end: 1rem;
+}
+.office-section address {
+  font-style: normal;
+  font-size: var(--text-lead);
+}
+.office-section address a {
+  display: block;
+  margin-block-start: 2rem;
+  font-size: var(--text-body);
+}
+.legal-document {
+  position: relative;
+  isolation: isolate;
+  background: var(--brand-paper);
+  color: var(--brand-forest);
+  --focus: var(--brand-forest);
+}
+.legal-introduction {
+  max-inline-size: 48em;
+  font-size: var(--text-lead);
+  line-height: 2;
+  margin-block-end: 4rem;
+}
+.legal-section {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 2.75rem;
+  border-block-start: 1px solid var(--border);
+}
+.legal-number {
+  font:
+    0.85rem var(--font-english),
+    sans-serif;
+  padding-block-start: 0.8rem;
+}
+.legal-section > div {
+  max-inline-size: 48em;
+}
+.legal-section h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 400;
+  margin-block-end: 1rem;
+}
+.legal-section p {
+  font-size: var(--text-body);
+  line-height: 2.1;
+}
+.legal-section p + p {
+  margin-block-start: 1.5rem;
+}
+.secondary-page a {
+  text-underline-offset: 0.3em;
+}
+.secondary-page section:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+.secondary-page h1:focus {
+  outline: none;
+}
+@media (max-width: 69.999rem) {
+  .page-opening,
+  .page-section,
+  .legal-document {
+    padding-inline: var(--opening-gutter);
+  }
+  .page-section::before,
+  .legal-document::before {
+    display: none;
+  }
+  .page-opening {
+    min-block-size: 20rem;
+  }
+}
+@media (max-width: 47.999rem) {
+  .page-opening {
+    padding-block: 2.5rem 3rem;
+    min-block-size: 0;
+  }
+  .page-opening h1 {
+    font-size: clamp(2.75rem, 12vw, 4.75rem);
+  }
+  .profile-composition,
+  .founder-profile,
+  .service-chapter,
+  .office-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .about-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+  .about-values li {
+    font-size: 2rem;
+  }
+  .legal-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .legal-section p {
+    line-height: 1.95;
+  }
+  .directory-phone {
+    font-size: clamp(1.7rem, 8.3vw, 3.5rem);
+  }
+  .page-section h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+@supports (padding: max(0px)) {
+  .home-opening {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+.legal-introduction,
+.legal-section > div {
+  max-inline-size: 44rem;
+}
+.page-not-found {
+  --opening-content-left: var(--opening-gutter);
+}
+
+.secondary-page main {
+  overflow-wrap: anywhere;
+}
+.directory-phone bdi,
+.directory-email bdi {
+  min-inline-size: 0;
+}

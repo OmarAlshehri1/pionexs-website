@@ -132,7 +132,7 @@ test('mobile uses shorter effects, secure credit and native touch without moving
   const row = page.locator('.practice-entry').first();
   await row.scrollIntoViewIfNeeded();
   const box = await row.boundingBox();
-  await expect(row).toHaveAttribute('href', 'https://pionexs.com/services/');
+  await expect(row).toHaveAttribute('href', '/services/#civil');
   expect(
     await page
       .locator('.home-opening')
@@ -155,16 +155,9 @@ test('mobile uses shorter effects, secure credit and native touch without moving
       { once: true },
     ),
   );
-  // Keep this destination check local; no request is sent to the existing service site.
-  await context.route('https://pionexs.com/services/', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'text/html',
-      body: '<title>Test destination</title>',
-    }),
-  );
   await row.tap();
-  await expect(page).toHaveURL('https://pionexs.com/services/');
+  await expect(page).toHaveURL(/\/services\/#civil$/);
+  await expect(page.locator('#civil-title')).toBeVisible();
   for (const axis of ['x', 'y', 'width', 'height'] as const)
     expect(touchBox?.[axis]).toBeCloseTo(box![axis], 3);
   await page.goto('/#contact');
