@@ -1,0 +1,97 @@
+# Controlled development roadmap
+
+**Only Phase 01 is authorized.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+
+## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
+
+- **Objectives/scope:** verify public site, reference experience, original identity and environment; define creative/engineering strategy. No application implementation.
+- **Dependencies:** authorized read-only assets and public sites; owner clarifications.
+- **Deliverables:** root README/AGENTS/gitignore and 15 focused documents, asset/content registers, six-page URL mapping, original homepage composition, quality strategies and local meaningful commits.
+- **Acceptance:** evidence/source status clear; no fabricated claims or restricted assets; essential identity/content gaps resolved or explicitly held open. Current status remains review/pending, not complete, while licensed type/English scope and other essential decisions are outstanding.
+- **Validation:** actual desktop/mobile Chrome inspection; 13-page AI PDF render/text/font inspection; sitemap/content checks; documentation link/whitespace/sensitive-path audit. No claim of application test passes.
+- **Git:** reviewed local documentation commits only, no push.
+- **Approval gate:** owner accepts findings/creative proposals and resolves or explicitly defers blockers with a bounded Arabic-first foundation scope, then explicitly approves Phase 02. Approval cannot retroactively make unverified facts verified.
+
+## Phase 02 — Project Foundation, Architecture & Design System
+
+- **Objectives/scope:** establish compatible stable stack, strict typing, server/client boundaries, route/content contracts, tokens and licensed typography foundations. Homepage remains the first product milestone.
+- **Dependencies:** explicit Phase 02 approval; accepted architecture/URL strategy; licensed fonts or owner-approved lawful substitute for actual typography work. Unapproved English copy remains unpublished.
+- **Deliverables:** framework/tooling setup, locked dependencies/LTS declaration, design tokens, semantic shell foundations, content provenance/locale model, baseline quality scripts and proposed CI checks. No full homepage/scene yet.
+- **Acceptance:** production build/typecheck/lint pass on selected runtime; engine/peer/licence compatibility recorded; Arabic URLs preserved; content works as server output; preview-indexing protections designed; CSP static/hash vs dynamic/nonce tradeoff resolved with actual build evidence.
+- **Validation:** compatibility spike, build/static checks, useful model/route tests, basic HTML/metadata/security-policy smoke checks and licensed font rendering/Arabic shaping specimens.
+- **Git:** coherent setup, token/content and tooling commits after relevant checks; no force installs to conceal peer issues.
+- **Approval gate:** owner reviews foundation/type specimens and explicitly approves Phase 03.
+
+## Phase 03 — Header, Section Navigation & Hero Composition
+
+- **Objectives/scope:** create official header, verified global links, page-specific left rail/mobile section disclosure, Arabic editorial hero with static symbol composition.
+- **Dependencies:** approved foundation, exact lockup derivative, reviewed hero copy, typography rights and source geometry.
+- **Deliverables:** responsive header/menu, reusable section registry/observer, semantic hero/fallback and reviewed desktop/mobile layouts. Locale switch appears only for approved available content.
+- **Acceptance:** distinct global/section navigation, keyboard and deep-link behavior, intentional physical left rail/right brand area, no overflow at target widths, readable no-JS title/CTA, correct contact link and metadata.
+- **Validation:** relevant component/E2E navigation/focus tests, reduced-motion checks, axe/manual keyboard, responsive/visual review, console checks and initial performance budget.
+- **Git:** separate coherent navigation and hero units if actually implemented/reviewed separately; update progress.
+- **Approval gate:** owner accepts composition and explicitly approves Phase 04.
+
+## Phase 04 — Interactive 3D Brand Experience
+
+- **Objectives/scope:** transform approved original symbol into a premium physical sculpture; integrate bounded pointer and scroll poses with static alternative.
+- **Dependencies:** approved Phase 03, clean vector geometry/owner derivative review, accepted lighting/material direction, bundle/geometry budgets.
+- **Deliverables:** isolated lazy-loaded R3F/Three scene, code extrusion unless topology evidence requires GLB, studio lighting, entrance/pose mapping, quality tiers and context-loss fallback.
+- **Acceptance:** front silhouette/voids match original; bevel preserves narrow strokes; no unrelated sculpture/spinning gimmick; title/CTA unobstructed; reduced motion/static/no-WebGL remain complete; scene disposes resources and pauses offscreen/hidden.
+- **Validation:** front-view overlay comparison, measured geometry/calls/chunks/frame time, browser/device rendering, context loss/chunk failure, CSP compatibility, repeated navigation and accessibility checks.
+- **Git:** actual reviewed geometry, scene and integration changes in natural meaningful units; restricted originals stay out.
+- **Approval gate:** owner approves brand sculpture fidelity/interaction and explicitly authorizes Phase 05.
+
+## Phase 05 — Complete Homepage Sections
+
+- **Objectives/scope:** finish verified homepage introduction, values/rationale, approved published statistics, six practice families, four-step process and contact/footer composition.
+- **Dependencies:** accepted Phase 04; owner review of any unusual service wording/statistical claims or copy edits; approved licensed media if used.
+- **Deliverables:** full Arabic homepage with varied editorial sections, source-linked content records, real internal links and complete legal/footer navigation. Other pages are not implicitly redesigned here.
+- **Acceptance:** source meaning/facts intact, no invented testimonials/vision/awards, section rail matches actual content, all essential content server-rendered, image rights/alt and metadata reviewed.
+- **Validation:** content comparison, link/heading/schema checks, responsive/axe/keyboard and no-JS checks, relevant visual baselines and budgets.
+- **Git:** commit coherent real sections/content integration as completed; update content provenance/progress.
+- **Approval gate:** owner approves complete homepage content/composition and explicitly approves Phase 06.
+
+## Phase 06 — Cinematic Motion & Interaction Refinement
+
+- **Objectives/scope:** refine continuous choreography and restrained reveals on an already functional homepage, without changing verified content.
+- **Dependencies:** accepted full homepage and scene; scoped timeline architecture and defined static/reduced-motion behavior.
+- **Deliverables:** coordinated GSAP/ScrollTrigger timelines, small hover/navigation transitions, scene pose continuity and documented motion tokens.
+- **Acceptance:** no scroll hijacking, long mandatory loader or reading delays; reduced-motion static path; no orphaned timelines/listeners; readable text and focus unaffected by scene layering.
+- **Validation:** actual scroll/pointer/touch recordings, deterministic pose/visual checks, reduced motion, resize/navigation teardown, CPU/GPU profiles and console errors across available browsers.
+- **Git:** commit reviewed choreography changes with measured observations, not arbitrary “polish” history.
+- **Approval gate:** owner accepts motion and explicitly approves Phase 07.
+
+## Phase 07 — Responsive Design, Localization & Accessibility
+
+- **Objectives/scope:** complete targeted mobile/tablet/landscape art direction, cross-locale layout if translations are approved, and manual accessibility refinement. These requirements must already be considered earlier.
+- **Dependencies:** accepted motion, licensed font coverage, approved English translations to publish an English experience. If translations remain pending, owner must explicitly approve Arabic-only delivery scope; no English placeholders.
+- **Deliverables:** all nine width/orientation checks, language availability/switching where supported, metadata/hreflang parity for published equivalents, corrected focus/reflow/screen-reader behaviors.
+- **Acceptance:** verified RTL/LTR reading, artistic placement preserved where desktop composition applies, no horizontal content overflow, usable zoom/reflow/targets/menus, reduced motion/static graphics, no critical accessibility defects.
+- **Validation:** Chromium/Firefox/WebKit as supported, physical mobile devices, keyboard, VoiceOver and NVDA where available, axe/contrast/zoom, locale navigation and SEO checks. Record unavailable manual coverage.
+- **Git:** coherent responsive, locale and accessibility corrections with regression checks/progress evidence.
+- **Approval gate:** owner reviews devices/locales and explicitly approves Phase 08; unverified language content cannot pass as translated.
+
+## Phase 08 — Security, SEO, Performance & Engineering Quality Assurance
+
+- **Objectives/scope:** integrated production-build validation and remediation of controls designed throughout; complete homepage quality report and migration readiness.
+- **Dependencies:** accepted responsive/localized scope; selected hosting model, contact delivery/retention decisions if a form is included; approved content/schema; agreed production coverage for all six URLs.
+- **Deliverables:** validated headers/CSP, dependency/security report, SEO/redirect/media preservation tests, performance profiles, cross-browser/accessibility results and residual-risk register; CI gates enabled as authorized.
+- **Acceptance:** applicable checks pass, documented exceptions reviewed; no fabricated compliance/CWV claims; performance targets assessed with real evidence; staging/production indexability separation; no unresolved critical defects or lost legacy routes.
+- **Validation:** full relevant suite, production build, browser E2E/axe/visuals, mocked form abuse tests, header/CSP enforcement, schema/links, Lighthouse medians and device/GPU checks. Field results remain post-release.
+- **Git:** fixes tied to actual findings, coherent commits and final evidence; no blind audit-force upgrades.
+- **Approval gate:** owner accepts quality/risk report and explicitly authorizes preview deployment in Phase 09. This does not yet authorize production DNS cutover.
+
+## Phase 09 — Preview Deployment & Production Migration
+
+- **Objectives/scope:** deploy approved preview for review, then migrate production only after a separate explicit release approval.
+- **Dependencies:** accepted QA; authorized hosting/account access; all existing public routes/media preserved or an explicitly approved routing plan; domain/TLS/redirect inventory and rollback prepared.
+- **Deliverables:** protected/noindex preview, preview smoke report, concrete release/rollback plan, owner-approved cutover, post-release monitoring and Search Console actions only with account authorization.
+- **Acceptance:** preview reviewed; production URLs/canonicals/robots/sitemap correct; no homepage-only replacement that drops five pages; secrets/headers verified; HTTPS and contact delivery tested safely; rollback ready.
+- **Validation:** production-preview checks, migration row/asset checks, owner review; after approval, production smoke/headers/robots/redirect checks, authorized search monitoring and later field CWV.
+- **Git:** reviewed release/configuration changes with genuine commits. Pushing requires explicit approval independent of local commit permission; no unapproved infrastructure actions.
+- **Approval gates:** first explicit preview-deployment permission; then separate explicit production/DNS permission based on concrete reviewable preview and release plan. Enable HSTS/subdomain/preload only after applicable verification and approval. Stop if account/infrastructure access or retained-page readiness is missing.
+
+## Beyond the homepage
+
+The current nine-phase product scope prioritizes the homepage. Rebuilding the about/services/contact/legal pages requires a separately approved scope/sequence; preserving them at production migration is mandatory. Do not imply that Phase 05 automatically implements all pages, or that links to routes missing in a new deployment are acceptable at cutover.
