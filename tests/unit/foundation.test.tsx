@@ -23,3 +23,14 @@ it('renders a safe external link with explicit relationship protections', () => 
   expect(screen.getByRole('link')).toHaveAttribute('rel', 'noopener noreferrer');
   expect(screen.getByRole('link')).toHaveAttribute('href', 'https://pionexs.com/');
 });
+
+it('opens explicitly requested external credits in a protected new tab', () => {
+  render(
+    <ExternalLink href="https://velonweb.com/" newTab>
+      VelonWeb
+    </ExternalLink>,
+  );
+  const credit = screen.getByRole('link', { name: 'VelonWeb' });
+  expect(credit).toHaveAttribute('target', '_blank');
+  expect(credit).toHaveAttribute('rel', 'noopener noreferrer');
+});

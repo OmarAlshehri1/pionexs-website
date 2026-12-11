@@ -39,7 +39,7 @@ test('section rail stays physically left, updates on scrolling and contains only
   const first = rail.getByRole('link', { name: /الرئيسية/ });
   const last = rail.getByRole('link', { name: /تواصل معنا/ });
   await expect(first).toHaveAttribute('aria-current', 'location');
-  expect(await rail.getByRole('link').count()).toBe(2);
+  expect(await rail.getByRole('link').count()).toBe(6);
   const railBox = (await rail.boundingBox())!;
   const titleBox = (await page.locator('.hero-title-group').boundingBox())!;
   const stageBox = (await page.locator('.brand-presentation').boundingBox())!;
@@ -51,7 +51,7 @@ test('section rail stays physically left, updates on scrolling and contains only
   for (const anchor of anchors) await expect(page.locator(anchor)).toHaveCount(1);
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(last).toHaveAttribute('aria-current', 'location');
-  await expect(rail).toHaveAttribute('data-tone', 'paper');
+  await expect(rail).toHaveAttribute('data-tone', 'forest');
   const lane = await page.locator('.opening-contact').evaluate((footer) => {
     const style = getComputedStyle(footer, '::before');
     return { color: style.backgroundColor, width: Number.parseFloat(style.width) };
@@ -76,9 +76,11 @@ test('direct hashes and mobile page index remain separate from global pages', as
   await page.goto('/#contact');
   const index = page.getByRole('navigation', { name: 'أقسام الصفحة للجوال' });
   // The mobile index scrolls with the opening, so scroll back to use it.
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.locator('.mobile-section-disclosure > summary').click();
   await index.getByRole('link', { name: /تواصل معنا/ }).click();
   await expect(page).toHaveURL(/#contact$/);
+  await page.locator('.mobile-section-disclosure > summary').click();
   await expect(index.getByRole('link', { name: /تواصل معنا/ })).toHaveAttribute(
     'aria-current',
     'location',
@@ -145,12 +147,13 @@ test('native mobile navigation and section links work without JavaScript', async
   await toggle.click();
   await expect(page.getByRole('navigation', { name: 'التنقل الرئيسي للجوال' })).toBeVisible();
   await toggle.click();
+  await page.locator('.mobile-section-disclosure > summary').click();
   await page
     .getByRole('navigation', { name: 'أقسام الصفحة للجوال' })
     .getByRole('link', { name: /تواصل معنا/ })
     .click();
   await expect(page).toHaveURL(/#contact$/);
-  await expect(page.getByRole('heading', { name: 'تواصل معنا', exact: true })).toBeVisible();
+  await expect(page.locator('#contact-title')).toBeVisible();
   await context.close();
 });
 

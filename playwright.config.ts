@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: './tests/e2e',
   testMatch: development
     ? 'development.spec.ts'
-    : ['foundation.spec.ts', 'opening.spec.ts', 'sculpture.spec.ts'],
+    : ['foundation.spec.ts', 'opening.spec.ts', 'sculpture.spec.ts', 'homepage.spec.ts'],
   fullyParallel: true,
   outputDir: development ? 'test-results/development' : 'test-results/production',
   forbidOnly: !!process.env.CI,

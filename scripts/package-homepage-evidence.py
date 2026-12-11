@@ -1,0 +1,72 @@
+"""Package the manifest-listed Phase 05 visual evidence using only Python's standard library."""
+
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+root = Path(__file__).resolve().parents[1]
+directory = root / "artifacts" / "phase05" / "final"
+manifest = json.loads((directory / "manifest.json").read_text())
+images = [item["name"] for item in manifest["files"]]
+recordings = [item["name"] for item in manifest["recordings"]]
+required = ["index.html", "README.txt", "manifest.json", *images, *recordings]
+if len(required) != len(set(required)):
+    raise ValueError("Visual evidence manifest contains duplicate paths.")
+for name in required:
+    path = directory / name
+    if path.resolve().parent != directory.resolve() or not path.is_file() or not path.stat().st_size:
+        raise ValueError(f"Missing, empty or unsafe evidence path: {name}")
+
+
+class GalleryFiles(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.images = []
+        self.videos = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "img":
+            self.images.append(attributes.get("src"))
+        if tag == "video":
+            self.videos.append(attributes.get("src"))
+        for key in ("src", "href"):
+            value = attributes.get(key, "")
+            if value and not value.startswith("#") and value not in required:
+                raise ValueError(f"Gallery reference missing from package: {value}")
+
+
+gallery = GalleryFiles()
+gallery.feed((directory / "index.html").read_text())
+if sorted(gallery.images) != sorted(images) or sorted(gallery.videos) != sorted(recordings):
+    raise ValueError("Gallery and manifest media do not match.")
+for recording in manifest["recordings"]:
+    samples = recording["samples"]
+    if samples[0] != 0 or any(b - a > recording["viewport"] + 1 for a, b in zip(samples, samples[1:])):
+        raise ValueError("Walkthrough samples do not cover the page continuously.")
+    if recording["endY"] + recording["viewport"] < recording["pageHeight"] - 2:
+        raise ValueError("Walkthrough does not reach the complete footer.")
+
+archive = directory.parent / "pionexs-phase05-visual-review.zip"
+with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=6) as bundle:
+    for name in required:
+        bundle.write(directory / name, arcname=str(Path("pionexs-phase05-review") / name))
+with ZipFile(archive) as bundle:
+    if bundle.testzip() is not None or len(bundle.namelist()) != len(required):
+        raise ValueError("ZIP integrity verification failed.")
+    for name in required:
+        if bundle.read(str(Path("pionexs-phase05-review") / name)) != (directory / name).read_bytes():
+            raise ValueError(f"Archived evidence differs from its source: {name}")
+summary = {
+    "archive": str(archive.relative_to(root)),
+    "files": len(required),
+    "screenshots": len(images),
+    "recordings": len(recordings),
+    "bytes": archive.stat().st_size,
+    "sha256": sha256(archive.read_bytes()).hexdigest(),
+    "integrity": "passed",
+}
+(directory.parent / "archive.json").write_text(json.dumps(summary, indent=2) + "\n")
+print(json.dumps(summary, indent=2))
