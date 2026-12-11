@@ -37,3 +37,26 @@ The exact six Arabic paths and proposed English equivalents are centralized in s
 ## Phase 03 navigation policy
 
 The local root opening is implemented but unpublished. `navigationHref` uses `/` for it and exact existing https://pionexs.com destinations for unrebuilt global/legal routes. No fake local pages, broken section anchors or English navigation. Only introduction/contact anchors exist. Six-page register, false publication flags, empty sitemap and noindex remain intact. No redirect, WordPress/media, DNS or migration changes occurred; live-page preservation remains a release requirement.
+
+## Phase 07 actual local route mapping — 11 December 2026
+
+Fresh ordinary Chrome retrieval of the public page sitemap still lists exactly the six content URLs below. Observed header/footer/page links exposed no additional content paths. A supplementary site:pionexs.com search returned no results; this does not prove that no historical/indexed URLs exist. Public search is not Search Console or a historical backlink export. A complete pre-cutover crawl/account export remains required.
+
+| Existing path        | Implemented local destination | Current behavior                                                                           |
+| -------------------- | ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `/`                  | `/`                           | Arabic 200; approved threshold homepage retained                                           |
+| `/about/`            | `/about/`                     | Arabic 200; complete source introduction, values, both founders, team and success partners |
+| `/services/`         | `/services/`                  | Arabic 200; six actual family anchors and all 30 subservices; source page order retained   |
+| `/contact/`          | `/contact/`                   | Arabic 200; verified direct channels, office/map/social; no fake form                      |
+| `/1الشروط-والأحكام/` | Same exact slug               | Arabic 200; all source legal blocks retained                                               |
+| `/1سياسة-الخصوصية/`  | Same exact slug               | Arabic 200; all source legal blocks retained                                               |
+| `/sitemap.xml`       | `/sitemap.xml`                | 200 XML; empty while publication/indexing remain disabled                                  |
+| `/page-sitemap.xml`  | `/sitemap.xml`                | Local one-hop 308 compatibility mapping                                                    |
+| `/sitemap_index.xml` | `/sitemap.xml`                | Local one-hop 308 compatibility mapping                                                    |
+| `/wp-sitemap.xml`    | `/sitemap.xml`                | Local one-hop 308 compatibility mapping                                                    |
+
+Legal handling decodes the framework path parameter once, normalizes NFC, and accepts only the two exact leading-1 slugs. Decoded/encoded/decomposed input and unknown-path genuine 404s are tested. No double decoding or blanket redirect to home. Global links now resolve internally; homepage practice/footer links address stable `/services/#civil`, `#commercial`, `#criminal`, `#administrative`, `#medical`, `#personal` destinations.
+
+English paths remain unavailable/404, with explicit Arabic-only implemented locale lists, false publication flags, no language switch, no English sitemap or hreflang. All Arabic routes remain preview noindex/nofollow; no production indexing or remote redirect/deployment/DNS/WordPress change occurred.
+
+Legacy upload/CDN URLs (original logo, hero photo, about portraits and decorative WordPress images) remain a distinct migration obligation. Unconfirmed rights/person mapping prevent copying them automatically. The rebuilt UI uses approved original brand derivatives and text biographies without broken image placeholders; this does not authorize orphaning historic `/wp-content/uploads/` or CDN media at cutover. Inventory all media, approve rights/preservation/redirect destinations and verify coexistence/rollback before migration.

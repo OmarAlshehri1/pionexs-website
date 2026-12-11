@@ -1,4 +1,31 @@
-# Project progress — Phase 06 complete for visual review
+# Project progress — Phase 07 complete for visual review
+
+Updated: **11 December 2026, Asia/Riyadh**. Owner accepted Phase 06 threshold choreography and expanded Phase 07 to all six existing pages. **Complete website implemented and locally validated. Stop before Phase 08 for explicit owner visual approval.** All original 27 commits remain; three genuine Phase 07 increments make **30 total**. No push/deployment/WordPress/DNS/indexing/English publication.
+
+## Current delivery and evidence
+
+All six exact Arabic routes, distinct secondary editorial layouts, all 30 sourced subservices, exact legal wording/provenance, real global links and per-page rails/mobile indices. Source contact channels, branded 404, route focus/history and approved footer credit work across pages. Homepage sculpture/threshold and original brand assets remain. Complete **151-row bilingual review** is offline-only; English application templates and publication remain approval-bound.
+
+- Production-mode preview: <http://127.0.0.1:3100/>.
+- [Full Phase 07 report](PHASE_07_REVIEW.md), [paired translations](BILINGUAL_REVIEW.md), [production approval register](PRODUCTION_APPROVAL_REGISTER.md).
+- Gallery: `artifacts/phase07/final/index.html` — **89 screenshots**, complete offline bilingual HTML and two actual six-page tours.
+- Desktop/mobile tours: **56.60s / 84.88s**.
+- ZIP: `artifacts/phase07/pionexs-phase07-visual-review.zip` — **95 files, 41,116,802 bytes / 39.21 MiB**. CRC, source-byte, gallery-reference and complete per-page coverage verification pass.
+- SHA-256: `cf7b11411d7af339280ac4ba309be462db5b072d55e542777ff6ba9e73d8b4ee`.
+
+## Validation and practical limits
+
+Strict TypeScript/ESLint/Prettier, **34 unit/component tests / nine files**, asset/font hashes and production build pass. **216 production browser checks / 72 each Chromium, Firefox, WebKit** and **six development checks** pass; final production run has no retries/skips. Audit zero; dependencies/lock unchanged. Coverage includes all six routes, nine normal/200% text widths, short laptop/landscape/tablet, real touch/keyboard, no-JS/fallback, route focus/history, encoded legal paths, 404s, axe, CSP/security/nonces and English/sitemap guards.
+
+Actual homepage initial JS **144,776 gzip-equivalent bytes** (−47 versus Phase 06), deferred **208,171 unchanged**, CSS **11,742 (+1,548)**; fonts/images unchanged. Each secondary page initial JS **143,770**, deferred **zero**, zero canvas; full per-page payload table/method in report. No physical-device/Core Web Vitals claim.
+
+Five actual rendered passes are documented. VoiceOver was available but speech was not tested; native browser-UI zoom, physical devices, forced colors/native Arabic specialist, Lighthouse and field CWV remain unverified. Source claims/biographies, contact discrepancy, registered naming, legal policies, translations, Shamel rights, photography and complete media/indexed-URL migration remain production gates. The licensed OFL substitute fonts are unchanged. Ready for visual review, with **Phase 08 explicitly gated**.
+
+## Local history
+
+`9636417` completes verified Arabic routes and guarded drafts. `18f0d69` validates the complete site and packages evidence; the final documentation increment is recorded in `git log`; total after handoff is 30. Preserve all original history through `88ecc91`.
+
+# Historical Phase 06 progress
 
 Updated: **11 December 2026, Asia/Riyadh**. Owner accepted Phase 05 and authorized Phase 06. **Motion/choreography is implemented and locally validated. Stop before Phase 07 for explicit owner visual approval.** All original 23 commits remain; four coherent Phase 06 increments make **27 total** after the final documentation handoff. Working evidence is local; nothing pushed or deployed.
 
@@ -226,6 +253,6 @@ Three rendered review stages now include desktop section/whole-page rhythm, actu
 
 Owner accepted Phase 05 and authorized Phase 06, preserving the 23-commit baseline. Central native motion effects/shared scroll scheduler, reversible single-scene choreography, section/value/figure accents, directional practice feedback, progressive process rules and persistent page progress are implemented. First two rendered review passes compare actual threshold/recession recordings and full-page sections. Strict checks, 28 unit/component tests, asset integrity and production build pass; expanded production browser run, mobile/polish review, final evidence/profile and gate documentation remain in progress. No completion or physical-device performance claim.
 
-## Phase 07 implementation checkpoint
+## Historical Phase 07 implementation checkpoint
 
 Owner approved Phase 06 and expanded Phase 07 to all six pages. About, services/30 subservices, dedicated contact, exact-source terms/privacy and branded 404 are implemented, with local global links, page-specific rails/mobile indices, route focus and retained threshold homepage. Fresh source review confirms the same six public pages; exact legal provenance hashes and complete bilingual review are prepared. Strict checks (34 unit/component tests) and an initial production build pass; browser URL inspection found encoded legal params and duplicate keys, now corrected in source. Final multi-route browser/reflow/SEO/CSP tests, five rendered reviews, per-page measurements and evidence remain pending. No completion claim or publication.

@@ -1,6 +1,6 @@
 # Pionexs — PIONEERS law & healthcare
 
-Arabic-first foundation for **رواد القانون والصحة**. **Phase 06 is implemented and locally validated; awaiting owner visual approval before Phase 07.** The complete sourced Arabic homepage now adds coordinated editorial motion, reversible navigation/process progress and one scroll-choreographed sculpture. It includes the editorial opening, approved original-symbol sculpture/SVG alternative, about/values, rationale/statistics, six practices, four process stages, contact and full footer. This local preview does not replace the six-page live website.
+Complete Arabic-first local website for **رواد القانون والصحة**. **Phase 07 is implemented and locally validated; awaiting owner visual approval before Phase 08.** All six verified pages now share real global navigation, page-specific indices and the approved footer; the homepage preserves its original-symbol threshold choreography. English translations remain an offline approval draft. No deployment or indexing.
 
 ## Run locally
 
@@ -40,9 +40,10 @@ To inspect the actual production build locally (port 3000 must be free):
 ## Current structure
 
 ```text
-src/app/                 Arabic document/complete homepage, dev specimen, 404, robots/sitemap
+src/app/                 six Arabic routes, dynamic legal documents, dev specimens, branded 404, robots/sitemap
 src/components/          global header, native mobile menu, section index, brand images, skip link
-src/sections/home/       source-backed hero, about, rationale, practices, process and contact
+src/sections/home/       approved source-backed homepage and threshold choreography
+src/sections/pages/      distinct about, six-practice services, contact and exact legal layouts
 src/features/            server SVG presentation, lazy Three/Fiber scene and adaptive rendering
 src/motion/              native effects, shared scroll scheduler and bounded scene choreography
 src/config/              environment, route/navigation and locale publication contracts
@@ -57,28 +58,32 @@ tests/                  meaningful unit/component and three-browser E2E checks
 .github/workflows/       reproducible quality/browser CI; no deployment jobs
 ```
 
-The header, all homepage content and footer are server-rendered. Native menu enhancement, section observation and an isolated lazy graphics gate use client boundaries. Unrebuilt global links use exact verified live-site URLs; the local section index links only to six implemented homepage groups. Three 0.187.0/Fiber 9.8.2 are now isolated behind a dynamic import; GSAP and Drei remain uninstalled. Reduced motion/save-data/low-memory/no-WebGL retain the SVG.
+The header, all essential page content and footer are server-rendered. Typed per-page section definitions drive physical-left rails and native mobile indices. Internal Next links disable prefetch and preserve route/history/focus behavior. Only the homepage loads deferred Three/Fiber; no GSAP/Drei or new dependency was added. Reduced motion/save-data/low-memory/no-WebGL retain the SVG.
 
 ## Design and evidence
 
-See the [Phase 06 review](docs/PHASE_06_REVIEW.md) for motion architecture, two choreography concepts, five review passes, profiling/measurements and limitations. Open `artifacts/phase06/final/index.html` for 52 screenshots, two slow full-page walkthroughs and two concept comparisons, or share `artifacts/phase06/pionexs-phase06-visual-review.zip`.
+See the [Phase 07 review](docs/PHASE_07_REVIEW.md) for all six exact routes, page art direction, five rendered passes, actual payloads and validation limits. Open `artifacts/phase07/final/index.html` or share `artifacts/phase07/pionexs-phase07-visual-review.zip` (89 screenshots, two complete site tours and full offline bilingual review; 95 files). [151 paired translation rows](docs/BILINGUAL_REVIEW.md) remain drafts except the previously approved name/credit wording; legal prose requires specialist/owner approval. No public English route exists.
+
+Exact Arabic paths: `/`, `/about/`, `/services/`, `/contact/`, `/1الشروط-والأحكام/`, `/1سياسة-الخصوصية/`. All are implemented; unknown/English routes are real 404s. Publication-aware canonical/hreflang/sitemap architecture stays disabled for this noindex preview.
+
+Recreate evidence with a built production-mode preview on port 3100 and installed Chrome; outputs remain ignored:
 
 ```sh
-./scripts/npm.sh exec -- node scripts/capture-motion.mjs
-MEASURE_PHASE=phase06 ./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs
-./scripts/npm.sh exec -- node scripts/profile-motion.mjs
-EVIDENCE_PHASE=phase06 python3 scripts/package-homepage-evidence.py
+./scripts/npm.sh exec -- node scripts/render-translation-review.mjs
+./scripts/npm.sh exec -- node scripts/capture-site.mjs
+EVIDENCE_PHASE=phase07 python3 scripts/package-homepage-evidence.py
+./scripts/npm.sh exec -- node scripts/measure-pages.mjs
 ```
 
-Concept capture also needs the local development server on port 3000. Run profiling without simultaneous tests/captures. The [Phase 05 content review](docs/PHASE_05_REVIEW.md) and [Phase 04 sculpture review](docs/PHASE_04_REVIEW.md) remain accepted historical records; earlier artifacts are preserved separately. No new dependency; native effects retain the enforced CSP and complete server HTML.
+Run payload measurement without simultaneous tests/captures. The [Phase 06 motion review](docs/PHASE_06_REVIEW.md) and earlier evidence remain accepted historical records. The full generated bilingual HTML is a local file, never a production asset.
 
 Official colors: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed interim **Tajawal** Arabic and **Manrope** English are self-hosted (SIL OFL 1.1); Shamel rights remain pending. The isolated symbol uses four original filled vector paths, not a traced replacement. The expanded lockup preserves the supplied raster proportions; a final expanded vector export remains a production-quality asset gate.
 
 Sources: [existing website](https://pionexs.com/), authorized original identity assets, [creative reference](https://grlicalaw.com/). Statistics/services remain unchanged in local records and flagged for production confirmation. English drafts are not imported by routes/components or published.
 
-Phase 06 passed strict `check` (29 unit/component tests), production build, **147 production browser tests** (49 per engine) and **six development tests**. Audit: zero vulnerabilities. All nine approved widths and 200% text reflow are covered. Normal browser checks found no console errors/CSP violations in Chromium, Firefox or WebKit; motion-specific tests include live preferences, animation failure, reverse progress and guarded reviews. Production CSP and preview noindex remain enforced. No dependencies were added. Software-rendered payload observations are documented; physical-device, manual assistive-technology and field-CWV validation remain outstanding.
+Strict types, lint, formatting, **34 unit/component tests**, reviewed hashes, production build, **216 production browser checks (72 each Chromium/Firefox/WebKit)** and **six development checks** pass; dependency audit zero. Production CSP/noindex and guarded English publication remain. Actual per-page payload measurements and manual screen-reader/native-zoom/physical-device limits are in the report; automated axe success does not establish full conformance.
 
-See [progress](docs/PROGRESS.md) for current results and limits. Generated evidence and browser reports remain ignored; original private assets and reference captures are excluded from Git.
+See [progress](docs/PROGRESS.md) and the [production approval register](docs/PRODUCTION_APPROVAL_REGISTER.md). Generated evidence and browser reports remain ignored; private originals and reference captures are excluded from Git.
 
 ## Documentation
 

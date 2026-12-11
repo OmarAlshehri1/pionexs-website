@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Phase 06 accepted; expanded Phase 07 explicitly authorized and in progress. Stop for owner visual approval before Phase 08.** Preserve all 27 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 07 implemented and locally validated; stop for owner visual approval before Phase 08.** Preserve all 27 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Preserve approved homepage threshold choreography and source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.

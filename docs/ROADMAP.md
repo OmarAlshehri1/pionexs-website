@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phases 01–05 accepted; Phase 06 implemented and locally validated; stop for owner visual approval before Phase 07.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phases 01–06 accepted; expanded Phase 07 implemented and locally validated; stop for owner visual approval before Phase 08.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
@@ -62,7 +62,7 @@ Implemented and locally validated on 11 December 2026. See PHASE_05_REVIEW.md: c
 
 ## Phase 06 — Cinematic Motion & Interaction Refinement
 
-Implemented locally on 11 December 2026. See PHASE_06_REVIEW.md for native motion architecture, two recorded sculpture concepts, five rendered review passes, 29 unit/component and 147 production-browser checks, six development checks, build, actual software-browser profiling and packaged evidence. Await explicit owner visual approval before Phase 07.
+Implemented locally on 11 December 2026. See PHASE_06_REVIEW.md for native motion architecture, two recorded sculpture concepts, five rendered review passes, 29 unit/component and 147 production-browser checks, six development checks, build, actual software-browser profiling and packaged evidence. Accepted by the owner; expanded Phase 07 subsequently authorized.
 
 - **Objectives/scope:** refine continuous choreography and restrained reveals on an already functional homepage, without changing verified content.
 - **Dependencies:** accepted full homepage and scene; scoped timeline architecture and defined static/reduced-motion behavior.
@@ -72,15 +72,16 @@ Implemented locally on 11 December 2026. See PHASE_06_REVIEW.md for native motio
 - **Git:** commit reviewed choreography changes with measured observations, not arbitrary “polish” history.
 - **Approval gate:** owner accepts motion and explicitly approves Phase 07.
 
-## Phase 07 — Responsive Design, Localization & Accessibility
+## Phase 07 — Complete Website, Responsive Excellence, Localization & Accessibility
 
-- **Objectives/scope:** complete targeted mobile/tablet/landscape art direction, cross-locale layout if translations are approved, and manual accessibility refinement. These requirements must already be considered earlier.
-- **Dependencies:** accepted motion, licensed font coverage, approved English translations to publish an English experience. If translations remain pending, owner must explicitly approve Arabic-only delivery scope; no English placeholders.
-- **Deliverables:** all nine width/orientation checks, language availability/switching where supported, metadata/hreflang parity for published equivalents, corrected focus/reflow/screen-reader behaviors.
-- **Acceptance:** verified RTL/LTR reading, artistic placement preserved where desktop composition applies, no horizontal content overflow, usable zoom/reflow/targets/menus, reduced motion/static graphics, no critical accessibility defects.
-- **Validation:** Chromium/Firefox/WebKit as supported, physical mobile devices, keyboard, VoiceOver and NVDA where available, axe/contrast/zoom, locale navigation and SEO checks. Record unavailable manual coverage.
-- **Git:** coherent responsive, locale and accessibility corrections with regression checks/progress evidence.
-- **Approval gate:** owner reviews devices/locales and explicitly approves Phase 08; unverified language content cannot pass as translated.
+Owner expanded this phase to all six verified Arabic pages and accepted Phase 06 threshold choreography. Implemented locally on 11 December 2026; see [PHASE_07_REVIEW.md](PHASE_07_REVIEW.md). Await explicit visual approval before Phase 08.
+
+- **Objectives/scope:** complete about/services/contact/exact legal routes alongside the approved homepage, page-specific indices, guarded full bilingual drafts, responsive/accessibility/SEO/security/payload review.
+- **Deliverables:** six real source-preserving routes, shared actual global navigation, page-specific physical-left rail/native mobile indices, branded 404, 151 paired translation review rows; nine widths/enlarged text/orientation checks; 89-image/two-tour gallery and validated 95-file ZIP.
+- **Acceptance evidence:** strict checks, 34 unit/component tests, production build, 216 production-browser checks across three engines, six development checks and audit zero. English remains offline unapproved review; no public switch or indexing. See report for actual payload measurements, five review passes and manual/hardware limits.
+- **Remaining coverage:** actual VoiceOver/NVDA speech, native browser-UI zoom, physical devices/forced colors/native-Arabic specialist, Lighthouse/field CWV and production-register decisions remain explicit. Automated success is not full WCAG conformance.
+- **Git:** three coherent local increments preserve all 27 preceding commits; no push or deployment.
+- **Approval gate:** owner visually accepts the complete website and explicitly approves Phase 08. Production release, English publication and indexing require their own approval.
 
 ## Phase 08 — Security, SEO, Performance & Engineering Quality Assurance
 
