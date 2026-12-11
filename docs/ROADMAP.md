@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phase 01 is accepted for foundation development; Phase 02 is implemented under explicit owner authorization. Phase 03 is not approved.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phase 01 accepted; Phase 02 accepted; Phase 03 explicitly authorized, implemented and locally validated. Await owner visual approval before Phase 04.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
@@ -14,7 +14,7 @@
 
 ## Phase 02 — Project Foundation, Architecture & Design System
 
-Implementation/validation completed locally on 11 December 2026; owner typography/foundation review is the next gate. See PROGRESS.md for evidence.
+Implementation/validation completed locally on 11 December 2026 and accepted by the owner to proceed to Phase 03. See PROGRESS.md for current evidence.
 
 - **Objectives/scope:** establish compatible stable stack, strict typing, server/client boundaries, route/content contracts, tokens and licensed typography foundations. Homepage remains the first product milestone.
 - **Dependencies:** explicit Phase 02 approval; accepted architecture/URL strategy; licensed fonts or owner-approved lawful substitute for actual typography work. Unapproved English copy remains unpublished.
@@ -25,6 +25,8 @@ Implementation/validation completed locally on 11 December 2026; owner typograph
 - **Approval gate:** owner reviews foundation/type specimens and explicitly approves Phase 03.
 
 ## Phase 03 — Header, Section Navigation & Hero Composition
+
+Implemented and locally validated on 11 December 2026. Five rendered review stages, six-width screenshots/interaction states/video, 20 unit/component, 78 production-browser, 6 development-browser and 9 repeated focus checks are recorded in PROGRESS.md and PHASE_03_REVIEW.md. Await visual approval; Phase 04 has not begun.
 
 - **Objectives/scope:** create official header, verified global links, page-specific left rail/mobile section disclosure, Arabic editorial hero with static symbol composition.
 - **Dependencies:** approved foundation, exact lockup derivative, reviewed hero copy, typography rights and source geometry.

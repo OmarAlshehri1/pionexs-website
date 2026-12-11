@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current authorization: **Phase 03 — premium header, reusable section navigation and editorial hero opening**, explicitly approved by the owner after Phase 02. Preserve all ten existing commits and the validated foundation. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 03 implemented and locally validated; stop for owner visual approval before Phase 04.** Phase 03 was explicitly approved after Phase 02. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement only Phase 03 header/global navigation, real page-section targets, editorial hero, monumental static original-symbol presentation, mobile navigation and restrained initial motion. Do not build all homepage sections, secondary pages, final Three.js scene or advanced choreography; Phase 04+ requires approval.
@@ -37,7 +37,7 @@ Prohibit generic AI layouts, repetitive rounded card grids, excessive glass, ran
 
 - Use the pinned Node 24.24.0/npm 11.21.3 environment; the ignored project-local runtime is selected by `scripts/npm.sh` when available. Never replace the system runtime or alter other projects. Use `npm ci` and preserve exact lockfile integrity.
 - Read installed Next documentation for changed APIs. Keep automatic framework agent-file generation/upgrades disabled so project instructions and dependency decisions remain controlled. Generated next-env.d.ts is ignored.
-- Keep the root foundation noindex and the developer specimen unavailable in production builds. Never publish English draft imports, unimplemented sitemap URLs or invented company schema. Production readiness requires all legacy routes/media, not merely this preview.
+- Keep the root opening preview noindex and the developer specimen unavailable in production builds. Never publish English draft imports, unimplemented sitemap URLs or invented company schema. Production readiness requires all legacy routes/media, not merely this preview.
 - Keep all authored components server-first. Do not install GSAP/Three/Fiber/Drei until the approved phase requires them. Future motion/WebGL must preserve current CSP, fallback, responsive and accessibility guarantees or document/test an intentional reviewed policy change.
 - Use centralized tokens and explicitly licensed Tajawal/Manrope derivatives. Only the three named OFL font exceptions are allowed; original Shamel/source identity files and unconfirmed photos remain excluded. Brand/font changes require provenance/hash and visual review.
 - Validate actual changes with `check`, production build and relevant Playwright mode. Production browser tests use port 3100; development mode uses 3000. Mac WebKit link traversal tests use Option+Tab. Never confuse browser automation evaluation with a parser-injection security test.

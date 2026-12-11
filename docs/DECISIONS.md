@@ -37,7 +37,7 @@ Date: 11 December 2026. “Proposed” means no implementation or phase approval
 
 ## Readiness interpretation
 
-The owner explicitly accepted Phase 01 for foundation development and authorized Phase 02. Preserve original identity/palette and website-source content, including unchanged published statistics/services locally. Pending font, translation, photography, legal and contact reviews are production gates, not local-foundation blockers. No Phase 03, remote push or deployment approval has been given.
+The owner explicitly accepted Phase 01 for foundation development and authorized Phase 02. Preserve original identity/palette and website-source content, including unchanged published statistics/services locally. Pending font, translation, photography, legal and contact reviews are production gates, not local-foundation blockers. At that Phase 02 checkpoint, Phase 03 was not yet approved; the later explicit approval is recorded below. Remote push and deployment remain unauthorized.
 
 ## Phase 02 resolved implementation decisions
 
@@ -48,4 +48,15 @@ The owner explicitly accepted Phase 01 for foundation development and authorized
 - **D19 — Draft scope:** local sourced English homepage/services translation records, including all 30 service entries, remain draft and unavailable to public route/components. Detailed about/contact/legal translations require later review; do not describe the whole site as approved bilingual content.
 - **D20 — Phase 02 verification:** clean install, strict static checks, 13 unit/component tests, production build, 54 production browser tests and 6 development browser tests passed locally. Audit zero findings. Workflow configured/parsed and equivalent commands executed locally, not remotely. No deployment/push.
 
-Foundation implementation is complete and ready for owner visual/typography review. Explicit approval is still required to start Phase 03. All unresolved production requirements above remain, with licensed interim typography and draft preparation explicitly allowed locally. Phase 01 history and source inventory remain intact.
+The foundation was completed for owner visual/typography review; the owner subsequently approved Phase 03, as recorded below. All unresolved production requirements above remain, with licensed interim typography and draft preparation explicitly allowed locally. Phase 01 history and source inventory remain intact.
+
+## Phase 03 accepted authorization and implementation decisions
+
+The owner explicitly approved Phase 03 after reviewing Phase 02. This supersedes the historical “not approved” status above. Phase 03 is implemented, awaiting visual approval before Phase 04.
+
+- **D21 — Separate global/section navigation:** four verified global labels use local home and exact live fallback URLs for unrebuilt pages. Section links include only real introduction/contact targets; no fake pages/English switch.
+- **D22 — Native mobile disclosure:** in-flow details/summary preserves no-JS access, native semantics and readable hero. Minimal client logic handles dismissal/focus/resize; no modal or body lock. Retained focus intent resolves CSS-hide-before-resize ordering.
+- **D23 — Original static symbol stage:** exact reviewed symbol, monumental physical-right placement, stable server boundary and restrained CSS depth. No Three.js yet. Essential content is independent of future rendering.
+- **D24 — Typography and motion restraint:** retain licensed Tajawal/Manrope after three rendered creative passes; exact source H1, excerpted support and verified phone. Concurrent CSS entrances and reduced-motion behavior require no animation library or CSP change.
+- **D25 — Legible scrolled rail:** continuous solid forest desktop lane through the compact contact endpoint prevents labels disappearing at a surface boundary. Full-opacity active numerals pass contrast. No gradient/blend layer.
+- **D26 — Actual evidence and gate:** 20 unit/component, 78 production-browser, 6 development-browser and 9 repeated focus cases pass; strict checks/build/assets pass, audit zero. Six-width captures/states/video remain outside tracked files. No push/deployment or Phase 04 execution; owner visual approval is the next gate.

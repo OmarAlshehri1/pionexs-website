@@ -33,3 +33,7 @@ No DNS/deployment/redirect changes or push occurred during discovery.
 ## Phase 02 route status
 
 The exact six Arabic paths and proposed English equivalents are centralized in src/config/routes.ts. Only the local root foundation is implemented; all publication flags remain false. Other pages return genuine 404s rather than misleading placeholders. This is safe for local foundation work and **not** a production migration state. Empty generated sitemap and forced noindex keep the study unpublished. No redirect rules or existing URL changes were introduced; retaining WordPress pages/media remains a separate release gate.
+
+## Phase 03 navigation policy
+
+The local root opening is implemented but unpublished. `navigationHref` uses `/` for it and exact existing https://pionexs.com destinations for unrebuilt global/legal routes. No fake local pages, broken section anchors or English navigation. Only introduction/contact anchors exist. Six-page register, false publication flags, empty sitemap and noindex remain intact. No redirect, WordPress/media, DNS or migration changes occurred; live-page preservation remains a release requirement.

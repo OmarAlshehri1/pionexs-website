@@ -77,3 +77,7 @@ Sources: [Next CSP guidance](https://nextjs.org/docs/app/guides/content-security
 - CI is least privilege, immutable action pins, no persistent checkout credentials and no deployment secrets; workflow syntax and local commands validated. GitHub-hosted execution has not occurred.
 
 Controls and tests establish this foundation's observed behavior only, not complete security. Hosting headers/caching, HSTS, future form abuse/retention/provider controls and asset permissions remain release-stage checks.
+
+## Phase 03 regression verification
+
+Enforced production CSP, cryptographic request nonces, dynamic SSR/no-store, baseline headers and preview noindex are unchanged. CSS-only entrances, native disclosure and IntersectionObserver require no unsafe-inline/eval, style-attribute, remote-asset or worker exception. All three engines pass production error/header/nonce/parser-injection tests and no-JS opening access. Development stays report-only; typography specimen remains production 404. Dependency graph unchanged; audit zero findings. No HSTS/deploy/provider introduced. Phase 04 must separately verify canvas/assets/workers against the current policy rather than silently broadening it.

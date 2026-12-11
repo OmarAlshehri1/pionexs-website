@@ -1,6 +1,6 @@
 # Pionexs — PIONEERS law & healthcare
 
-Arabic-first foundation for **رواد القانون والصحة**. **Phase 02 is implemented and locally validated. Stop before Phase 03 until the owner explicitly approves.** This is a design-system study, not the final homepage or a deployable replacement for the six-page live website.
+Arabic-first foundation for **رواد القانون والصحة**. **Phase 03 is implemented and locally validated; awaiting owner visual approval before Phase 04.** The opening includes the global header, section navigation and editorial hero with a temporary static official symbol. This local preview does not replace the six-page live website.
 
 ## Run locally
 
@@ -11,7 +11,8 @@ Use **Node 24.24.0 LTS / npm 11.21.3**. `.node-version`, `.nvmrc`, package engin
 ./scripts/npm.sh run dev
 ```
 
-- Foundation: <http://127.0.0.1:3000/>
+- Development opening: <http://127.0.0.1:3000/>
+- Built production-mode review: <http://127.0.0.1:3100/> (while the review server runs).
 - Local typography specimen: <http://127.0.0.1:3000/dev/typography/> — development only, 404 in every production build.
 - Optional settings: copy `.env.example` to `.env.local`. No secrets are needed. `SITE_ENV` and `APP_ORIGIN` are validated; all current routes remain noindex even with production settings.
 
@@ -38,8 +39,10 @@ To inspect the actual production build locally (port 3000 must be free):
 ## Current structure
 
 ```text
-src/app/                 Arabic document/root foundation, dev specimen, 404, robots/sitemap
-src/components/          foundation study, reviewed brand images, skip link, safe external link
+src/app/                 Arabic document/home opening, dev specimen, 404, robots/sitemap
+src/components/          global header, native mobile menu, section index, brand images, skip link
+src/sections/home/       source-backed hero and compact real contact endpoint
+src/features/            stable static brand-presentation boundary for Phase 04
 src/config/              environment, route/navigation and locale publication contracts
 src/content/             source-linked Arabic data, company contacts, unapproved English drafts
 src/lib/                 URL safety, security headers/CSP, metadata and JSON-LD utilities
@@ -47,18 +50,22 @@ src/proxy.ts             fresh request nonces, noindex and uncached document res
 src/styles/              official/semantic tokens, responsive CSS, local licensed fonts
 public/brand/            original-outline symbol, lossless expanded lockup, provenance
 licenses/fonts/          OFL notices and exact font source/derivative hashes
-scripts/                 local runtime wrapper, runtime and asset checks
+scripts/                 local runtime wrapper, asset checks and browser capture helper
 tests/                  meaningful unit/component and three-browser E2E checks
 .github/workflows/       reproducible quality/browser CI; no deployment jobs
 ```
 
-No empty animation/WebGL/homepage-section directories or placeholder components are created. Those boundaries are documented for later implementation; GSAP, Three.js, Fiber and Drei are not installed.
+The header and hero content are server-rendered. Only the native menu enhancement and section-state observer require small client boundaries. Unrebuilt global links use exact verified live-site URLs; the local section index links only to implemented introduction/contact targets. GSAP, Three.js, Fiber and Drei are not installed; no dependencies were added in Phase 03.
 
 ## Design and evidence
 
 Official colors: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed interim **Tajawal** Arabic and **Manrope** English are self-hosted (SIL OFL 1.1); Shamel rights remain pending. The isolated symbol uses four original filled vector paths, not a traced replacement. The expanded lockup preserves the supplied raster proportions; a final expanded vector export remains a production-quality asset gate.
 
 Sources: [existing website](https://pionexs.com/), authorized original identity assets, [creative reference](https://grlicalaw.com/). Statistics/services remain unchanged in local records and flagged for production confirmation. English drafts are not imported by routes/components or published.
+
+Phase 03 passed `check` (20 unit/component tests), production build, 78 production browser tests, 6 development tests and 9 repeated menu-focus checks across all three engines. Audit: zero vulnerabilities. All nine approved widths and 200% text reflow are covered. Production CSP and preview noindex remain enforced.
+
+[Creative review and Phase 04 requirements](docs/PHASE_03_REVIEW.md) records five actual review stages. Regenerate the six-width screenshots, interaction states and walkthrough with `./scripts/npm.sh exec -- node scripts/capture-opening.mjs` against the built port-3100 server. Evidence is ignored under `artifacts/phase03/final/`; browser reports are separated under `playwright-report/production/` and `playwright-report/development/`. See [progress](docs/PROGRESS.md) for exact results and limits.
 
 ## Documentation
 

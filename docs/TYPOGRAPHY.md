@@ -27,3 +27,7 @@ Both selected families use SIL OFL 1.1. Full notices and input/output hashes are
 - Generated review screenshots: `artifacts/phase02/foundation-{desktop,mobile}.png` and `typography-{desktop,mobile}.png`. Artifacts are ignored, project-owned output and can be regenerated; no reference screenshots are committed.
 
 Review covers Arabic/English headings, regular/bold samples, paragraphs, numerals, diacritics/joins, email/phone isolation and mobile wrapping. Automated browser tests complement visual inspection; they do not replace native-reader typography review or physical device testing. Headings permit emergency word wrapping for 200% text at 320px rather than allowing long Latin brand words to overflow.
+
+## Phase 03 hero evaluation
+
+Retained Tajawal 400/700 after actual desktop/mobile hero review: regular opening, bold central phrase and sand emphasis, followed by the smaller final line of the same verified source sentence. It remains one semantic H1. No font binaries, weights, licences or loading strategy changed; no unlicensed Shamel. Manrope remains for Latin/numerals. All nine widths also pass 200% root-text reflow; unchanged phone digits use bdi/wbr for safe narrow wrapping. Final rendered evidence is under ignored artifacts/phase03/final; native-reader visual approval remains pending.

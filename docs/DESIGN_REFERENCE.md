@@ -58,3 +58,7 @@ Proposed digital palette roles: official green background, warm white text, sand
 ## Proposed motion language
 
 Keep content present on the server. Stage only opacity/translation and sculpture depth; never wait for 3D to reveal essential text. Initial targets for prototyping: 400–800ms entrance, 120–200ms hover, mild pointer tilt capped around 3–5 degrees, one restrained scroll pose progression. These are proposals, not observed reference timings. No perpetual spinning, forced scroll hijacking, cursor replacement or long mandatory loader. Reduced motion uses a static composition. Reserve enough space for a static fallback before any canvas mounts.
+
+## Phase 03 rendered adaptation
+
+Reinspected the loaded reference in actual Chromium at desktop/mobile sizes, including scrolling, pointer movement and menu. Implemented original code with the physical left rail, off-center Arabic editorial column and monumental right official symbol. The four-link global header is required for the verified multi-page Pioneers site. Mobile uses a native in-flow global disclosure and separate compact page index rather than a title-covering overlay. The solid forest plane, sand symbol and original artwork replace reference-specific materials/branding. The interim symbol is static, not completed 3D. Five actual review stages and their screenshot findings are recorded in [PHASE_03_REVIEW.md](PHASE_03_REVIEW.md).
