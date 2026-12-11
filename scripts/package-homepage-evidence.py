@@ -1,13 +1,18 @@
-"""Package the manifest-listed Phase 05 visual evidence using only Python's standard library."""
+"""Package manifest-listed local homepage visual evidence using only Python's standard library."""
 
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import os
+import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 root = Path(__file__).resolve().parents[1]
-directory = root / "artifacts" / "phase05" / "final"
+phase = os.environ.get("EVIDENCE_PHASE", "phase05")
+if not re.fullmatch(r"phase[0-9]{2}", phase):
+    raise ValueError("Invalid local evidence phase.")
+directory = root / "artifacts" / phase / "final"
 manifest = json.loads((directory / "manifest.json").read_text())
 images = [item["name"] for item in manifest["files"]]
 recordings = [item["name"] for item in manifest["recordings"]]
@@ -43,21 +48,23 @@ gallery.feed((directory / "index.html").read_text())
 if sorted(gallery.images) != sorted(images) or sorted(gallery.videos) != sorted(recordings):
     raise ValueError("Gallery and manifest media do not match.")
 for recording in manifest["recordings"]:
+    if recording.get("kind") == "concept":
+        continue
     samples = recording["samples"]
     if samples[0] != 0 or any(b - a > recording["viewport"] + 1 for a, b in zip(samples, samples[1:])):
         raise ValueError("Walkthrough samples do not cover the page continuously.")
     if recording["endY"] + recording["viewport"] < recording["pageHeight"] - 2:
         raise ValueError("Walkthrough does not reach the complete footer.")
 
-archive = directory.parent / "pionexs-phase05-visual-review.zip"
+archive = directory.parent / f"pionexs-{phase}-visual-review.zip"
 with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=6) as bundle:
     for name in required:
-        bundle.write(directory / name, arcname=str(Path("pionexs-phase05-review") / name))
+        bundle.write(directory / name, arcname=str(Path(f"pionexs-{phase}-review") / name))
 with ZipFile(archive) as bundle:
     if bundle.testzip() is not None or len(bundle.namelist()) != len(required):
         raise ValueError("ZIP integrity verification failed.")
     for name in required:
-        if bundle.read(str(Path("pionexs-phase05-review") / name)) != (directory / name).read_bytes():
+        if bundle.read(str(Path(f"pionexs-{phase}-review") / name)) != (directory / name).read_bytes():
             raise ValueError(f"Archived evidence differs from its source: {name}")
 summary = {
     "archive": str(archive.relative_to(root)),

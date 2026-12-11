@@ -142,8 +142,13 @@ test('practice links retain verified destinations and hover/focus do not reflow 
     await entry.hover();
     await page.waitForTimeout(190);
     expect(await entry.boundingBox()).toEqual(before);
-    await expect(entry).toHaveCSS('background-color', 'rgb(34, 77, 61)');
-    await expect(entry).toHaveCSS('color', 'rgb(255, 249, 247)');
+    await expect(entry).toHaveCSS('color', 'rgb(34, 77, 61)');
+    expect(await entry.evaluate((el) => getComputedStyle(el, '::before').backgroundColor)).toBe(
+      'rgb(227, 199, 167)',
+    );
+    await expect
+      .poll(() => entry.evaluate((el) => getComputedStyle(el, '::before').transform))
+      .toBe('matrix(1, 0, 0, 1, 0, 0)');
     await entry.focus();
     await expect(entry).toBeFocused();
   }

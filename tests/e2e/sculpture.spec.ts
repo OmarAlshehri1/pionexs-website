@@ -230,7 +230,9 @@ test('initialized scene resizes across all nine approved widths without overflow
     const stage = (await page.locator('.brand-presentation').boundingBox())!;
     const canvas = (await page.locator('canvas').boundingBox())!;
     expect(canvas.width).toBeCloseTo(stage.width, 0);
-    expect(canvas.height).toBeCloseTo(stage.height, 0);
+    const viewport = (await page.locator('.sculpture-viewport').boundingBox())!;
+    expect(canvas.height).toBeCloseTo(viewport.height, 0);
+    expect(viewport.height - stage.height).toBe(width < 768 ? 0 : 180);
     expect(canvas.x).toBeGreaterThanOrEqual(0);
     expect(canvas.x + canvas.width).toBeLessThanOrEqual(width);
   }
