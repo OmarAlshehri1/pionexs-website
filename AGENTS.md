@@ -2,10 +2,10 @@
 
 ## Phase and authorization
 
-Current status: **Phase 03 implemented and locally validated; stop for owner visual approval before Phase 04.** Phase 03 was explicitly approved after Phase 02. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 04 explicitly authorized by the owner after screenshot review; implementation in progress. Stop for owner visual approval before Phase 05.** Phase 03 was accepted by the owner. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
-- Implement only Phase 03 header/global navigation, real page-section targets, editorial hero, monumental static original-symbol presentation, mobile navigation and restrained initial motion. Do not build all homepage sections, secondary pages, final Three.js scene or advanced choreography; Phase 04+ requires approval.
+- Implement only Phase 04 original-symbol 3D sculpture, bounded pointer/introductory scroll interaction, adaptive rendering, SVG fallback and requested Phase 03 visual refinements. Do not build all homepage sections, secondary pages or advanced choreography; Phase 05+ requires explicit approval.
 - Never push, deploy, change DNS, alter production infrastructure, or modify the live site without explicit approval. Preview deployment also needs approval.
 - Never modify original brand assets or unrelated repositories. Read-only use of an existing inspection tool is permitted; no changes to its installation.
 - Do not spawn agents unless explicitly authorized by the user or applicable instructions.

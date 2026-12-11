@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phase 01 accepted; Phase 02 accepted; Phase 03 explicitly authorized, implemented and locally validated. Await owner visual approval before Phase 04.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phases 01–03 accepted; Phase 04 explicitly authorized by owner screenshot review and in progress. Phase 05 remains gated.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
@@ -26,7 +26,7 @@ Implementation/validation completed locally on 11 December 2026 and accepted by 
 
 ## Phase 03 — Header, Section Navigation & Hero Composition
 
-Implemented and locally validated on 11 December 2026. Five rendered review stages, six-width screenshots/interaction states/video, 20 unit/component, 78 production-browser, 6 development-browser and 9 repeated focus checks are recorded in PROGRESS.md and PHASE_03_REVIEW.md. Await visual approval; Phase 04 has not begun.
+Implemented and locally validated on 11 December 2026. Five rendered review stages, six-width screenshots/interaction states/video, 20 unit/component, 78 production-browser, 6 development-browser and 9 repeated focus checks are recorded in PROGRESS.md and PHASE_03_REVIEW.md. Accepted by owner screenshot review; Phase 04 subsequently authorized.
 
 - **Objectives/scope:** create official header, verified global links, page-specific left rail/mobile section disclosure, Arabic editorial hero with static symbol composition.
 - **Dependencies:** approved foundation, exact lockup derivative, reviewed hero copy, typography rights and source geometry.

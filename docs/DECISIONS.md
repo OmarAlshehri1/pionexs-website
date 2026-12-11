@@ -60,3 +60,9 @@ The owner explicitly approved Phase 03 after reviewing Phase 02. This supersedes
 - **D24 — Typography and motion restraint:** retain licensed Tajawal/Manrope after three rendered creative passes; exact source H1, excerpted support and verified phone. Concurrent CSS entrances and reduced-motion behavior require no animation library or CSP change.
 - **D25 — Legible scrolled rail:** continuous solid forest desktop lane through the compact contact endpoint prevents labels disappearing at a surface boundary. Full-opacity active numerals pass contrast. No gradient/blend layer.
 - **D26 — Actual evidence and gate:** 20 unit/component, 78 production-browser, 6 development-browser and 9 repeated focus cases pass; strict checks/build/assets pass, audit zero. Six-width captures/states/video remain outside tracked files. No push/deployment or Phase 04 execution; owner visual approval is the next gate.
+
+## Phase 04 authorization and initial engineering decisions
+
+- **D27 — Owner-authorized scope:** owner accepted actual Phase 03 desktop/menu screenshots and explicitly requested Phase 04 implementation. Preserve all 14 earlier commits, verified wording and local-only work. Phase 05, push, preview deployment and production remain unauthorized.
+- **D28 — Compatible isolated renderer:** Three 0.187.0 and React Three Fiber 9.8.2 (MIT), @types/three 0.187.0 (MIT development-only), exact lockfile. Registry/installed peer metadata matches React 19.3.1; no Drei/GSAP or external HDR needed. R3F createRoot targets a CSS-sized canvas directly, avoiding Canvas helper inline styles under the existing CSP.
+- **D29 — Original topology:** unchanged hash-reviewed SVG parsed with SVGLoader; four disconnected shapes and seven opposite-winding holes. Normalize only by translation/uniform scale/y inversion. Tests bound bevel expansion, finite triangulation/normals and 30k-triangle budget. Front rendered fidelity review remains required.

@@ -1,3 +1,9 @@
+# Phase 04 current work
+
+Owner explicitly approved Phase 04 after actual Phase 03 desktop/menu screenshot review on 11 December 2026. All earlier 14 commits are preserved. Phase 04 implementation is in progress; Phase 05 and deployment remain gated.
+
+Clean `npm ci` succeeded before dependency additions. Exact Three 0.187.0 / Fiber 9.8.2 / @types/three 0.187.0 installed without peer overrides; audit at installation reports zero vulnerabilities. Four new geometry/quality/pose tests pass. Browser rendering and complete final validation are pending. No completion or GPU-performance claim is made at this checkpoint.
+
 # Project progress
 
 Updated: **11 December 2026, Asia/Riyadh**.
