@@ -33,6 +33,7 @@ export function HomeMotion({ concept = 'threshold' }: { concept?: ChoreographyCo
       const scrubs: Scrub[] = [];
       let disposed = false;
       const animate = (element: Element, frames: Keyframe[], options: KeyframeAnimationOptions) => {
+        if (disposed) return undefined;
         try {
           const animation = element.animate(frames, options);
           animations.add(animation);
@@ -46,6 +47,7 @@ export function HomeMotion({ concept = 'threshold' }: { concept?: ChoreographyCo
       const stagger = mobile.matches ? motion.mobileStagger : motion.stagger;
       const observer = new IntersectionObserver(
         (entries) => {
+          if (disposed) return;
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
             observer.unobserve(entry.target);
