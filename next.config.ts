@@ -1,0 +1,21 @@
+import type { NextConfig } from 'next';
+import { baselineHeaders } from './src/lib/security/headers';
+
+const nextConfig: NextConfig = {
+  turbopack: { root: process.cwd() },
+  agentRules: false,
+  devIndicators: false,
+  experimental: { agentUpgrade: false },
+  poweredByHeader: false,
+  trailingSlash: true,
+  async headers() {
+    return [{ source: '/:path*', headers: [...baselineHeaders] }];
+  },
+  images: {
+    remotePatterns: [],
+    formats: ['image/avif', 'image/webp'],
+    dangerouslyAllowSVG: false,
+  },
+};
+
+export default nextConfig;

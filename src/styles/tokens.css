@@ -1,0 +1,75 @@
+:root {
+  --brand-forest: #224d3d;
+  --brand-sand: #e3c7a7;
+  --brand-paper: #fff9f7;
+
+  --surface: var(--brand-paper);
+  --surface-inverse: var(--brand-forest);
+  --foreground: var(--brand-forest);
+  --foreground-inverse: var(--brand-paper);
+  --accent: var(--brand-sand);
+  --border: color-mix(in srgb, var(--brand-forest) 22%, var(--brand-paper));
+  --border-strong: var(--brand-forest);
+  --interactive: var(--brand-forest);
+  --interactive-hover: color-mix(in srgb, var(--brand-forest) 88%, black);
+  --focus: var(--brand-forest);
+
+  --text-caption: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.875rem);
+  --text-heading: clamp(2rem, 1.5rem + 2vw, 3.75rem);
+  --text-display: clamp(2.75rem, 1.7rem + 4vw, 6.5rem);
+  --leading-body: 1.85;
+  --leading-heading: 1.3;
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-section: clamp(3.5rem, 2rem + 5vw, 8rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 4rem);
+  --width-content: 88rem;
+  --width-prose: 36em;
+  --target-size: 2.75rem;
+
+  --layer-base: 0;
+  --layer-art: 1;
+  --layer-navigation: 10;
+  --layer-overlay: 20;
+  --layer-focus: 30;
+  --duration-fast: 150ms;
+  --duration-standard: 400ms;
+  --duration-scene: 800ms;
+  --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --motion-distance: 1rem;
+}
+
+@theme inline {
+  --color-forest: var(--brand-forest);
+  --color-sand: var(--brand-sand);
+  --color-paper: var(--brand-paper);
+  --font-ar: var(--font-arabic);
+  --font-en: var(--font-english);
+}
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-standard: 0ms;
+    --duration-scene: 0ms;
+    --motion-distance: 0rem;
+  }
+}

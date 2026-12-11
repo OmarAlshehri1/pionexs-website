@@ -1,0 +1,12 @@
+.next/
+.tools/
+node_modules/
+package-lock.json
+artifacts/
+playwright-report/
+test-results/
+next-env.d.ts
+public/brand/*.svg
+public/brand/*.png
+src/styles/fonts/
+licenses/

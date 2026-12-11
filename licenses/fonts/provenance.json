@@ -1,0 +1,29 @@
+[
+  {
+    "file": "tajawal-regular.woff2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/tajawal",
+    "sourceFile": "Tajawal-Regular.ttf",
+    "sourceSha256": "6882892da3e03527d5db2bbab3b48bde6ef2e878a43f522d1a4eebda90010a19",
+    "sha256": "ba425a642526de51b37c35d59c4e110c242c700173d42ee9e9f1c9fb43519e65",
+    "bytes": 20860,
+    "license": "SIL OFL 1.1"
+  },
+  {
+    "file": "tajawal-bold.woff2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/tajawal",
+    "sourceFile": "Tajawal-Bold.ttf",
+    "sourceSha256": "0342ab6b74b6bd1b4b5bf7beda45a9734a2b3147a31e8a3a45b6a3417a52d9d7",
+    "sha256": "4e4028f1a9ee1342cb0b7dd4535308956985a41c89a41663ab548adf13eafc57",
+    "bytes": 20940,
+    "license": "SIL OFL 1.1"
+  },
+  {
+    "file": "manrope-variable.woff2",
+    "source": "https://github.com/google/fonts/tree/main/ofl/manrope",
+    "sourceFile": "Manrope[wght].ttf",
+    "sourceSha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+    "sha256": "cdd3f6788984a717c19258045ba6a7edd09da922fae9bc91e0254787de2281ba",
+    "bytes": 53744,
+    "license": "SIL OFL 1.1"
+  }
+]

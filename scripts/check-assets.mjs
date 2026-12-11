@@ -1,0 +1,22 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const manifest = JSON.parse(readFileSync('public/brand/provenance.json', 'utf8'));
+for (const { file, sha256 } of manifest.derivatives) {
+  const data = readFileSync(`public/brand/${file}`);
+  if (createHash('sha256').update(data).digest('hex') !== sha256) {
+    throw new Error(`Asset differs from reviewed provenance: ${file}`);
+  }
+}
+for (const file of readdirSync('public/brand').filter((file) => file.endsWith('.svg'))) {
+  const svg = readFileSync(`public/brand/${file}`, 'utf8');
+  if (
+    /<(?:script|foreignObject|image|use|style|a)\b|\bon\w+\s*=|\b(?:href|src)\s*=|url\(|<!DOCTYPE|<!ENTITY/i.test(
+      svg,
+    )
+  ) {
+    throw new Error(`Unsafe or unreviewed SVG constructs: ${file}`);
+  }
+  if (!svg.includes('viewBox=')) throw new Error(`Missing original proportions: ${file}`);
+}
+console.log('Reviewed asset hashes and SVG safety checks passed.');

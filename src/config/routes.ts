@@ -1,0 +1,62 @@
+import { locales, type Locale } from './locales';
+
+export const routes = {
+  home: { ar: '/', en: '/en/', label: 'الرئيسية', implemented: true, published: false },
+  about: {
+    ar: '/about/',
+    en: '/en/about/',
+    label: 'نبذة عنا',
+    implemented: false,
+    published: false,
+  },
+  services: {
+    ar: '/services/',
+    en: '/en/services/',
+    label: 'خدماتنا',
+    implemented: false,
+    published: false,
+  },
+  contact: {
+    ar: '/contact/',
+    en: '/en/contact/',
+    label: 'تواصل معنا',
+    implemented: false,
+    published: false,
+  },
+  terms: {
+    ar: '/1الشروط-والأحكام/',
+    en: '/en/terms/',
+    label: 'الشروط والأحكام',
+    implemented: false,
+    published: false,
+  },
+  privacy: {
+    ar: '/1سياسة-الخصوصية/',
+    en: '/en/privacy/',
+    label: 'سياسة الخصوصية',
+    implemented: false,
+    published: false,
+  },
+} as const;
+
+export type RouteId = keyof typeof routes;
+export const globalNavigation = [
+  'home',
+  'about',
+  'services',
+  'contact',
+] as const satisfies readonly RouteId[];
+
+export function publicPath(id: RouteId, locale: Locale): string | undefined {
+  const route = routes[id];
+  return locales[locale].contentApproved && route.implemented && route.published
+    ? route[locale]
+    : undefined;
+}
+
+export function publishedRoutes(locale: Locale) {
+  return (Object.keys(routes) as RouteId[]).flatMap((id) => {
+    const path = publicPath(id, locale);
+    return path ? [{ id, path }] : [];
+  });
+}

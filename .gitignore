@@ -36,3 +36,10 @@ source-assets/
 
 # Approved licensed webfonts may later receive narrow explicit exceptions.
 # Keep package lockfiles tracked once implementation is authorized.
+
+# Project-local runtime and generated evidence
+.tools/
+artifacts/
+!.env.example
+# Reviewed OFL-licensed derivatives only
+!src/styles/fonts/*.woff2

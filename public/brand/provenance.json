@@ -1,0 +1,22 @@
+{
+  "identitySourceSha256": "44957014a3c503170cd1584b4b761175e923e086607a782682740155edcac64a",
+  "authorization": "Owner Phase 02 brief authorizes original brand asset preparation; originals retained outside repository.",
+  "transformations": {
+    "symbol.svg": "Read-only Poppler page conversion; isolate four original filled paths; tight original bounds; SVGO 4.1.0 precision 5. No traced/redrawn geometry, scripts, raster or external references.",
+    "wordmark.webp": "Lossless WebP conversion with Sharp 0.35.6; original 845x418 canvas and alpha preserved, metadata stripped."
+  },
+  "derivatives": [
+    {
+      "file": "symbol.svg",
+      "sha256": "7a494ab4cdff09621b0f8eb10b47fa09c7e8fb7946c10d4c8cf8ff4a5f7daed6",
+      "bytes": 4320,
+      "source": "pioneers identity  (2).ai, PDF page 2, original central symbol paths"
+    },
+    {
+      "file": "wordmark.webp",
+      "sha256": "86dd9eaa48a0b0b493092061582243faef6bc04a16d1a095c0b48a68c6c1837b",
+      "bytes": 78108,
+      "source": "newlogo.png, owner-supplied expanded bilingual lockup"
+    }
+  ]
+}
