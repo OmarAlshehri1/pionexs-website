@@ -158,14 +158,19 @@ function Sculpture({
     if (!group.current || !controls.active) return;
     const base = introductoryPose(controls.x, controls.y, 0, controls.mobile);
     const choreography = sculptureChoreography(controls.scroll, controls.mobile, controls.concept);
+    const travel = Math.sin(controls.scroll * Math.PI * 5);
+    const journey = gl.domElement.closest('.home-journey');
     const target = controls.front
       ? { x: 0, y: 0, z: 0, offsetY: 0, scale: 1 }
       : {
           x: base.x + choreography.x,
-          y: base.y + choreography.y,
-          z: base.z + choreography.z,
-          offsetY: choreography.offsetY,
-          scale: choreography.scale,
+          y: base.y + choreography.y + (journey ? travel * 0.34 : 0),
+          z:
+            base.z +
+            choreography.z +
+            (journey ? Math.sin(controls.scroll * Math.PI * 4) * 0.045 : 0),
+          offsetY: journey ? 0 : choreography.offsetY,
+          scale: journey ? 1 - Math.sin(controls.scroll * Math.PI * 3) * 0.035 : choreography.scale,
         };
     const rotation = group.current.rotation;
     rotation.x = dampPose(rotation.x, target.x, delta);
@@ -295,6 +300,15 @@ export async function mountSculpture(
   const pointer = (event: PointerEvent) => {
     if (event.pointerType !== 'mouse' || controls.mobile) return;
     const rect = stage.getBoundingClientRect();
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    ) {
+      leave();
+      return;
+    }
     controls.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     controls.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
     wake();
@@ -312,14 +326,21 @@ export async function mountSculpture(
   };
   const scroll = () => {
     if (!controls.active) return;
-    controls.scroll = Math.max(0, Math.min(1, (scrollY - heroTop) / (heroHeight * 0.8)));
+    controls.scroll = stage.closest('.home-journey')
+      ? Number(stage.dataset.journeyProgress ?? 0)
+      : Math.max(0, Math.min(1, (scrollY - heroTop) / (heroHeight * 0.8)));
+    if (stage.closest('.home-journey')) {
+      controls.x = Math.sin(controls.scroll * Math.PI * 6) * 2;
+      controls.y = Math.sin(controls.scroll * Math.PI * 4);
+    }
     wake();
   };
   let unsubscribeScroll = () => {};
   const heroResize = new ResizeObserver(measureHero);
   async function configure() {
     if (closed) return;
-    const { width, height } = stage.getBoundingClientRect();
+    const width = stage.offsetWidth;
+    const height = stage.offsetHeight;
     controls.mobile = matchMedia('(max-width: 767px), (pointer: coarse)').matches;
     const aspect = width / Math.max(height, 1);
     const distance = controls.mobile ? 7.7 : 8.5;
@@ -328,7 +349,7 @@ export async function mountSculpture(
       : new PerspectiveCamera(controls.mobile ? 33 : 30, aspect, 0.1, 40);
     // Extend the single drawing surface below the stage without moving the canvas in CSS.
     // Off-axis framing preserves the approved original viewport/FOV/resting projection.
-    const drawingHeight = viewport.getBoundingClientRect().height;
+    const drawingHeight = viewport.offsetHeight;
     if (camera instanceof PerspectiveCamera && drawingHeight > height)
       camera.setViewOffset(width, height, 0, 0, width, drawingHeight);
     (camera as typeof camera & { manual: boolean }).manual = true;
@@ -356,7 +377,7 @@ export async function mountSculpture(
     resize.disconnect();
     visibility.disconnect();
     canvas.removeEventListener('webglcontextlost', lost);
-    stage.removeEventListener('pointermove', pointer);
+    document.removeEventListener('pointermove', pointer);
     stage.removeEventListener('pointerleave', leave);
     unsubscribeScroll();
     heroResize.disconnect();
@@ -454,7 +475,7 @@ export async function mountSculpture(
     resize.observe(stage);
     resize.observe(viewport);
     visibility.observe(viewport);
-    stage.addEventListener('pointermove', pointer, { passive: true });
+    document.addEventListener('pointermove', pointer, { passive: true });
     stage.addEventListener('pointerleave', leave, { passive: true });
     measureHero();
     heroResize.observe(stage.closest('.hero-opening') ?? stage);

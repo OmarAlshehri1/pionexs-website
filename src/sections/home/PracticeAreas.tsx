@@ -1,3 +1,4 @@
+import { SculptureSlot } from './SculptureSlot';
 import { practiceAreas } from '@/content/ar/home';
 import { navigationHref } from '@/config/routes';
 import { SectionHeading } from './SectionHeading';
@@ -11,28 +12,39 @@ export function PracticeAreas() {
       aria-labelledby="practice-title"
       tabIndex={-1}
     >
-      <SectionHeading section="practice" />
-      <ol className="practice-ledger">
-        {practiceAreas.value.map((area, index) => (
-          <li key={area.id}>
-            <a
-              className="practice-entry"
-              href={`${navigationHref('services')}#${area.id}`}
-              aria-labelledby={`practice-${area.id}-title`}
-              aria-describedby={`practice-${area.id}-description`}
-            >
-              <span className="practice-number" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 id={`practice-${area.id}-title`}>{area.title}</h3>
-              <p id={`practice-${area.id}-description`}>{area.description}</p>
-              <span className="practice-arrow" aria-hidden="true">
-                ↖
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <SculptureSlot chapter="practice" />
+      <div className="chapter-copy chapter-copy-left">
+        <SectionHeading section="practice" />
+        <ol className="practice-ledger">
+          {practiceAreas.value.map((area, index) => (
+            <li key={area.id}>
+              <details className="practice-disclosure" open={index === 0} name="practice-explorer">
+                <summary>
+                  <span className="practice-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 id={`practice-${area.id}-title`}>{area.title}</h3>
+                  <span className="practice-toggle" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <div className="practice-description">
+                  <p id={`practice-${area.id}-description`}>{area.description}</p>
+                  <a
+                    className="practice-entry"
+                    href={`${navigationHref('services')}#${area.id}`}
+                    aria-labelledby={`practice-${area.id}-title`}
+                    aria-describedby={`practice-${area.id}-description`}
+                  >
+                    <span>المزيد</span>
+                    <span aria-hidden="true">↖</span>
+                  </a>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

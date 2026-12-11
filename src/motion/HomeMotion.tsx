@@ -98,7 +98,7 @@ export function HomeMotion({ concept = 'threshold' }: { concept?: ChoreographyCo
         scrubs.push({ element, animation, top: 0, height: 0, hero });
       };
       const fallback = root.querySelector<HTMLElement>('.sculpture-stage .brand-symbol');
-      if (fallback)
+      if (fallback && !root.classList.contains('home-journey'))
         addScrub(
           fallback,
           [
@@ -114,11 +114,6 @@ export function HomeMotion({ concept = 'threshold' }: { concept?: ChoreographyCo
             },
           ],
           true,
-        );
-      root
-        .querySelectorAll<HTMLElement>('.process-stage-progress')
-        .forEach((line) =>
-          addScrub(line, [{ transform: 'scaleX(0.08)' }, { transform: 'scaleX(1)' }]),
         );
       root.querySelectorAll<HTMLElement>('.process-number').forEach((number) =>
         addScrub(number, [

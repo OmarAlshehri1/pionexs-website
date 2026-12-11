@@ -1,4 +1,4 @@
-import { BrandPresentation } from '@/features/brand-presentation/BrandPresentation';
+import { SculptureSlot } from './SculptureSlot';
 import { company } from '@/content/company';
 import { heroLines, heroSupport } from '@/content/ar/opening';
 
@@ -19,7 +19,7 @@ export function HeroOpening() {
           <span aria-hidden="true">←</span>
         </a>
       </div>
-      <BrandPresentation />
+      <SculptureSlot chapter="introduction" />
       <div className="hero-details">
         <p>{heroSupport}.</p>
         <p className="hero-values">
