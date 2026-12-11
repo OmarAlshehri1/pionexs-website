@@ -1,0 +1,38 @@
+# Operating system and local editor data
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Future application outputs
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vercel/
+*.log
+
+# Secrets and machine-specific configuration
+.env*
+!.env.example
+*.pem
+*.key
+
+# Local discovery evidence and restricted source assets
+.discovery/
+.private/
+reference-screenshots/
+source-assets/
+*.ai
+*.psd
+*.pdf
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# Approved licensed webfonts may later receive narrow explicit exceptions.
+# Keep package lockfiles tracked once implementation is authorized.
