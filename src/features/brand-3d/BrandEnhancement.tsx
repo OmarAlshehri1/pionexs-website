@@ -66,7 +66,7 @@ export function BrandEnhancement({ review }: { review?: SceneReview }) {
         // Use this exact context in Three; no throwaway probe or second GPU context.
         context = canvas.getContext('webgl2', {
           alpha: true,
-          antialias: !quality.low,
+          antialias: true,
           powerPreference: 'low-power',
         });
         if (!context) {

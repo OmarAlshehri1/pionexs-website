@@ -15,14 +15,15 @@ export function extrudeSymbol(
   shapes: Shape[],
   bevel = geometrySettings.bevel,
   depth = geometrySettings.depth,
+  lowDetail = false,
 ) {
   const geometry = new ExtrudeGeometry(shapes, {
     depth,
     bevelEnabled: bevel > 0,
     bevelSize: bevel,
     bevelThickness: bevel * 1.5,
-    bevelSegments: geometrySettings.bevelSegments,
-    curveSegments: geometrySettings.curveSegments,
+    bevelSegments: lowDetail ? 2 : geometrySettings.bevelSegments,
+    curveSegments: lowDetail ? 10 : geometrySettings.curveSegments,
     steps: 1,
   });
   // Original SVG is y-down; invert once, centered on exact reviewed bounds. No path edits.
@@ -65,11 +66,14 @@ export function extrudeSymbol(
     geometry.addGroup(start, kept.length - start, group.materialIndex);
   }
   for (const [name, attribute] of Object.entries(geometry.attributes)) {
-    const values = kept.flatMap((index) =>
-      Array.from(
-        attribute.array.slice(index * attribute.itemSize, (index + 1) * attribute.itemSize),
-      ),
-    );
+    const values = new Float32Array(kept.length * attribute.itemSize);
+    for (let i = 0; i < kept.length; i++) {
+      const start = kept[i]! * attribute.itemSize;
+      values.set(
+        attribute.array.subarray(start, start + attribute.itemSize),
+        i * attribute.itemSize,
+      );
+    }
     geometry.setAttribute(
       name,
       new Float32BufferAttribute(values, attribute.itemSize, attribute.normalized),

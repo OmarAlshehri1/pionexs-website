@@ -58,3 +58,15 @@ it('bounds pointer and introductory scroll poses and ignores touch pointer posit
   for (let i = 0; i < 60; i++) at60 = dampPose(at60, 1, 1 / 60);
   expect(at30).toBeCloseTo(at60, 12);
 });
+
+it('reduces mobile geometry complexity while preserving the original front bounds', () => {
+  const low = extrudeSymbol(symbolShapes(source), undefined, undefined, true);
+  const high = extrudeSymbol(symbolShapes(source));
+  expect(low.getAttribute('position').count).toBeLessThan(
+    high.getAttribute('position').count * 0.7,
+  );
+  expect(low.boundingBox!.min.x).toBeCloseTo(high.boundingBox!.min.x, 3);
+  expect(low.boundingBox!.max.y).toBeCloseTo(high.boundingBox!.max.y, 3);
+  low.dispose();
+  high.dispose();
+});

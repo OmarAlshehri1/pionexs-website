@@ -218,7 +218,7 @@ export async function mountSculpture(
     canvas,
     context,
     alpha: true,
-    antialias: !quality.low,
+    antialias: true,
     powerPreference: 'low-power',
   });
   // WebGLRenderer installs setSize as an instance function, so a prototype override
@@ -339,7 +339,12 @@ export async function mountSculpture(
     const response = await fetch('/brand/symbol.svg', { signal: abort.signal });
     if (!response.ok) throw new Error('Symbol unavailable');
     performance.mark('brand-geometry-start');
-    const geometry = extrudeSymbol(symbolShapes(await response.text()), review.bevel, review.depth);
+    const geometry = extrudeSymbol(
+      symbolShapes(await response.text()),
+      review.bevel,
+      review.depth,
+      quality.low,
+    );
     performance.mark('brand-geometry-end');
     performance.measure('brand-geometry', 'brand-geometry-start', 'brand-geometry-end');
     geometries.push(geometry);
