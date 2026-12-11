@@ -1,21 +1,21 @@
 # Quality engineering plan
 
-Status: future validation plan; no application exists and no project tests/build/lint/Lighthouse checks have passed yet. Discovery did execute real Chrome browsing, source-asset metadata/PDF inspection, content/sitemap extraction and documentation checks. Cross-browser engines were not run.
+Status: Phase 02 foundation implemented and locally validated. The strategy below remains applicable to later phases; actual executed results are recorded at the end and in PROGRESS.md.
 
 ## Test responsibilities
 
-| Layer | Meaningful checks | When |
-| --- | --- | --- |
-| Static | strict TypeScript, ESLint, production build, dependency/engine compatibility | Foundation onward |
-| Unit | route/locale availability, canonical/hreflang mapping, section definition validation, content status rules, quality-tier decisions; later contact validator | Only where logic exists |
-| Components | menu focus/escape/restore and section disclosure semantics, form errors; avoid snapshotting static prose as a proxy for correctness | Interactive components introduced |
-| E2E | Global/section navigation, deep links, active section after scroll, CTA destinations, no JS critical content, back/forward, locale parity only when translations approved | Relevant phase onward |
-| Responsive | All nine target widths, short landscape, RTL/LTR, overflow, title/CTA visibility, canvas boundary and touch | Every visual phase |
-| Accessibility | axe plus keyboard, focus order/visibility, contrast, zoom, VoiceOver and later NVDA | Every interaction/visual phase |
-| Visual regression | Reviewed stable desktop/mobile baselines in Arabic and published English; fonts loaded, deterministic scene/static capture | After art-direction approval |
-| SEO | Raw server HTML, headings, canonical, robots/noindex env, sitemap membership, hreflang reciprocity when published, JSON-LD and links | Every routing/content change |
-| Security | Headers/CSP on production build, sanitized assets, dependency/secrets review; mocked server-input/Origin/limiter/provider failures | Every security boundary change |
-| Performance | Build sizes/network budgets, Lighthouse defined profiles, frame/memory profiles; later field CWV | First rendered shell, each graphics/motion milestone |
+| Layer             | Meaningful checks                                                                                                                                                         | When                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Static            | strict TypeScript, ESLint, production build, dependency/engine compatibility                                                                                              | Foundation onward                                    |
+| Unit              | route/locale availability, canonical/hreflang mapping, section definition validation, content status rules, quality-tier decisions; later contact validator               | Only where logic exists                              |
+| Components        | menu focus/escape/restore and section disclosure semantics, form errors; avoid snapshotting static prose as a proxy for correctness                                       | Interactive components introduced                    |
+| E2E               | Global/section navigation, deep links, active section after scroll, CTA destinations, no JS critical content, back/forward, locale parity only when translations approved | Relevant phase onward                                |
+| Responsive        | All nine target widths, short landscape, RTL/LTR, overflow, title/CTA visibility, canvas boundary and touch                                                               | Every visual phase                                   |
+| Accessibility     | axe plus keyboard, focus order/visibility, contrast, zoom, VoiceOver and later NVDA                                                                                       | Every interaction/visual phase                       |
+| Visual regression | Reviewed stable desktop/mobile baselines in Arabic and published English; fonts loaded, deterministic scene/static capture                                                | After art-direction approval                         |
+| SEO               | Raw server HTML, headings, canonical, robots/noindex env, sitemap membership, hreflang reciprocity when published, JSON-LD and links                                      | Every routing/content change                         |
+| Security          | Headers/CSP on production build, sanitized assets, dependency/secrets review; mocked server-input/Origin/limiter/provider failures                                        | Every security boundary change                       |
+| Performance       | Build sizes/network budgets, Lighthouse defined profiles, frame/memory profiles; later field CWV                                                                          | First rendered shell, each graphics/motion milestone |
 
 Use Vitest for pure modules and Testing Library where interactive semantics need isolated tests. Playwright Chromium/Firefox/WebKit cover browser behavior on the actual production build. The local environment has working Chrome automation; future CI must install the exact browser revisions matching the pinned Playwright version. An installed Firefox/Safari app does not establish Playwright support. Real iOS/Android touch and GPU behavior require device checks in addition to emulation.
 
@@ -44,3 +44,17 @@ Required checks gate merge; no deployment or push is authorized by this document
 ## Evidence/reporting rules
 
 Record build commit, commands, tool/browser versions, date, environment, actual results and unresolved failures in PROGRESS. Fix a failing relevant check and rerun affected scope; do not claim the full suite from a partial run. Low-impact documentation changes need link/structure/whitespace/sensitive-file checks, not invented application unit tests. Document manual-only and unavailable tests. Security, SEO, responsive design and accessibility apply throughout; Phase 08 is integrated verification, not their first implementation.
+
+## Phase 02 actual results
+
+- Clean npm ci passed on project-local Node 24.24.0 / npm 11.21.3; npm ls --all resolves without peer errors.
+- TypeScript strict validation, ESLint (zero warnings), Prettier check, brand/font hashes/SVG checks and production build passed.
+- Vitest: **13 tests / 3 files passed**, including source-claim preservation, draft/publication and translation-coverage gates, unsafe origin rejection, legacy slug preservation, section definition validation, JSON-LD escaping/property restraint, external-link protocol rules, CSP nonce validation and component skip/external-link semantics.
+- Production Playwright: **54 tests passed**, 18 in each of Chromium 160, Firefox 162 and WebKit 27.2 (pinned Playwright revisions). Covers nine widths, semantics/error console, keyboard skip, six mobile/desktop axe scans, short landscape/200% text reflow, no-JS identity, reduced motion, actual enforced CSP/parser injection/nonces/headers and noindex/robots/sitemap/404 publication guards.
+- Development Playwright: **6 tests passed**, two per engine: report-only headers/noindex and local specimen rendering/mobile axe. Specimen returns 404 in production in all three engines.
+- npm audit: **0 vulnerabilities** at all severities after removing the temporary vulnerable SVG optimizer chain; no forced fixes.
+- GitHub Actions quality.yml parsed locally, pinned action refs checked, job/permission structure validated and relevant commands run locally. Remote Actions has **not run**; no push/deployment occurred.
+
+Initial test-code type errors were corrected before a successful build; enlarged-text overflow was fixed, duration assertions account for equivalent 0s/0ms normalization, and the CSP test now injects into parser input instead of using trusted DevTools evaluation. The final full suite passes without skipped tests. Tests do not submit live forms or fetch live service accounts.
+
+Not measured/audited: Lighthouse, field CWV/INP, real mobile devices, manual screen readers, full visual regression baselines, deployment edge/TLS behavior or a future WebGL/form implementation. These are explicit future checks, not failed current foundation tests. Review screenshots and local resource baseline are ignored artifacts under artifacts/phase02; browser HTML reports/traces are generated by Playwright.

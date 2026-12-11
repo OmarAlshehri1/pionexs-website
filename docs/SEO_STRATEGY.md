@@ -4,14 +4,14 @@ Public audit: 11 December 2026; six primary HTML pages, robots and sitemap index
 
 ## Observed baseline
 
-| URL | Published title | Canonical / language |
-| --- | --- | --- |
-| `/` | شركة محاماة في الطائف - مكتب رواد القانون والصحة للمحاماة | Self; Arabic document |
-| `/about/` | مكتب محاماة في الطائف – من نحن \| رواد القانون والصحة | Self; Arabic document |
-| `/services/` | خدمات قانونية في الطائف \| مكتب رواد القانون والصحة للمحاماة | Self; Arabic document |
-| `/contact/` | تواصل مع مكتب محاماة في الطائف - رواد القانون والصحة | Self; Arabic document |
-| `/1الشروط-والأحكام/` | الشروط والأحكام - Pioneers law and healthcare website | Encoded self; Arabic document |
-| `/1سياسة-الخصوصية/` | سياسة الخصوصية - Pioneers law and healthcare website | Encoded self; Arabic document |
+| URL                  | Published title                                              | Canonical / language          |
+| -------------------- | ------------------------------------------------------------ | ----------------------------- |
+| `/`                  | شركة محاماة في الطائف - مكتب رواد القانون والصحة للمحاماة    | Self; Arabic document         |
+| `/about/`            | مكتب محاماة في الطائف – من نحن \| رواد القانون والصحة        | Self; Arabic document         |
+| `/services/`         | خدمات قانونية في الطائف \| مكتب رواد القانون والصحة للمحاماة | Self; Arabic document         |
+| `/contact/`          | تواصل مع مكتب محاماة في الطائف - رواد القانون والصحة         | Self; Arabic document         |
+| `/1الشروط-والأحكام/` | الشروط والأحكام - Pioneers law and healthcare website        | Encoded self; Arabic document |
+| `/1سياسة-الخصوصية/`  | سياسة الخصوصية - Pioneers law and healthcare website         | Encoded self; Arabic document |
 
 Descriptions exist on all six. Home/about/services/contact descriptions refer to Taif and the actual legal offering; legal-page descriptions are long excerpts of their policy content. Home description is: “مكتب رواد القانون والصحة شركة محاماة في الطائف يقدم خدمات قانونية تشمل القضايا التجارية والمدنية والجنائية والطبية،مع فريق متخصص يوفر استشارات قانونية احترافية.” Future metadata must preserve factual meaning and receive editorial review.
 
@@ -46,3 +46,11 @@ Publicly observable cost: Elementor/WordPress scripts and icon fonts, many decla
 Validate raw HTML with JS disabled, heading order, canonical singularity, metadata, reciprocal hreflang where published, JSON-LD parsing and Schema.org/Google validation. Not every valid LegalService property produces a Google rich result. Crawl all internal links and migration rows in preview; then recheck production headers, robots and sitemap after authorized cutover. Obtain authorized Search Console verification without assuming the public verification token grants account access. Submit sitemap and monitor coverage, redirects/404s and landing-page performance against a recorded baseline.
 
 Sources: [production](https://pionexs.com/), [sitemap](https://pionexs.com/sitemap.xml), [robots](https://pionexs.com/robots.txt), [Google localized versions guidance](https://developers.google.com/search/docs/specialty/international/localized-versions), [Google site migration guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
+
+## Phase 02 implemented foundation
+
+Typed site/locale/route configuration, validated origin, metadata builder, future canonical/approved-alternate helpers, safely serialized Organization data utility, Next robots/sitemap endpoints, Arabic HTML language/direction and semantic server output are implemented. The foundation study has truthful design-study title/description and OG identity; it does not claim to be the published homepage. No placeholder share art, reviews, invented business properties or company schema are emitted for this design-system route.
+
+All route publication flags are false, English approval is false, every matched document response is X-Robots-Tag noindex/nofollow, metadata is noindex/nofollow, robots disallows crawling and sitemap contains no URLs. Canonical/hreflang are omitted for unpublished output instead of pointing previews at themselves or unimplemented translations. Publication flags are an explicit future release change, not inferred from NODE_ENV. Unit tests validate unsafe-origin rejection and unpublished canonical/alternate exclusion; all three production browser engines confirm headers/HTML, empty sitemap and 404 for English/unimplemented pages and development specimen. Essential identity/prose remain visible with JavaScript disabled.
+
+The root preview is implemented; the original about/services/contact/legal paths are registered but intentionally not implemented in Phase 02. No URLs were migrated or redirects deployed. Retaining all six pages/media is still mandatory before production cutover. No rankings, indexing outcomes or Search Console access are claimed.

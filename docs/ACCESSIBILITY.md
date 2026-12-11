@@ -4,16 +4,16 @@ Target: applicable WCAG 2.2 AA, with intentional Arabic-first art direction. Thi
 
 ## Responsive acceptance matrix
 
-| Width | Proposed art direction and key validation |
-| --- | --- |
-| 320 | Single column; complete title/CTA visible without horizontal scroll; static/small symbol; global menu and separate section disclosure |
-| 375, 390 | Mobile primary composition, readable Arabic measures, thumb-friendly controls; validate wrapping and keyboard-open form |
-| 430 | Mobile layout with more breathing room, not stretched desktop hero |
-| 768 | Tablet editorial layout, optional adjacent smaller symbol where text remains readable; test both orientations |
-| 1024 | Decide rail visibility based on actual content fit/height, not desktop label; collapsed navigation if cramped |
-| 1280 | Full header, physical left section rail and right sculpture with protected copy area |
-| 1440 | Primary desktop art-direction reference, precise typography/negative space |
-| 1920 | Maximum content widths and controlled sculpture scaling; no excessively long prose lines |
+| Width    | Proposed art direction and key validation                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 320      | Single column; complete title/CTA visible without horizontal scroll; static/small symbol; global menu and separate section disclosure |
+| 375, 390 | Mobile primary composition, readable Arabic measures, thumb-friendly controls; validate wrapping and keyboard-open form               |
+| 430      | Mobile layout with more breathing room, not stretched desktop hero                                                                    |
+| 768      | Tablet editorial layout, optional adjacent smaller symbol where text remains readable; test both orientations                         |
+| 1024     | Decide rail visibility based on actual content fit/height, not desktop label; collapsed navigation if cramped                         |
+| 1280     | Full header, physical left section rail and right sculpture with protected copy area                                                  |
+| 1440     | Primary desktop art-direction reference, precise typography/negative space                                                            |
+| 1920     | Maximum content widths and controlled sculpture scaling; no excessively long prose lines                                              |
 
 Test portrait and short landscape (including 844 × 390 and 1024 × 768). Use content-driven breakpoints, clamp-based fluid type, safe-area insets and `min-width:0` grid children. Avoid body-wide overflow hiding as a repair for broken content; clip only decorative canvas layers. Arabic/English routes need independent line-wrap review. Test 200% text zoom and reflow at 400%/320 CSS px equivalent. Menus must scroll internally in short viewports without trapping page access.
 
@@ -42,3 +42,11 @@ Honor reduced motion before animation begins, with static poses, no smooth-scrol
 Use persistent visible labels, correct autocomplete/inputmode, clear required/optional state, server validation and explicit Arabic errors linked with `aria-describedby`/invalid. Focus an error summary on submit when helpful and announce delivery status through a polite live region. Do not announce decorative animation/progress frame by frame. Optional email must remain optional in schema and messages. Avoid CAPTCHA unless justified and accessible. No drag-only controls.
 
 Manual checks: keyboard-only through all menus/anchors/form, VoiceOver with Safari, NVDA with Firefox/Chrome when available, zoom/reflow, forced-colors, reduced motion and touch. Automated axe scans complement these checks and cannot establish conformance. Verify photographs/person names before meaningful portrait alt, and empty alt for decorative duplicates.
+
+## Phase 02 verification
+
+Implemented Arabic document language/direction, correctly marked LTR specimen regions, semantic main/footer/heading structure, visible keyboard skip link/focus, semantic color roles, target-height conventions, mobile-first containers/fluid typography, small viewport sizing, emergency heading wrapping and reduced-motion tokens. No global menu, section rail, canvas or enquiry interaction exists yet, so their acceptance tests remain later phase work.
+
+Production Playwright passed all nine target widths in Chromium/Firefox/WebKit, plus short landscape and 200% root text resizing with 320px reflow. A long Latin brand word initially overflowed at enlarged text and was fixed with emergency heading wrapping, not body-wide overflow hiding. Skip-link traversal/activation passes; macOS WebKit's Option+Tab link traversal convention is explicitly exercised. Standard Tab passes Chromium/Firefox. No JavaScript is required for essential preview identity/content.
+
+Axe scans with WCAG 2/2.1/2.2 A/AA tags reported **zero violations** at 390 and 1440px in all three production engines; the local mobile specimen also passes axe across all three. These automated results do not establish full WCAG conformance. VoiceOver/NVDA, physical devices, OS forced-colors and real-browser 400% zoom were not manually audited; 320px reflow is covered, not claimed as equivalent to a completed assistive-technology audit. Native-reader approval of final Arabic typography remains an owner review step.

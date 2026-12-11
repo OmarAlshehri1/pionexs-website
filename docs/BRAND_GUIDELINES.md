@@ -4,11 +4,11 @@ Verified source: owner-supplied `pioneers identity  (2).ai`, 13 PDF-compatible p
 
 ## Official specifications
 
-| Color | HEX printed on page 5 | RGB conversion of printed HEX | Intended digital starting role (proposal) |
-| --- | --- | --- | --- |
-| Deep green | `#224D3D` | 34, 77, 61 | Main surface, text on light |
-| Sand | `#E3C7A7` | 227, 199, 167 | Sculpture, rules and accents |
-| Warm white | `#FFF9F7` | 255, 249, 247 | Light surface, text on green |
+| Color      | HEX printed on page 5 | RGB conversion of printed HEX | Intended digital starting role (proposal) |
+| ---------- | --------------------- | ----------------------------- | ----------------------------------------- |
+| Deep green | `#224D3D`             | 34, 77, 61                    | Main surface, text on light               |
+| Sand       | `#E3C7A7`             | 227, 199, 167                 | Sculpture, rules and accents              |
+| Warm white | `#FFF9F7`             | 255, 249, 247                 | Light surface, text on green              |
 
 The printed HEX values are verified specifications; RGB is their mathematical conversion, not separately printed RGB guidance. Do not sample a rendered CMYK/mockup pixel and override these values. No authoritative Pantone, web contrast exceptions or additional palette specifications were found.
 
@@ -24,7 +24,7 @@ Page 7 has fine parallel diagonal/curved linework fading into a light field. Use
 
 ## Typography recommendation and rights
 
-Prefer licensed Shamel for Arabic and test its supplied Latin against English needs. Obtain actual licensed WOFF2 exports, weight mapping, Arabic/Latin coverage and permitted self-hosting/subsetting before adoption. PDF embedding is not proof of web rights; never extract embedded font programs. No font binaries or licence documents were found. If rights cannot be obtained, propose an openly licensed Arabic/Latin alternative with specimen comparison and owner approval; no replacement family is approved now.
+Prefer licensed Shamel for Arabic and test its supplied Latin against English needs. Obtain actual licensed WOFF2 exports, weight mapping, Arabic/Latin coverage and permitted self-hosting/subsetting before adoption. PDF embedding is not proof of web rights; never extract embedded font programs. No font binaries or licence documents were found. If rights cannot be obtained, propose an openly licensed Arabic/Latin alternative with specimen comparison and owner approval; Phase 02 selects Tajawal as a licensed interim substitute, with Manrope for English; see TYPOGRAPHY.md for rendered comparison and licence evidence. The final visual pairing awaits owner review before Phase 03.
 
 Use generous Arabic line height, native joining, readable body weight, intentional line wraps and fluid sizes. Do not apply Latin letter-spacing to Arabic. Use `bdi`/LTR isolation for phones and email. Final line breaking requires Arabic editorial review at each target width. A new Latin display serif is not an official brand font and would require a deliberate approved departure.
 
@@ -47,3 +47,9 @@ No written brand-use restrictions or asset licence documents were found. Ownersh
 Read-only SVG conversion of concept page 2 succeeded with Poppler. It contains vector path content alongside page presentation elements; it is not yet a clean approved symbol export. The actual flat geometry appears suitable for code-based extrusion. In Phase 04, isolate the owner-approved symbol, expand strokes, preserve holes/winding, normalize coordinates, simplify only redundant points, and compare a front orthographic render with the approved 2D symbol. Use Three.js SVGLoader → shapes → ExtrudeGeometry through R3F, bounded bevel smaller than narrow strokes, modest depth and a stable front-biased camera.
 
 A GLB is not presently necessary. Use one only if clean path topology cannot reproduce the curls/terminals or approved sculptural detailing requires custom modelling. Required delivery then: symbol-only model, no wordmark distortion, documented dimensions/axis/origin, clean watertight topology, preserved front silhouette/holes, bevel normals, named material slots, optimized GLB and source ownership confirmation, plus matching static fallback. Validate geometry/triangle/draw-call budgets before acceptance. No model or scene was built during discovery.
+
+## Phase 02 digital implementation
+
+Official colors are unchanged in src/styles/tokens.css. Semantic surfaces/foregrounds use green on warm white (9.17:1), warm white on green (9.17:1), and green on sand (5.91:1). Sand never carries essential text on warm white. The subtle border is a 22% forest/paper mix and hover is an 88% forest/black mix; these are documented digital derivatives, not official new brand colors. Focus uses forest on light and warm white on dark. Fluid type, line lengths, spacing, breakpoints, layers and motion/reduced-motion values are centralized.
+
+Tajawal/Manrope are licensed interim website adaptations, not official identity fonts. Supplied logo lettering remains original artwork; the webfont selection does not retype the logo. Original symbol geometry and expanded logo proportions are retained in prepared derivatives. No photography is shipped.

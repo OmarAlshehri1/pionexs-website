@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current authorization: **Phase 02 — production foundation, architecture, design system and local validation only**, explicitly approved by the owner after Phase 01. Phase 01 is accepted for foundation development; unresolved matters remain production gates. Read `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/PROJECT_BRIEF.md`, and the relevant specialist documents before work. These records describe proposals, not automatic approval.
+Current authorization: **Phase 02 — production foundation, architecture, design system and local validation only** (implemented and locally validated; awaiting owner approval before Phase 03), explicitly approved by the owner after Phase 01. Phase 01 is accepted for foundation development; unresolved matters remain production gates. Read `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/PROJECT_BRIEF.md`, and the relevant specialist documents before work. These records describe proposals, not automatic approval.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Phase 02 may initialize tooling, typed content, tokens, licensed substitute typography, authorized asset derivatives, security/SEO and a local foundation/specimen preview. Do not implement the final header, section rail, hero, homepage sections, cinematic motion or 3D scene; Phase 03+ requires approval.
@@ -32,3 +32,12 @@ Prohibit generic AI layouts, repetitive rounded card grids, excessive glass, ran
 - Work in coherent increments. Review diffs and staged paths; exclude unrelated and restricted files. Use accurate Conventional Commits after relevant validation. No empty commits, fabricated timestamps or artificial history. Never change global Git settings.
 - Update `docs/PROGRESS.md` and significant decisions in `docs/DECISIONS.md`. Keep observed facts, proposals, accepted decisions and unresolved questions distinct.
 - Outstanding Shamel rights, translation approval, photography and contact inconsistencies do not block local foundation development; retain them as production gates. Stop at blockers affecting truth, actual asset licensing, phase permission or production safety. Continue independent authorized work where possible and report limitations precisely.
+
+## Implemented foundation conventions
+
+- Use the pinned Node 24.24.0/npm 11.21.3 environment; the ignored project-local runtime is selected by `scripts/npm.sh` when available. Never replace the system runtime or alter other projects. Use `npm ci` and preserve exact lockfile integrity.
+- Read installed Next documentation for changed APIs. Keep automatic framework agent-file generation/upgrades disabled so project instructions and dependency decisions remain controlled. Generated next-env.d.ts is ignored.
+- Keep the root foundation noindex and the developer specimen unavailable in production builds. Never publish English draft imports, unimplemented sitemap URLs or invented company schema. Production readiness requires all legacy routes/media, not merely this preview.
+- Keep all authored components server-first. Do not install GSAP/Three/Fiber/Drei until the approved phase requires them. Future motion/WebGL must preserve current CSP, fallback, responsive and accessibility guarantees or document/test an intentional reviewed policy change.
+- Use centralized tokens and explicitly licensed Tajawal/Manrope derivatives. Only the three named OFL font exceptions are allowed; original Shamel/source identity files and unconfirmed photos remain excluded. Brand/font changes require provenance/hash and visual review.
+- Validate actual changes with `check`, production build and relevant Playwright mode. Production browser tests use port 3100; development mode uses 3000. Mac WebKit link traversal tests use Option+Tab. Never confuse browser automation evaluation with a parser-injection security test.

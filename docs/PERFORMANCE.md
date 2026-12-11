@@ -4,18 +4,18 @@ All numbers below are proposed budgets/targets, not observed results. No Lightho
 
 ## Budgets
 
-| Metric / resource | Initial acceptance target | Measurement |
-| --- | --- | --- |
-| Field CWV | p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 separately for mobile/desktop | Authorized CrUX/Search Console or privacy-reviewed RUM when enough data exists |
-| Lighthouse | Aim ≥90 performance on both defined desktop/mobile profiles; document material tradeoffs | Median of three production-build cold runs, fixed tool/device/network profile |
-| Initial route JS excluding deferred WebGL | ≤180KiB compressed transferred | Build analyzer and browser network; count framework/runtime too |
-| Deferred WebGL JS | ≤350KiB compressed incremental target | Separate chunks/network; investigate/select imports if over budget |
-| First viewport images / fallback | ≤200KiB mobile, ≤350KiB desktop | Responsive selected resources, not original master files |
-| Initial fonts | ≤150KiB compressed total; no more than two essential weight files if feasible | Actual licensed subset/coverage review; Arabic shaping takes priority |
-| Initial route transfer excluding deferred 3D | ≤650KiB mobile target | Cold navigation network capture |
-| 3D asset transfer | ≤600KiB total additional model/environment resources | Prefer code extrusion, procedural lights; no large HDR by default |
-| Geometry / draw calls | ≤30k triangles, ≤20 calls initial scene target | Runtime renderer statistics on approved symbol geometry |
-| Rendering | Aim 60fps desktop, sustainable 30fps mobile; no continuous idle work | Browser frame profiles plus representative physical devices |
+| Metric / resource                            | Initial acceptance target                                                                | Measurement                                                                    |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Field CWV                                    | p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 separately for mobile/desktop                        | Authorized CrUX/Search Console or privacy-reviewed RUM when enough data exists |
+| Lighthouse                                   | Aim ≥90 performance on both defined desktop/mobile profiles; document material tradeoffs | Median of three production-build cold runs, fixed tool/device/network profile  |
+| Initial route JS excluding deferred WebGL    | ≤180KiB compressed transferred                                                           | Build analyzer and browser network; count framework/runtime too                |
+| Deferred WebGL JS                            | ≤350KiB compressed incremental target                                                    | Separate chunks/network; investigate/select imports if over budget             |
+| First viewport images / fallback             | ≤200KiB mobile, ≤350KiB desktop                                                          | Responsive selected resources, not original master files                       |
+| Initial fonts                                | ≤150KiB compressed total; no more than two essential weight files if feasible            | Actual licensed subset/coverage review; Arabic shaping takes priority          |
+| Initial route transfer excluding deferred 3D | ≤650KiB mobile target                                                                    | Cold navigation network capture                                                |
+| 3D asset transfer                            | ≤600KiB total additional model/environment resources                                     | Prefer code extrusion, procedural lights; no large HDR by default              |
+| Geometry / draw calls                        | ≤30k triangles, ≤20 calls initial scene target                                           | Runtime renderer statistics on approved symbol geometry                        |
+| Rendering                                    | Aim 60fps desktop, sustainable 30fps mobile; no continuous idle work                     | Browser frame profiles plus representative physical devices                    |
 
 Budgets are starting constraints; they are not guarantees that a particular library/scene fits. If measurements exceed them, first remove unnecessary imports/passes/resources; record justified exceptions with owner review and retained CWV goals. JS budgets refer to transfer encoding (record gzip/Brotli), not uncompressed bundle sizes.
 
@@ -44,3 +44,11 @@ Cache fingerprinted assets immutably; choose HTML caching based on static/hash v
 Desktop lab: fixed 1440px viewport, production build, cold/warm navigation and GPU frame profiling. Mobile lab: fixed throttled CPU/network profile at 390px; then real mid-range Android Chrome and iPhone Safari, touch scroll and low-memory/background recovery. Test slow network, offline scene failure, no WebGL, reduced motion and landscape. Record device/browser/build/tool versions and resource waterfall with each result. Lab TBT is not a measured replacement for field INP. Post-release field p75 needs sufficient time/sample; report unavailable data honestly.
 
 Reference: [Core Web Vitals thresholds and lab/field distinctions](https://web.dev/articles/vitals).
+
+## Phase 02 observed baseline
+
+Production build succeeded with dynamic server-rendered root/not-found/dev-guarded entry and static robots/sitemap. All authored page/components are server components; no motion/3D or UI framework dependencies are installed. Script payload still includes Next/React routing/hydration runtime. Per-request nonce CSP deliberately trades static HTML caching for a narrow enforced policy; re-evaluate hosting/performance on actual deployment before release.
+
+Measured cold browser contexts at 1440 × 1000 and 390 × 844 on unthrottled local production server (11 December 2026): requested scripts 466,774 decoded bytes / **140,511 bytes gzip equivalent** (~137.2 KiB), stylesheet **4,164 bytes gzip equivalent**, fonts **95,544 bytes**, images **82,428 bytes** (symbol plus lockup). Script equivalence is computed with Node gzip over decoded requested response bodies, not represented as field transfer or a Lighthouse score. Both viewports requested the same foundation resources. Detailed resource/encoded timing evidence is in ignored artifacts/phase02/baseline.json.
+
+The initial JS target of 180 KiB compressed and font target 150 KiB are met by this baseline. Explicit image sizes and full self-hosted WOFF2 coverage are in place; font fallback metrics/swap reduce shifts, but no field CLS guarantee is claimed. No remote font/photography/environment request is needed. Responsive/reflow/reduced-motion/no-JS tests pass in all three engines. This is a foundation measurement, not final homepage performance: no Lighthouse score, throttled-device lab CWV, real-device GPU/INP or real-user field measurements were performed.

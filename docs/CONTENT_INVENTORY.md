@@ -4,22 +4,22 @@ Inspected 11 December 2026 using actual Chrome navigation, DOM text (including a
 
 ## Identity, navigation and contacts
 
-| Item | Observed value | Source / status |
-| --- | --- | --- |
-| Arabic public name | رواد القانون والصحة; page copy alternates مكتب and شركة | [Home](https://pionexs.com/), [about](https://pionexs.com/about/); registered entity form unverified |
-| English display | PIONEERS law & healthcare | Supplied expanded lockup and explicit owner approval in this session |
-| English legal name | Not verified; site metadata says Pioneers law and healthcare website | Do not infer registration from display branding |
-| Global navigation | الرئيسية → `/`; نبذة عنا → `/about/`; خدماتنا → `/services/`; تواصل معنا → `/contact/` | Live header and footer |
-| Telephone | `0504161167`; link `tel:+966504161167` | [Home](https://pionexs.com/), [contact](https://pionexs.com/contact/) |
-| Email | `inf@pionexs.com` | Live footer/contact/privacy. Preserve `inf`, do not silently change to `info` |
-| Email link defect | `https://inf@pionexs.com/` | Footer href; propose `mailto:inf@pionexs.com` after verifying destination with owner |
-| Office | شارع الجيش مقابل الشركة السعودية للكهرباء; Taif established in page copy | [Contact](https://pionexs.com/contact/). No independently verified building number/postcode/hours |
-| Map | `https://maps.app.goo.gl/paT2rMYyYnFp9enp6` | Live footer; embed label also references حي، ابن البرماء، Taif. Exact pin/address consistency not independently verified |
-| X | `https://x.com/pioneers_00100` | Linked by website; account ownership not independently verified |
-| TikTok | `https://www.tiktok.com/@pioneers_00100` | Linked by website; account ownership not independently verified |
-| WhatsApp | Floating “تواصل عبر واتساب” control | Seen in live site; destination was not exposed by standard anchor inspection; click-to-chat plugin stylesheet was present. Do not infer a number from the telephone alone |
-| Copyright | جميع الحقوق محفوظة لدى رواد القانون والصحة (©2025) | Live footer; year is published value, not inferred founding date |
-| Credits | تصميم من قبل VelonWeb → `https://velonweb.com/` | Footer; retention/removal is an owner decision |
+| Item               | Observed value                                                                         | Source / status                                                                                                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Arabic public name | رواد القانون والصحة; page copy alternates مكتب and شركة                                | [Home](https://pionexs.com/), [about](https://pionexs.com/about/); registered entity form unverified                                                                      |
+| English display    | PIONEERS law & healthcare                                                              | Supplied expanded lockup and explicit owner approval in this session                                                                                                      |
+| English legal name | Not verified; site metadata says Pioneers law and healthcare website                   | Do not infer registration from display branding                                                                                                                           |
+| Global navigation  | الرئيسية → `/`; نبذة عنا → `/about/`; خدماتنا → `/services/`; تواصل معنا → `/contact/` | Live header and footer                                                                                                                                                    |
+| Telephone          | `0504161167`; link `tel:+966504161167`                                                 | [Home](https://pionexs.com/), [contact](https://pionexs.com/contact/)                                                                                                     |
+| Email              | `inf@pionexs.com`                                                                      | Live footer/contact/privacy. Preserve `inf`, do not silently change to `info`                                                                                             |
+| Email link defect  | `https://inf@pionexs.com/`                                                             | Footer href; propose `mailto:inf@pionexs.com` after verifying destination with owner                                                                                      |
+| Office             | شارع الجيش مقابل الشركة السعودية للكهرباء; Taif established in page copy               | [Contact](https://pionexs.com/contact/). No independently verified building number/postcode/hours                                                                         |
+| Map                | `https://maps.app.goo.gl/paT2rMYyYnFp9enp6`                                            | Live footer; embed label also references حي، ابن البرماء، Taif. Exact pin/address consistency not independently verified                                                  |
+| X                  | `https://x.com/pioneers_00100`                                                         | Linked by website; account ownership not independently verified                                                                                                           |
+| TikTok             | `https://www.tiktok.com/@pioneers_00100`                                               | Linked by website; account ownership not independently verified                                                                                                           |
+| WhatsApp           | Floating “تواصل عبر واتساب” control                                                    | Seen in live site; destination was not exposed by standard anchor inspection; click-to-chat plugin stylesheet was present. Do not infer a number from the telephone alone |
+| Copyright          | جميع الحقوق محفوظة لدى رواد القانون والصحة (©2025)                                     | Live footer; year is published value, not inferred founding date                                                                                                          |
+| Credits            | تصميم من قبل VelonWeb → `https://velonweb.com/`                                        | Footer; retention/removal is an owner decision                                                                                                                            |
 
 No English site navigation, translated page set or language switch was found. Incidental English H1 values (`home`, `About`, `services`), legal display naming and plugin messages do not constitute an English locale.
 
@@ -27,28 +27,28 @@ No English site navigation, translated page set or language switch was found. In
 
 All six were reached with HTTP 200 in ordinary Chrome. Direct extraction failures on services/terms were tool-specific; do not label them missing. The sitemap index reports a six-URL page sitemap. Exact migration paths are in [URL_MIGRATION.md](URL_MIGRATION.md).
 
-| Page | Principal content |
-| --- | --- |
-| [Homepage](https://pionexs.com/) | Hero, introduction/values, reasons to choose, three statistics, six practice areas, four process steps, closing company/contact feature, footer |
-| [About](https://pionexs.com/about/) | Introduction and method, two founding partners, team approach, success-partner narrative |
-| [Services](https://pionexs.com/services/) | Six service families and 30 published subservices listed below |
-| [Contact](https://pionexs.com/contact/) | Email, phone, office directions, enquiry form and map |
-| [Terms](https://pionexs.com/1الشروط-والأحكام/) | Site use, IP, cookies, user-submitted content, external links, liability, amendments, governing law and contact provisions |
-| [Privacy](https://pionexs.com/1سياسة-الخصوصية/) | Consent, collected information, uses, cookies, safeguards, third parties, rights, updates and email contact |
+| Page                                            | Principal content                                                                                                                               |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Homepage](https://pionexs.com/)                | Hero, introduction/values, reasons to choose, three statistics, six practice areas, four process steps, closing company/contact feature, footer |
+| [About](https://pionexs.com/about/)             | Introduction and method, two founding partners, team approach, success-partner narrative                                                        |
+| [Services](https://pionexs.com/services/)       | Six service families and 30 published subservices listed below                                                                                  |
+| [Contact](https://pionexs.com/contact/)         | Email, phone, office directions, enquiry form and map                                                                                           |
+| [Terms](https://pionexs.com/1الشروط-والأحكام/)  | Site use, IP, cookies, user-submitted content, external links, liability, amendments, governing law and contact provisions                      |
+| [Privacy](https://pionexs.com/1سياسة-الخصوصية/) | Consent, collected information, uses, cookies, safeguards, third parties, rights, updates and email contact                                     |
 
 ## Homepage section baseline
 
-| Section | Verified Arabic / factual baseline | Proposed treatment |
-| --- | --- | --- |
-| Hero | بتكاتف هامات قانونية وطبية متخصصة نفتخر بتقديم الخدمات القانونية لكم. CTA تواصل معنا links to phone | Editorial hero, original symbol at right; preserve meaning and CTA destination |
-| نبذة عنا | Practice in Taif specializing in litigation, legal consultation and notarization; legal team includes lawyers, consultants, notaries and arbitrators; specialist medical-error department combines lawyers and consultant doctors | Readable Arabic introduction; link تعرف علينا → about |
-| Values | الثقة، العدالة، الالتزام | Integrated typography, not invented badges |
-| لماذا تختار مكتبنا؟ | Detailed case study, specialist lawyers and consultant doctors, legal/scientific expertise, Saudi-system-informed analysis and professional solutions | Original editorial rationale; no invented guarantees |
-| Statistics | استشارة قانونية 800+; قضية ناجحة 200+; خبرة قانونية 8+ سنوات | Published claims only; owner to confirm current substantiation before republishing; never auto-increment years |
-| مجالاتنا القانونية | Six families below, with short home descriptions | Asymmetric index/rows with crawlable service link |
-| خطوات عملنا | Four steps below | Clear ordered sequence with restrained motion |
-| Closing | دع فريقنا من المحامين ذوي الخبرة يتولى قضاياكم ويمثلكم أمام الجهات القضائية بكل احترافية. Heading: تعرف على شركة رواد القانون والصحة | Company/contact feature; no new claim |
-| Footer | Four global pages; four highlighted practice links all point to services; verified contacts, social links, legal pages and credit | Complete semantic footer |
+| Section             | Verified Arabic / factual baseline                                                                                                                                                                                                | Proposed treatment                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Hero                | بتكاتف هامات قانونية وطبية متخصصة نفتخر بتقديم الخدمات القانونية لكم. CTA تواصل معنا links to phone                                                                                                                               | Editorial hero, original symbol at right; preserve meaning and CTA destination                                 |
+| نبذة عنا            | Practice in Taif specializing in litigation, legal consultation and notarization; legal team includes lawyers, consultants, notaries and arbitrators; specialist medical-error department combines lawyers and consultant doctors | Readable Arabic introduction; link تعرف علينا → about                                                          |
+| Values              | الثقة، العدالة، الالتزام                                                                                                                                                                                                          | Integrated typography, not invented badges                                                                     |
+| لماذا تختار مكتبنا؟ | Detailed case study, specialist lawyers and consultant doctors, legal/scientific expertise, Saudi-system-informed analysis and professional solutions                                                                             | Original editorial rationale; no invented guarantees                                                           |
+| Statistics          | استشارة قانونية 800+; قضية ناجحة 200+; خبرة قانونية 8+ سنوات                                                                                                                                                                      | Published claims only; owner to confirm current substantiation before republishing; never auto-increment years |
+| مجالاتنا القانونية  | Six families below, with short home descriptions                                                                                                                                                                                  | Asymmetric index/rows with crawlable service link                                                              |
+| خطوات عملنا         | Four steps below                                                                                                                                                                                                                  | Clear ordered sequence with restrained motion                                                                  |
+| Closing             | دع فريقنا من المحامين ذوي الخبرة يتولى قضاياكم ويمثلكم أمام الجهات القضائية بكل احترافية. Heading: تعرف على شركة رواد القانون والصحة                                                                                              | Company/contact feature; no new claim                                                                          |
+| Footer              | Four global pages; four highlighted practice links all point to services; verified contacts, social links, legal pages and credit                                                                                                 | Complete semantic footer                                                                                       |
 
 Homepage practices, preserving source wording:
 
@@ -72,14 +72,14 @@ No standalone vision/mission statement, testimonials, awards or additional named
 
 Source: [services](https://pionexs.com/services/). Intro: نوفر خدمات قانونية في الطائف متكاملة تعتمد على المهنية، السرعة، والدقة في معالجة جميع أنواع القضايا.
 
-| Published family | Published items, in order |
-| --- | --- |
-| القضايا التجارية وقطاع الأعمال | دعاوى تتعلق بالأعمال التجارية الصغيرة؛ قطاع الأعمال والشركات؛ العقود والاتفاقيات؛ الاستثمار الأجنبي؛ تسوية الديون |
-| القضايا المدنية والعقارية | دعاوى الحقوق المدنية؛ دعاوى بين المالك والمستأجر؛ دعاوى نزاعات بشأن العقارات؛ دعاوى مطالبات الأضرار بالممتلكات؛ التوثيق القانوني |
-| القضايا الجنائية | دعاوى الدفاع الجنائي؛ دعاوى سوء الممارسة المهنية القانونية؛ دعاوى الأضرار الناجمة عن الماء؛ قضايا حماية المستهلك؛ الترافع والتقاضي |
-| القضايا الإدارية والدعاوى ضد الجهات الحكومية | دعاوى قضائية ضد جهات حكومية؛ التقاضي المؤسسي؛ الدراسات والتقارير القانونية؛ الصلح والتسوية الودية؛ القانون الدولي |
-| القضايا الطبية والصحية | الخدمات الخاصة بقضايا الأخطاء الطبية؛ الخدمات الخاصة بالمنشآت الصحية؛ دعاوى متعلقة بمساعدات ذوي الاحتياجات الخاصة؛ الاستشارات المهنية؛ محاماة في المجال الطبي |
-| قضايا الأحوال الشخصية والوصايا | خدمة إعداد الوصية؛ دعاوى لإثبات صحة الوصية؛ التركات والوصايا والأوقاف؛ دعاوى التوكيل والممتلكات؛ الاستشارات القانونية والشرعية |
+| Published family                             | Published items, in order                                                                                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| القضايا التجارية وقطاع الأعمال               | دعاوى تتعلق بالأعمال التجارية الصغيرة؛ قطاع الأعمال والشركات؛ العقود والاتفاقيات؛ الاستثمار الأجنبي؛ تسوية الديون                                             |
+| القضايا المدنية والعقارية                    | دعاوى الحقوق المدنية؛ دعاوى بين المالك والمستأجر؛ دعاوى نزاعات بشأن العقارات؛ دعاوى مطالبات الأضرار بالممتلكات؛ التوثيق القانوني                              |
+| القضايا الجنائية                             | دعاوى الدفاع الجنائي؛ دعاوى سوء الممارسة المهنية القانونية؛ دعاوى الأضرار الناجمة عن الماء؛ قضايا حماية المستهلك؛ الترافع والتقاضي                            |
+| القضايا الإدارية والدعاوى ضد الجهات الحكومية | دعاوى قضائية ضد جهات حكومية؛ التقاضي المؤسسي؛ الدراسات والتقارير القانونية؛ الصلح والتسوية الودية؛ القانون الدولي                                             |
+| القضايا الطبية والصحية                       | الخدمات الخاصة بقضايا الأخطاء الطبية؛ الخدمات الخاصة بالمنشآت الصحية؛ دعاوى متعلقة بمساعدات ذوي الاحتياجات الخاصة؛ الاستشارات المهنية؛ محاماة في المجال الطبي |
+| قضايا الأحوال الشخصية والوصايا               | خدمة إعداد الوصية؛ دعاوى لإثبات صحة الوصية؛ التركات والوصايا والأوقاف؛ دعاوى التوكيل والممتلكات؛ الاستشارات القانونية والشرعية                                |
 
 “دعاوى الأضرار الناجمة عن الماء” and some category groupings appear unusual. They are preserved as published and flagged for editorial/legal review; do not silently correct, remove or relabel them. Homepage and services use different titles for the administrative/personal-status families; retain source meanings and agree canonical labels with owner.
 
@@ -107,3 +107,9 @@ Live hero uses `IMG_7848.jpg` from `/wp-content/uploads/2025/11/` as a CSS backg
 ## Review queue
 
 Confirm current statistics/biographies; resolve unusual services; confirm exact office pin/address and email deliverability; approve final lockup derivative; reconcile historical stationery contact strips without publishing private details; obtain English translation and Shamel rights. Registered entity details are needed only where legal assertions require them; do not invent them for metadata/schema.
+
+## Phase 02 implementation
+
+Owner accepted the website as source of truth and authorized retaining all published figures/service descriptions locally without updates. src/content/ar/home.ts preserves the original introduction/rationale, values, closing, four process steps, three unchanged statistics, six practice descriptions and all 30 service-page entries. All service families and statistics retain production-confirmation flags. Source typos/unusual categorization are deliberately not silently rewritten.
+
+Company names, phone, literal published email/source defect, office/map and social destinations are structured in src/content/company.ts; unresolved contacts carry explicit review notes. No guessed email correction or WhatsApp number is activated. Route/navigation and page-section definitions are typed centrally, with no final navigation UI yet. Accurate English homepage/services drafts are isolated with draft status and no route imports; see ENGLISH_DRAFTS.md. All unimplemented original pages remain migration obligations, not emitted public placeholders.

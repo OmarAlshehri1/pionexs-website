@@ -1,18 +1,20 @@
 # Controlled development roadmap
 
-**Only Phase 01 is authorized.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phase 01 is accepted for foundation development; Phase 02 is implemented under explicit owner authorization. Phase 03 is not approved.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
 - **Objectives/scope:** verify public site, reference experience, original identity and environment; define creative/engineering strategy. No application implementation.
 - **Dependencies:** authorized read-only assets and public sites; owner clarifications.
 - **Deliverables:** root README/AGENTS/gitignore and 15 focused documents, asset/content registers, six-page URL mapping, original homepage composition, quality strategies and local meaningful commits.
-- **Acceptance:** evidence/source status clear; no fabricated claims or restricted assets; essential identity/content gaps resolved or explicitly held open. Current status remains review/pending, not complete, while licensed type/English scope and other essential decisions are outstanding.
+- **Acceptance:** evidence/source status clear; no fabricated claims or restricted assets; essential identity/content gaps resolved or explicitly held open. The owner accepted discovery for local foundation development and explicitly retained unresolved font/English/content/photography/contact matters as production gates.
 - **Validation:** actual desktop/mobile Chrome inspection; 13-page AI PDF render/text/font inspection; sitemap/content checks; documentation link/whitespace/sensitive-path audit. No claim of application test passes.
 - **Git:** reviewed local documentation commits only, no push.
 - **Approval gate:** owner accepts findings/creative proposals and resolves or explicitly defers blockers with a bounded Arabic-first foundation scope, then explicitly approves Phase 02. Approval cannot retroactively make unverified facts verified.
 
 ## Phase 02 — Project Foundation, Architecture & Design System
+
+Implementation/validation completed locally on 11 December 2026; owner typography/foundation review is the next gate. See PROGRESS.md for evidence.
 
 - **Objectives/scope:** establish compatible stable stack, strict typing, server/client boundaries, route/content contracts, tokens and licensed typography foundations. Homepage remains the first product milestone.
 - **Dependencies:** explicit Phase 02 approval; accepted architecture/URL strategy; licensed fonts or owner-approved lawful substitute for actual typography work. Unapproved English copy remains unpublished.

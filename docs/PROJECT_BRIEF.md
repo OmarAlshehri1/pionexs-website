@@ -1,6 +1,6 @@
 # Project brief and environment audit
 
-Evidence date: 11 December 2026 (Asia/Riyadh). Status: discovery recorded; owner decisions outstanding.
+Evidence date: 11 December 2026 (Asia/Riyadh). Phase 01 is accepted by the owner for Phase 02 foundation development. The original audit below is historical; current implementation/validation is in PROGRESS.md.
 
 ## Outcome and scope
 
@@ -10,19 +10,19 @@ Phase 01 authorizes read-only public and original-asset inspection, planning, do
 
 ## Environment: observed
 
-| Item | Finding |
-| --- | --- |
-| Workspace | Expected newly cloned project directory; initially contained `.git` only |
-| Git | Unborn `main`; no initial commits or changes; upstream `origin/main` reported gone because remote branch has no known commit |
-| Remote | Fetch/push `https://github.com/OmarAlshehri1/pionexs-website.git`; no remote writes performed |
-| Identity | Existing user name/email configured and usable; personal values intentionally omitted; global settings unchanged |
-| Runtime | Node 25.2.1; npm 11.6.2. Node meets Next's numerical minimum but is not the proposed production runtime; use a supported LTS in Phase 02 |
-| Browser | Installed Google Chrome driven headlessly by an existing Playwright installation, read-only, from another local project; no package copied or installed |
-| Browser alternatives | Firefox and Safari installed; cached Playwright WebKit present. Their automation compatibility was not executed; no claim of cross-browser coverage |
-| Inspection | Python 3 standard library, `file`, `sips`, Quick Look, Poppler `pdfinfo`, `pdftotext`, `pdffonts`, `pdftoppm`, `pdftocairo`, `pdfimages` available |
-| Vector/PDF | Primary AI is an unencrypted PDF-compatible Illustrator document; all 13 pages rendered, text/font metadata inspected, page 2 converted to SVG outside repository |
-| Missing/unneeded | No dedicated browser connector; no Illustrator application found in Applications listing. Python Playwright/Pillow/PyMuPDF not available; working alternatives used without installation |
-| Testing | No project toolchain/manifest exists. No application tests, build, lint, Lighthouse or field CWV measurement performed |
+| Item                 | Finding                                                                                                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace            | Expected newly cloned project directory; initially contained `.git` only                                                                                                                 |
+| Git                  | Unborn `main`; no initial commits or changes; upstream `origin/main` reported gone because remote branch has no known commit                                                             |
+| Remote               | Fetch/push `https://github.com/OmarAlshehri1/pionexs-website.git`; no remote writes performed                                                                                            |
+| Identity             | Existing user name/email configured and usable; personal values intentionally omitted; global settings unchanged                                                                         |
+| Runtime              | Node 25.2.1; npm 11.6.2. Node meets Next's numerical minimum but is not the proposed production runtime; use a supported LTS in Phase 02                                                 |
+| Browser              | Installed Google Chrome driven headlessly by an existing Playwright installation, read-only, from another local project; no package copied or installed                                  |
+| Browser alternatives | Firefox and Safari installed; cached Playwright WebKit present. Their automation compatibility was not executed; no claim of cross-browser coverage                                      |
+| Inspection           | Python 3 standard library, `file`, `sips`, Quick Look, Poppler `pdfinfo`, `pdftotext`, `pdffonts`, `pdftoppm`, `pdftocairo`, `pdfimages` available                                       |
+| Vector/PDF           | Primary AI is an unencrypted PDF-compatible Illustrator document; all 13 pages rendered, text/font metadata inspected, page 2 converted to SVG outside repository                        |
+| Missing/unneeded     | No dedicated browser connector; no Illustrator application found in Applications listing. Python Playwright/Pillow/PyMuPDF not available; working alternatives used without installation |
+| Testing              | No project toolchain/manifest exists. No application tests, build, lint, Lighthouse or field CWV measurement performed                                                                   |
 
 ## Evidence discipline
 
@@ -35,3 +35,7 @@ Temporary screenshots, extracted SVG, JSON evidence and rendered identity pages 
 Some direct HTTP reads returned 403 while ordinary Chrome navigation succeeded; do not infer missing pages from extraction failures. Animation-hidden text differs from `innerText`; inspect original DOM text as well. Reference first view stayed on its loader for more than seven seconds; later loaded captures were inspected. Exact animation curves, source camera/light parameters, field performance and business registration are not established by public inspection.
 
 The owner approved PIONEERS law & healthcare as English display name. Registered entity naming, licensed webfonts, approved English copy, historical brand contact conflicts and current substantiation of published statistics remain review items. Phase 01 must not be labelled complete while essential identity/content questions remain unverified.
+
+## Phase 02 owner authorization
+
+The owner approved local production-foundation work and explicitly deferred unresolved official font/English/photography/contact matters to production gates. Implement licensed substitute typography, precise original-identity derivatives, typed source content and unpublished translation drafts, responsive tokens, security/SEO, tests/CI and a local design-system preview. Final header, rail, homepage hero/sections, 3D, advanced motion, push/deployment/DNS and live-site changes remain outside authorization. Current foundation implementation is complete and locally validated; Phase 03 awaits explicit approval. Original five commits are retained unchanged.

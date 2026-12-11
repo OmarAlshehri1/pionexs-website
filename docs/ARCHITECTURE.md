@@ -1,24 +1,24 @@
-# Proposed application architecture
+# Application architecture
 
-Status: proposal only. No framework/dependencies initialized. npm public registry metadata checked read-only on 11 December 2026; these are current stable `latest` snapshots, not an installed/tested combination. Recheck security advisories, engine/peer compatibility and lock exact approved patches at Phase 02.
+Phase 02 status: implemented foundation; the initial Phase 01 proposal below is retained as rationale and superseded by the implementation record at the end. npm public registry metadata checked read-only on 11 December 2026; these are current stable `latest` snapshots, not an installed/tested combination. Recheck security advisories, engine/peer compatibility and lock exact approved patches at Phase 02.
 
 ## Stack evaluation
 
-| Package / observed stable | Decision and tradeoff |
-| --- | --- |
-| Next.js 16.5.1 | App Router, server components, metadata/image/font tooling. Node requirement ≥20.9; use supported Node 24 LTS as proposed baseline, verify host support before adoption |
-| React / react-dom 19.3.1 | Match exact versions; React 19 compatible with proposed Fiber major. No experimental framework/React channel |
-| TypeScript 7.0.2 | Strict mode and explicit content/route/locale contracts; verify eslint/parser and build compatibility before pinning |
-| Tailwind CSS 4.3.5 | Token-driven utilities plus custom CSS for editorial layout, logical properties and choreography; not a component-template library |
-| GSAP 3.15.1 + ScrollTrigger | Optional client-only coordinated timelines; native CSS/IntersectionObserver for simple work. Standard no-charge licence is not MIT; review actual permitted project use and record terms before adoption |
-| Three.js 0.187.0 | Symbol extrusion, PBR, lighting; import only inside 3D boundary. MIT. Browser capability and geometry validation still needed |
-| R3F 9.8.2 | React 19 renderer; peer accepts React ≥19 <19.4 and Three ≥0.156. React 19.3.1 fits observed range. R3F 10 remains alpha per official docs, so exclude it |
-| Drei 10.7.9 | Selective helpers only; React 19/Fiber 9/Three ≥0.159 peers. Avoid importing a broad convenience scene or unlicensed environment assets |
-| Playwright Test 1.66.0 | Proposed E2E, browser/layout/SEO/header and visual checks; Node ≥20. Browsers installed later only when authorized |
-| ESLint 10.16.0 | Flat config; observed Node ^20.19 / ^22.13 / ≥24. Match Next config and TS parser compatibility explicitly |
-| Vitest 5.1.2 | Meaningful pure-logic tests; engine ^22.12 / ^24 / ≥26 excludes local Node 25. Pin compatible Vite peer (observed ^6.4 / ^7 / ^8) in Phase 02 |
-| Testing Library React 16.3.3 | Use for interactive component semantics only; React 18/19 peer. No redundant tests mirroring static markup |
-| axe Playwright 4.14.1 | Automated accessibility adjunct, Node ≥22.12; manual audit still required |
+| Package / observed stable    | Decision and tradeoff                                                                                                                                                                                    |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js 16.5.1               | App Router, server components, metadata/image/font tooling. Node requirement ≥20.9; use supported Node 24 LTS as proposed baseline, verify host support before adoption                                  |
+| React / react-dom 19.3.1     | Match exact versions; React 19 compatible with proposed Fiber major. No experimental framework/React channel                                                                                             |
+| TypeScript 7.0.2             | Strict mode and explicit content/route/locale contracts; verify eslint/parser and build compatibility before pinning                                                                                     |
+| Tailwind CSS 4.3.5           | Token-driven utilities plus custom CSS for editorial layout, logical properties and choreography; not a component-template library                                                                       |
+| GSAP 3.15.1 + ScrollTrigger  | Optional client-only coordinated timelines; native CSS/IntersectionObserver for simple work. Standard no-charge licence is not MIT; review actual permitted project use and record terms before adoption |
+| Three.js 0.187.0             | Symbol extrusion, PBR, lighting; import only inside 3D boundary. MIT. Browser capability and geometry validation still needed                                                                            |
+| R3F 9.8.2                    | React 19 renderer; peer accepts React ≥19 <19.4 and Three ≥0.156. React 19.3.1 fits observed range. R3F 10 remains alpha per official docs, so exclude it                                                |
+| Drei 10.7.9                  | Selective helpers only; React 19/Fiber 9/Three ≥0.159 peers. Avoid importing a broad convenience scene or unlicensed environment assets                                                                  |
+| Playwright Test 1.66.0       | Proposed E2E, browser/layout/SEO/header and visual checks; Node ≥20. Browsers installed later only when authorized                                                                                       |
+| ESLint 10.16.0               | Flat config; observed Node ^20.19 / ^22.13 / ≥24. Match Next config and TS parser compatibility explicitly                                                                                               |
+| Vitest 5.1.2                 | Meaningful pure-logic tests; engine ^22.12 / ^24 / ≥26 excludes local Node 25. Pin compatible Vite peer (observed ^6.4 / ^7 / ^8) in Phase 02                                                            |
+| Testing Library React 16.3.3 | Use for interactive component semantics only; React 18/19 peer. No redundant tests mirroring static markup                                                                                               |
+| axe Playwright 4.14.1        | Automated accessibility adjunct, Node ≥22.12; manual audit still required                                                                                                                                |
 
 Registry source pattern: `https://registry.npmjs.org/<package>/latest` (scoped names remain scoped). Next/React/Three/Fiber/Drei/Tailwind are MIT, TypeScript/Playwright Apache-2.0, Vitest/Testing Library MIT, axe Playwright MPL-2.0 per metadata. Transitive licences still require review. No package licence assessment substitutes for asset/font permission.
 
@@ -72,3 +72,17 @@ GSAP owns approved DOM timelines; R3F owns canvas frame updates. A minimal ref/t
 PascalCase components, kebab-case non-component files/folders, camelCase values and explicit named exports by default (Next route files use required defaults). Prefer feature colocation and `@/` alias for cross-feature imports; avoid deep barrel imports/circular dependencies. Use strict TS, no unexplained `any`, no ignored errors, typed unknown-input validation at trust boundaries, and server-only imports for secrets/delivery. Extract a reusable primitive only when it has a clear repeated responsibility.
 
 Handle not-found and route errors through App Router boundaries, with useful Arabic messages and non-sensitive logs. Contact errors are generic to visitors with server correlation IDs; no PII in analytics or client logs. All public factual changes carry source/review notes. Document significant tradeoffs in DECISIONS and keep comments focused on constraints, not restating code. Dependency updates must pass compatibility/security/build tests; lockfile committed and `npm ci` used in CI.
+
+## Phase 02 implementation record
+
+The owner approved local foundation work on 11 December 2026. Actual versions: Node 24.24.0 / npm 11.21.3; Next 16.5.1; React/react-dom 19.3.1; TypeScript 6.0.3; Tailwind/PostCSS 4.3.5; ESLint 10.16.0; typescript-eslint 8.75.0; Vitest 5.1.2; Vite 8.4.2; Playwright 1.66.0; axe Playwright 4.14.1; Testing Library React 16.3.3; jsdom 31.2.0; Prettier 3.10.2. Exact dependency graph is locked in package-lock.json; `npm ls --all` succeeds.
+
+TypeScript 7 was rejected because the supported TS lint/parser range is below 6.1. Next's bundled legacy import/React lint plugins exclude ESLint 10, while ESLint 9 is deprecated; use supported direct Next 16.5.1, typescript-eslint and React Hooks 7.1.1 plugins with ESLint 10. No forced peer overrides remain. SVGO 4.1.0 was used on the trusted original geometry, then removed because of its selector-parser advisories; it is not a build/runtime dependency. GSAP/Three/Fiber/Drei remain uninstalled until their approved phase.
+
+Actual directories are enumerated in README. The root is the Arabic document and foundation study, not a final homepage. `/dev/typography/` is guarded by NODE_ENV and unavailable in production builds; `/en/` and legacy secondary pages are not implemented yet. Keep their exact paths in the route register without emitting broken navigation, sitemap entries or placeholder pages. A future locale strategy will use separate approved route layouts when English is ready; no locale middleware or empty locale root exists now.
+
+All authored page/components are Server Components. Browser state is not needed for this study. Tokens and reduced-motion CSS are the current animation foundation; no unused hooks, scene shells or empty feature directories. Future header/rail/hero, actual homepage sections and isolated lazy WebGL boundaries remain Phase 03+ work. Static SVG/known-size lossless lockup images have explicit dimensions; Next remote image sources are disabled and future raster content must use reviewed responsive image sizes.
+
+CSP decision: per-request 192-bit nonce through Proxy, dynamic server rendering via connection(), and uncached HTML. This avoids broad script exceptions and does trade away static HTML/CDN caching. Metadata endpoints remain static because no routes are published. Production CSP is enforced after local browser validation; development uses the same narrow policy in report-only mode because tooling may need eval/styles. Framework agent-file generation/upgrades are disabled to preserve project instructions; consult installed Next documentation when changing APIs. Turbopack root is explicitly the repository so unrelated parent lockfiles are ignored. Generated next-env.d.ts is excluded from Git.
+
+Local TypeScript/lint/unit/production-build and Chromium/Firefox/WebKit verification passed; details are in PROGRESS. This is not deployment approval or proof of production performance/security.

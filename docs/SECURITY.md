@@ -1,6 +1,6 @@
 # Proposed application security architecture
 
-No live security testing beyond ordinary public responses was performed. Controls below are design proposals requiring production-build and hosting validation; no claim of complete security or legal compliance is made.
+No live security testing beyond ordinary public responses was performed. Phase 02 implemented/validated controls are recorded at the end; remaining controls below are future proposals requiring scope/hosting validation; no claim of complete security or legal compliance is made.
 
 ## Public response observations
 
@@ -12,14 +12,14 @@ Public read-mostly corporate pages expose browser rendering, shipped assets/depe
 
 ## Headers and CSP
 
-| Control | Proposed policy and validation |
-| --- | --- |
-| MIME | `X-Content-Type-Options: nosniff`; verify correct CSS/JS/font/image MIME values |
-| Referrer | `strict-origin-when-cross-origin`; consider stricter contact-page policy after external-link needs review |
-| Permissions | Disable camera, microphone, geolocation, payment by default; allow nothing not used. Test actual browser support and mapping needs |
-| Framing | CSP `frame-ancestors 'none'` and compatible `X-Frame-Options: DENY` unless an approved embed use case exists |
-| HSTS | Only after HTTPS/certificates and host/subdomain inventory are verified. Start conservative max-age; do not enable includeSubDomains/preload blindly |
-| CSP | Start report-only on realistic production preview; resolve expected violations, then enforce and retain monitoring |
+| Control     | Proposed policy and validation                                                                                                                       |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MIME        | `X-Content-Type-Options: nosniff`; verify correct CSS/JS/font/image MIME values                                                                      |
+| Referrer    | `strict-origin-when-cross-origin`; consider stricter contact-page policy after external-link needs review                                            |
+| Permissions | Disable camera, microphone, geolocation, payment by default; allow nothing not used. Test actual browser support and mapping needs                   |
+| Framing     | CSP `frame-ancestors 'none'` and compatible `X-Frame-Options: DENY` unless an approved embed use case exists                                         |
+| HSTS        | Only after HTTPS/certificates and host/subdomain inventory are verified. Start conservative max-age; do not enable includeSubDomains/preload blindly |
+| CSP         | Start report-only on realistic production preview; resolve expected violations, then enforce and retain monitoring                                   |
 
 Candidate CSP baseline, **not a drop-in configuration**:
 
@@ -65,3 +65,15 @@ CI uses least privileges, reviewed actions pinned to immutable SHAs, no producti
 Inspect production-preview and final production response headers on HTML/assets/404s and HTTPS redirects, not just development responses. Browser-test hydration, WebGL, styles, fonts and form under enforced CSP; inspect console and report-only findings first. Test cross-origin form rejection, server validation/length/rate limits, email-header injection and safe provider failure against local/preview mocks only. Audit dependencies/lockfile, review secrets and sanitized SVGs, and check that preview is protected/noindex. Record residual risk and accepted exceptions; do not probe the live WordPress site.
 
 Sources: [Next CSP guidance](https://nextjs.org/docs/app/guides/content-security-policy), [OWASP HTTP headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html), [OWASP cheat sheets](https://owasp.org/projects/cheat-sheet-series).
+
+## Phase 02 implemented and verified
+
+- HTTP baseline in src/lib/security/headers.ts / next.config.ts: nosniff, DENY, strict-origin-when-cross-origin, disabled camera/microphone/geolocation/payment. No HSTS before HTTPS/domain verification; no powered-by header.
+- Proxy generates a fresh 24-byte cryptographic random nonce on every matched document request, overwrites inbound nonce/CSP headers and passes CSP to Next for SSR/hydration. Dynamic connection() rendering plus no-store prevents reusing cached nonces. Enforced production CSP has neither script unsafe-inline nor unsafe-eval, no remote sources, no frames/objects, and no style attributes. Development uses the same narrow policy report-only; eval/overlay style reports are expected tooling observations, not a reason to broaden production policy. No report collection endpoint was added.
+- Production browser tests verify fresh nonces/SSR script authorization and block a parser-inserted unnonced script in Chromium, Firefox and WebKit. A preliminary test used DevTools script evaluation, which is a trusted automation context and not a valid parser-injection test; it was corrected before acceptance. Root browser error checks pass independently. Future GSAP/WebGL styling/assets/workers must be revalidated against CSP; no speculative blob/eval exceptions are enabled.
+- .env files, keys, local runtime and reports are excluded; .env.example contains no secrets. Validated origin/stage model rejects insecure deployment origins, credentials and accidental noncanonical production domain. No contact endpoint/provider/secrets were introduced.
+- SVG/brand/font hashes checked against provenance, static vector construct allowlist checks, exact remote image restrictions (none currently), safe HTTPS external URL handling and safe JSON-LD serialization. Only explicit licensed font exceptions are tracked.
+- Reproducible npm ci succeeded under pinned Node/npm. Final npm audit: zero info/low/moderate/high/critical findings in the resolved graph on 11 December 2026. The initial temporary SVGO selector-parser chain reported three moderate affected packages and was removed after use; no forced downgrade/upgrade or incompatible peer override was accepted. ESLint uses supported direct plugins instead of a deprecated major. npm warns that optional fsevents install scripts are not approved; they were not approved or needed for the successful build/test run.
+- CI is least privilege, immutable action pins, no persistent checkout credentials and no deployment secrets; workflow syntax and local commands validated. GitHub-hosted execution has not occurred.
+
+Controls and tests establish this foundation's observed behavior only, not complete security. Hosting headers/caching, HSTS, future form abuse/retention/provider controls and asset permissions remain release-stage checks.

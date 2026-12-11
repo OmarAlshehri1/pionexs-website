@@ -2,18 +2,18 @@
 
 Observed 11 December 2026. Proposed default: retain Arabic at the existing unprefixed paths and trailing slashes; introduce `/en/` only after approved translations. No redirect is implemented in Phase 01.
 
-| Existing path (decoded for readability) | Verified behavior | Proposed destination / action |
-| --- | --- | --- |
-| `/` | 200, canonical self | Keep `/`, Arabic homepage |
-| `/about/` | 200, canonical self | Keep exact path and purpose |
-| `/services/` | 200, canonical self | Keep exact path and six service families |
-| `/contact/` | 200, canonical self | Keep exact path and contact purpose |
-| `/1الشروط-والأحكام/` | 200; canonical uses percent-encoded equivalent | Keep exact path initially; legal rewrite requires content review |
-| `/1سياسة-الخصوصية/` | 200; canonical uses percent-encoded equivalent | Keep exact path initially; preserve policy meaning pending review |
-| `/sitemap.xml` | 200, AIOSEO sitemap index | Preserve useful endpoint or one-hop permanent redirect to approved generated sitemap |
-| `/sitemap_index.xml` | Ordinary Chrome arrived at `/sitemap.xml` | Preserve compatibility; exact old redirect status was not captured |
-| `/wp-sitemap.xml` | Ordinary Chrome arrived at `/sitemap.xml` | Preserve compatibility; exact old redirect status was not captured |
-| `/page-sitemap.xml` | 200 XML inspected; six exact page entries | Preserve or one-hop permanent redirect to generated sitemap; recheck XML list before release |
+| Existing path (decoded for readability) | Verified behavior                              | Proposed destination / action                                                                |
+| --------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `/`                                     | 200, canonical self                            | Keep `/`, Arabic homepage                                                                    |
+| `/about/`                               | 200, canonical self                            | Keep exact path and purpose                                                                  |
+| `/services/`                            | 200, canonical self                            | Keep exact path and six service families                                                     |
+| `/contact/`                             | 200, canonical self                            | Keep exact path and contact purpose                                                          |
+| `/1الشروط-والأحكام/`                    | 200; canonical uses percent-encoded equivalent | Keep exact path initially; legal rewrite requires content review                             |
+| `/1سياسة-الخصوصية/`                     | 200; canonical uses percent-encoded equivalent | Keep exact path initially; preserve policy meaning pending review                            |
+| `/sitemap.xml`                          | 200, AIOSEO sitemap index                      | Preserve useful endpoint or one-hop permanent redirect to approved generated sitemap         |
+| `/sitemap_index.xml`                    | Ordinary Chrome arrived at `/sitemap.xml`      | Preserve compatibility; exact old redirect status was not captured                           |
+| `/wp-sitemap.xml`                       | Ordinary Chrome arrived at `/sitemap.xml`      | Preserve compatibility; exact old redirect status was not captured                           |
+| `/page-sitemap.xml`                     | 200 XML inspected; six exact page entries      | Preserve or one-hop permanent redirect to generated sitemap; recheck XML list before release |
 
 The leading `1` is part of the actual legal-page slugs. Do not “clean” it away without explicit mapping and a permanent redirect. Percent-encoded and decoded paths denote the same intended Unicode resource; test Unicode normalization, percent-encoding and trailing-slash behavior without double encoding or loops.
 
@@ -29,3 +29,7 @@ Future English counterparts (proposed, unpublished): `/en/`, `/en/about/`, `/en/
 6. After owner-approved cutover, verify HTTPS/host variants, remove production noindex, submit sitemap via authorized Search Console and monitor crawl errors, indexed pages and search landing pages. Compare weekly for at least four weeks; keep redirects long term and at least one year where feasible.
 
 No DNS/deployment/redirect changes or push occurred during discovery.
+
+## Phase 02 route status
+
+The exact six Arabic paths and proposed English equivalents are centralized in src/config/routes.ts. Only the local root foundation is implemented; all publication flags remain false. Other pages return genuine 404s rather than misleading placeholders. This is safe for local foundation work and **not** a production migration state. Empty generated sitemap and forced noindex keep the study unpublished. No redirect rules or existing URL changes were introduced; retaining WordPress pages/media remains a separate release gate.
