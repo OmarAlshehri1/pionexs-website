@@ -2,10 +2,10 @@
 
 ## Phase and authorization
 
-Current status: **Phase 07 implemented and locally validated; stop for owner visual approval before Phase 08.** Preserve all 27 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 07B creative redesign explicitly authorized; Phase 08 remains gated.** Preserve all 30 pre-redesign commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
-- Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Preserve approved homepage threshold choreography and source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.
+- Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Replace the superseded hero-only threshold with the authorized continuous homepage sculpture journey; preserve source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.
 - Never push, deploy, change DNS, alter production infrastructure, or modify the live site without explicit approval. Preview deployment also needs approval.
 - Never modify original brand assets or unrelated repositories. Read-only use of an existing inspection tool is permitted; no changes to its installation.
 - Do not spawn agents unless explicitly authorized by the user or applicable instructions.
@@ -20,7 +20,7 @@ Current status: **Phase 07 implemented and locally validated; stop for owner vis
 
 ## Creative standards
 
-Follow the owner-approved direction in `docs/DESIGN_REFERENCE.md`. Preserve the intentional desktop left section rail and right hero sculpture in both languages; RTL applies to reading flow, not automatic mirroring of the composition.
+Follow the owner-approved direction in `docs/DESIGN_REFERENCE.md`. Remove the persistent desktop rail and mobile section index everywhere, reclaim their layout reservation, and retain the right hero sculpture; RTL applies to reading flow, not automatic mirroring of the composition.
 
 Prohibit generic AI layouts, repetitive rounded card grids, excessive glass, random gradients, neon glow, decorative badges, icon clutter, generic SaaS layouts, unlicensed stock, invented marketing copy, excessive animation and purposeless ornament. Use original brand geometry, editorial Arabic type, negative space, deliberate section variation and restrained motion. Never copy reference code, branding or artwork.
 

@@ -2,8 +2,8 @@
   --focus: var(--brand-paper);
   --header-height: 7rem;
   --opening-gutter: clamp(2rem, 4vw, 5rem);
-  --opening-rail-width: clamp(14rem, 20vw, 25rem);
-  --opening-content-left: calc(var(--opening-rail-width) + 1.5rem);
+  --opening-rail-width: 0px;
+  --opening-content-left: var(--opening-gutter);
   background: var(--brand-forest);
   color: var(--brand-paper);
 }

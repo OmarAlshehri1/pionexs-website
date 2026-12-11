@@ -4,7 +4,6 @@ import { pageStructuredData, serializeStructuredData } from '@/lib/seo/structure
 import type { ReactNode } from 'react';
 import { GlobalHeader } from '@/components/layout/GlobalHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-import { SectionNavigation } from '@/components/navigation/SectionNavigation';
 import { HomeMotion } from '@/motion/HomeMotion';
 import { pageSections } from '@/content/ar/pages';
 
@@ -16,7 +15,6 @@ export async function PageShell({
   page: SecondaryPageId;
   children: ReactNode;
 }) {
-  const sections = pageSections[page];
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <div className={`home-opening secondary-page page-${page}`} key={page}>
@@ -27,7 +25,6 @@ export async function PageShell({
       />
       <HomeMotion key={`motion:${page}`} />
       <GlobalHeader current={page} />
-      <SectionNavigation key={`sections:${page}`} sections={sections} />
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>

@@ -256,3 +256,7 @@ Owner accepted Phase 05 and authorized Phase 06, preserving the 23-commit baseli
 ## Historical Phase 07 implementation checkpoint
 
 Owner approved Phase 06 and expanded Phase 07 to all six pages. About, services/30 subservices, dedicated contact, exact-source terms/privacy and branded 404 are implemented, with local global links, page-specific rails/mobile indices, route focus and retained threshold homepage. Fresh source review confirms the same six public pages; exact legal provenance hashes and complete bilingual review are prepared. Strict checks (34 unit/component tests) and an initial production build pass; browser URL inspection found encoded legal params and duplicate keys, now corrected in source. Final multi-route browser/reflow/SEO/CSP tests, five rendered reviews, per-page measurements and evidence remain pending. No completion claim or publication.
+
+## Phase 07B — authorized creative redesign in progress
+
+Owner browser review supersedes the previous visual direction. Preserve the 30 existing commits; remove persistent section navigation on every page, develop two rendered complete-home concepts and refine the selected continuous sculpture journey. Phase 08, deployment, push, English publication and indexing remain unauthorized. Initial rail removal/reclaimed secondary compositions validated by a production build; full regression and visual evidence are in progress.

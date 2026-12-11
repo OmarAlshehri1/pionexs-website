@@ -333,3 +333,33 @@
 .directory-email bdi {
   min-inline-size: 0;
 }
+
+/* Phase 07B: reclaimed composition, with quieter legal reading measures. */
+.page-section::before,
+.legal-document::before {
+  display: none;
+}
+.secondary-page .page-opening {
+  min-height: 42vh;
+}
+.secondary-page .page-opening h1 {
+  font-size: clamp(3.5rem, 9vw, 11rem);
+}
+.secondary-page .about-values li {
+  border: 0;
+  font-size: clamp(2.5rem, 5vw, 6rem);
+}
+.secondary-page .profile-composition {
+  gap: 8vw;
+}
+.secondary-page .service-chapter {
+  gap: 8vw;
+}
+.secondary-page .legal-document {
+  padding-inline: max(var(--opening-gutter), calc((100vw - 64rem) / 2));
+}
+@media (max-width: 767px) {
+  .secondary-page .page-opening h1 {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+  }
+}
