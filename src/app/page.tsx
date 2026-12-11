@@ -1,7 +1,12 @@
 import { GlobalHeader } from '@/components/layout/GlobalHeader';
-import { OpeningContact } from '@/components/layout/OpeningContact';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { CompanyIntroduction } from '@/sections/home/CompanyIntroduction';
+import { FirmApproach } from '@/sections/home/FirmApproach';
+import { PracticeAreas } from '@/sections/home/PracticeAreas';
+import { WorkProcess } from '@/sections/home/WorkProcess';
+import { ContactClosing } from '@/sections/home/ContactClosing';
 import { SectionNavigation } from '@/components/navigation/SectionNavigation';
-import { openingSections } from '@/content/ar/opening';
+import { homeSections } from '@/content/ar/home';
 import { HeroOpening } from '@/sections/home/HeroOpening';
 import { homeMetadata } from '@/lib/seo/metadata';
 
@@ -11,11 +16,16 @@ export default function HomePage() {
   return (
     <div className="home-opening">
       <GlobalHeader />
-      <SectionNavigation sections={openingSections} />
+      <SectionNavigation sections={homeSections} />
       <main id="main-content" tabIndex={-1}>
         <HeroOpening />
+        <CompanyIntroduction />
+        <FirmApproach />
+        <PracticeAreas />
+        <WorkProcess />
+        <ContactClosing />
       </main>
-      <OpeningContact />
+      <SiteFooter />
     </div>
   );
 }

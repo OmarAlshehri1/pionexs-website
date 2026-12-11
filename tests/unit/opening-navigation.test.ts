@@ -1,13 +1,21 @@
 import { describe, it, expect } from 'vitest';
 import { activeSectionId } from '@/lib/section-navigation';
 import { navigationHref } from '@/config/routes';
-import { heroLines, openingSections } from '@/content/ar/opening';
+import { heroLines } from '@/content/ar/opening';
+import { homeSections } from '@/content/ar/home';
 import { arabicIntroduction } from '@/content/ar/home';
 
 describe('opening content and navigation contracts', () => {
-  it('preserves every word of the verified hero and only registers real opening targets', () => {
+  it('preserves every word of the verified hero and registers the complete approved homepage section groups', () => {
     expect(heroLines.join(' ')).toBe(arabicIntroduction.value.hero);
-    expect(openingSections.map(({ id }) => id)).toEqual(['introduction', 'contact']);
+    expect(homeSections.map(({ id }) => id)).toEqual([
+      'introduction',
+      'about',
+      'approach',
+      'practice',
+      'process',
+      'contact',
+    ]);
   });
   it('keeps rebuilt navigation local and sends unrebuilt pages to exact verified live paths', () => {
     expect(navigationHref('home')).toBe('/');
@@ -47,6 +55,7 @@ describe('opening content and navigation contracts', () => {
         1000,
       ),
     ).toBe('introduction');
+    expect(activeSectionId([{ id: 'contact', top: -1500, bottom: -300 }], 1000)).toBe('contact');
     expect(activeSectionId([], 1000)).toBeUndefined();
   });
 });

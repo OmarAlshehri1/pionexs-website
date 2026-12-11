@@ -1,43 +1,72 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PageSection } from '@/content/types';
-import { activeSectionId } from '@/lib/section-navigation';
+import { activeSectionId, type SectionPosition } from '@/lib/section-navigation';
 
 export function SectionNavigation({ sections }: { sections: readonly PageSection[] }) {
   const [active, setActive] = useState(sections[0]?.id);
+  const disclosure = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const targets = sections.flatMap(({ id }) => {
       const element = document.getElementById(id);
       return element ? [element] : [];
     });
-    const update = () =>
-      setActive(
-        activeSectionId(
-          targets.map((target) => {
+    let positions: SectionPosition[] = [];
+    let frame = 0;
+    let needsMeasure = true;
+    let disposed = false;
+    const schedule = (measure = false) => {
+      needsMeasure ||= measure;
+      if (frame || disposed) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        if (needsMeasure)
+          positions = targets.map((target) => {
             const { top, bottom } = target.getBoundingClientRect();
-            return { id: target.id, top, bottom };
-          }),
-          window.innerHeight,
-        ),
-      );
-    const observer = new IntersectionObserver(update, {
-      rootMargin: '0px 0px -25% 0px',
-      threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
-    });
-    targets.forEach((target) => observer.observe(target));
-    window.addEventListener('resize', update);
-    window.addEventListener('hashchange', update);
-    update();
+            return { id: target.id, top: top + y, bottom: bottom + y };
+          });
+        needsMeasure = false;
+        // Scroll reads only scrollY and cached document positions; no repeated layout queries.
+        setActive(
+          activeSectionId(
+            positions.map(({ id, top, bottom }) => ({ id, top: top - y, bottom: bottom - y })),
+            window.innerHeight,
+          ),
+        );
+      });
+    };
+    const scroll = () => schedule();
+    const measure = () => schedule(true);
+    const resize = new ResizeObserver(measure);
+    targets.forEach((target) => resize.observe(target));
+    const outside = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        disclosure.current &&
+        !disclosure.current.contains(event.target)
+      )
+        disclosure.current.open = false;
+    };
+    window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('hashchange', measure);
+    document.addEventListener('pointerdown', outside);
+    void document.fonts.ready.then(measure);
+    measure();
     return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', update);
-      window.removeEventListener('hashchange', update);
+      disposed = true;
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener('scroll', scroll);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('hashchange', measure);
+      document.removeEventListener('pointerdown', outside);
     };
   }, [sections]);
 
   if (!sections.length) return null;
-
   const index = Math.max(
     0,
     sections.findIndex(({ id }) => id === active),
@@ -65,7 +94,46 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
         <ul>{links}</ul>
       </nav>
       <nav className="mobile-section-index" aria-label="أقسام الصفحة للجوال">
-        <ul>{links}</ul>
+        <details
+          ref={disclosure}
+          className="mobile-section-disclosure"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && event.currentTarget.open) {
+              event.preventDefault();
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector('summary')?.focus();
+            }
+          }}
+          onBlur={(event) => {
+            if (
+              event.relatedTarget instanceof Node &&
+              !event.currentTarget.contains(event.relatedTarget)
+            )
+              event.currentTarget.open = false;
+          }}
+        >
+          <summary>
+            <span>أقسام الصفحة</span>
+            <span className="mobile-current-section">{sections[index]?.label}</span>
+            <span className="mobile-current-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')} / {String(sections.length).padStart(2, '0')}
+            </span>
+            <span className="section-disclosure-mark" aria-hidden="true">
+              +
+            </span>
+          </summary>
+          <ul
+            onClick={(event) => {
+              const link = event.target instanceof Element ? event.target.closest('a') : null;
+              if (link && disclosure.current) {
+                disclosure.current.open = false;
+                document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+              }
+            }}
+          >
+            {links}
+          </ul>
+        </details>
       </nav>
     </>
   );

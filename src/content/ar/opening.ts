@@ -1,14 +1,4 @@
-import { homeSections, arabicIntroduction } from './home';
-import { defineSections } from '../types';
-
-export const openingSections = defineSections(
-  homeSections
-    .filter(({ id }) => id === 'introduction' || id === 'contact')
-    .map((section) => ({
-      ...section,
-      surface: section.id === 'contact' ? ('paper' as const) : ('forest' as const),
-    })),
-);
+import { arabicIntroduction } from './home';
 
 // Line divisions preserve the complete verified hero sentence, word for word.
 export const heroLines = [

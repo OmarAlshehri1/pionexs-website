@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phases 01–03 accepted; Phase 04 explicitly authorized, implemented and locally validated; awaiting owner visual approval. Phase 05 remains gated.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phases 01–03 accepted; Phase 04 accepted by owner visual review; Phase 05 explicitly authorized and in progress. Phase 06 remains gated.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 

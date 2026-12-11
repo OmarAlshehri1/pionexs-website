@@ -4,10 +4,7 @@ export interface SectionPosition {
   readonly bottom: number;
 }
 
-/** Later sections become current when their content enters the reading area. */
+/** Latest section entering the reading area stays current through its following footer/gap. */
 export function activeSectionId(positions: readonly SectionPosition[], viewportHeight: number) {
-  return (
-    positions.filter(({ top, bottom }) => top <= viewportHeight * 0.72 && bottom > 0).at(-1)?.id ??
-    positions[0]?.id
-  );
+  return positions.filter(({ top }) => top <= viewportHeight * 0.72).at(-1)?.id ?? positions[0]?.id;
 }

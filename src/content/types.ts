@@ -4,6 +4,7 @@ export interface SourcedContent<T> {
   readonly locale: Locale;
   readonly status: ReviewStatus;
   readonly source: `https://pionexs.com/${string}`;
+  readonly additionalSources?: readonly `https://pionexs.com/${string}`[];
   readonly productionConfirmationRequired: boolean;
   readonly value: T;
 }
@@ -20,7 +21,7 @@ export interface PracticeArea {
 export interface PageSection {
   readonly id: string;
   readonly label: string;
-  readonly surface?: 'forest' | 'paper';
+  readonly surface?: 'forest' | 'paper' | 'sand';
 }
 
 export interface HomeCopy {

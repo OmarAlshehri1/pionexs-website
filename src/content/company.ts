@@ -7,8 +7,9 @@ export const company = {
     email: {
       address: 'inf@pionexs.com',
       sourceHref: 'https://inf@pionexs.com/',
+      href: 'mailto:inf@pionexs.com',
       review:
-        'Malformed source link; destination/deliverability awaits owner review. Do not change inf to info.',
+        'Phase 05 owner authorizes correct mail formatting; inf spelling preserved. Deliverability/preferred address awaits production confirmation.',
     },
     office: {
       city: 'الطائف',
@@ -21,6 +22,13 @@ export const company = {
       tiktok: 'https://www.tiktok.com/@pioneers_00100',
     },
     whatsapp: { status: 'unresolved', review: 'Do not infer number from telephone.' },
+  },
+  footerCredit: {
+    label: { ar: 'تصميم وتطوير', en: 'Designed & Developed by' },
+    name: 'VelonWeb',
+    href: 'https://velonweb.com/',
+    evidence:
+      'Owner explicitly approved both credit labels and secure new-tab destination in Phase 05.',
   },
   legalIdentityReview: 'Registered entity form and English legal name remain unverified.',
 } as const;

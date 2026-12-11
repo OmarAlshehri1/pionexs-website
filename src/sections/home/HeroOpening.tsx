@@ -4,7 +4,7 @@ import { heroLines, heroSupport } from '@/content/ar/opening';
 
 export function HeroOpening() {
   return (
-    <section id="introduction" className="hero-opening" aria-labelledby="hero-title">
+    <section id="introduction" className="hero-opening" aria-labelledby="hero-title" tabIndex={-1}>
       <div className="hero-title-group">
         <h1 id="hero-title" className="hero-title">
           {heroLines.map((line, index) => (

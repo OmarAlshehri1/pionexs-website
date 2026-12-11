@@ -47,20 +47,21 @@ export const publishedStatistics = {
   ],
 } as const satisfies SourcedContent<readonly { label: string; value: string }[]>;
 
-// Future page definitions only: no rail or homepage sections are rendered in Phase 02.
+// Actual Phase 05 section groups. Values belong to about; statistics belong to approach.
 export const homeSections = defineSections([
-  { id: 'introduction', label: 'الرئيسية' },
-  { id: 'about', label: 'نبذة عنا' },
-  { id: 'approach', label: 'لماذا تختار مكتبنا؟' },
-  { id: 'practice', label: 'مجالاتنا القانونية' },
-  { id: 'process', label: 'خطوات عملنا' },
-  { id: 'contact', label: 'تواصل معنا' },
+  { id: 'introduction', label: 'الرئيسية', surface: 'forest' },
+  { id: 'about', label: 'نبذة عنا', surface: 'paper' },
+  { id: 'approach', label: 'لماذا تختار مكتبنا؟', surface: 'forest' },
+  { id: 'practice', label: 'مجالاتنا القانونية', surface: 'paper' },
+  { id: 'process', label: 'خطوات عملنا', surface: 'sand' },
+  { id: 'contact', label: 'تواصل معنا', surface: 'forest' },
 ] as const);
 
 export const practiceAreas = {
   locale: 'ar',
   status: 'published-source',
   source: 'https://pionexs.com/services/',
+  additionalSources: ['https://pionexs.com/'],
   productionConfirmationRequired: true,
   value: [
     {
@@ -145,3 +146,27 @@ export const practiceAreas = {
     },
   ],
 } as const satisfies SourcedContent<readonly PracticeArea[]>;
+
+export type HomeSectionId = (typeof homeSections)[number]['id'];
+
+export const homepageClosingTitle = 'تعرف على شركة رواد القانون والصحة';
+
+export const homeFooter = {
+  locale: 'ar',
+  status: 'published-source',
+  source: 'https://pionexs.com/',
+  productionConfirmationRequired: false,
+  value: {
+    pagesHeading: 'أهم الصفحات',
+    practicesHeading: 'مجالاتنا',
+    contactHeading: 'تواصل معنا',
+    practiceIds: ['commercial', 'civil', 'criminal', 'medical'],
+    copyright: 'جميع الحقوق محفوظة لدى رواد القانون والصحة (©2025)',
+  },
+} as const satisfies SourcedContent<{
+  pagesHeading: string;
+  practicesHeading: string;
+  contactHeading: string;
+  practiceIds: readonly (typeof practiceAreas.value)[number]['id'][];
+  copyright: string;
+}>;

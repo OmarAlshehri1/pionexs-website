@@ -276,39 +276,7 @@ html:has(.home-opening) {
   transform: perspective(1400px) rotateY(-9deg) rotateZ(-2deg);
   filter: drop-shadow(18px 24px 14px color-mix(in srgb, var(--brand-forest) 65%, black));
 }
-.opening-contact {
-  position: relative;
-  --focus: var(--brand-forest);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  gap: 3rem;
-  min-block-size: 28rem;
-  padding: 5rem var(--opening-gutter) 1.5rem var(--opening-content-left);
-  color: var(--brand-forest);
-  background: var(--brand-paper);
-}
-.opening-contact::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  left: 0;
-  inline-size: var(--opening-rail-width);
-  background: var(--brand-forest);
-}
-.contact-heading {
-  grid-column: 1;
-}
-.contact-heading > p {
-  font-size: 0.9375rem;
-  margin-block-end: 1rem;
-}
-.contact-heading h2 {
-  font-size: clamp(2.5rem, 4vw, 4.75rem);
-}
 .contact-number {
-  grid-column: 2;
-  align-self: center;
   display: flex;
   align-items: center;
   justify-content: end;
@@ -516,13 +484,6 @@ html:has(.home-opening) {
   .brand-presentation {
     block-size: 34rem;
   }
-  .opening-contact {
-    padding: 3rem var(--opening-gutter) 1rem;
-    min-block-size: 23rem;
-  }
-  .opening-contact::before {
-    display: none;
-  }
 }
 
 @media (min-width: 48rem) and (max-width: 69.999rem) {
@@ -590,11 +551,6 @@ html:has(.home-opening) {
     font-size: 0.9375rem;
   }
 
-  .opening-contact {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-  .contact-heading,
   .contact-number {
     grid-column: 1;
   }

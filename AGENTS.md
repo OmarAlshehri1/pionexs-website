@@ -2,10 +2,10 @@
 
 ## Phase and authorization
 
-Current status: **Phase 04 implemented and locally validated under explicit owner authorization; stop for owner visual approval before Phase 05.** Phase 03 was accepted by the owner. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 04 accepted; Phase 05 explicitly authorized and in progress. Stop for owner visual approval before Phase 06.** Preserve all 19 existing commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
-- Implement only Phase 04 original-symbol 3D sculpture, bounded pointer/introductory scroll interaction, adaptive rendering, SVG fallback and requested Phase 03 visual refinements. Do not build all homepage sections, secondary pages or advanced choreography; Phase 05+ requires explicit approval.
+- Implement only Phase 05 complete verified Arabic homepage sections/footer, expanded section navigation and requested mobile/fallback refinements. Preserve the approved 3D sculpture. Do not build secondary pages or advanced cinematic choreography; Phase 06+ requires explicit approval.
 - Never push, deploy, change DNS, alter production infrastructure, or modify the live site without explicit approval. Preview deployment also needs approval.
 - Never modify original brand assets or unrelated repositories. Read-only use of an existing inspection tool is permitted; no changes to its installation.
 - Do not spawn agents unless explicitly authorized by the user or applicable instructions.
