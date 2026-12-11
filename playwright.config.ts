@@ -1,0 +1,30 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const development = process.env.PW_SERVER_MODE === 'dev';
+const port = development ? 3000 : 3100;
+const baseURL = `http://127.0.0.1:${port}`;
+
+export default defineConfig({
+  testDir: './tests/e2e',
+  testMatch: development ? 'development.spec.ts' : 'foundation.spec.ts',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 2 : 3,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: { baseURL, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
+  webServer: {
+    command: development
+      ? './scripts/npm.sh run dev'
+      : './scripts/npm.sh exec -- next start --hostname 127.0.0.1 --port 3100',
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 60000,
+    env: { SITE_ENV: 'test', APP_ORIGIN: baseURL, NEXT_TELEMETRY_DISABLED: '1' },
+  },
+});
