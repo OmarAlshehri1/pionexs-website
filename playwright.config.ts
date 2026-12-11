@@ -15,6 +15,7 @@ export default defineConfig({
         'homepage.spec.ts',
         'motion.spec.ts',
         'site.spec.ts',
+        'journey.spec.ts',
       ],
   fullyParallel: true,
   outputDir: development ? 'test-results/development' : 'test-results/production',

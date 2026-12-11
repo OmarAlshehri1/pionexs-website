@@ -40,9 +40,12 @@ test('semantic Arabic-first preview has no runtime or console errors', async ({ 
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.locator('canvas')).toHaveCount(1);
   await expect(page.locator('canvas')).toHaveAttribute('aria-hidden', 'true');
-  await expect(page.locator('.brand-symbol')).toHaveAttribute('alt', 'رمز رواد القانون والصحة');
+  await expect(page.locator('.journey-layer .brand-symbol')).toHaveAttribute(
+    'alt',
+    'رمز رواد القانون والصحة',
+  );
   await expect(page.getByRole('navigation', { name: 'التنقل الرئيسي', exact: true })).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'أقسام الصفحة', exact: true })).toBeVisible();
+  await expect(page.locator('.section-rail,.mobile-section-index')).toHaveCount(0);
   await expect(page.getByRole('contentinfo')).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -104,7 +107,9 @@ test('essential identity remains server-rendered with JavaScript disabled', asyn
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByAltText('رمز رواد القانون والصحة')).toBeVisible();
+  await expect(
+    page.locator('[data-sculpture-slot]').first().locator('.brand-symbol'),
+  ).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'بتكاتف هامات قانونية وطبية متخصصة نفتخر بتقديم الخدمات القانونية لكم.',
   );

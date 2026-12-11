@@ -81,10 +81,10 @@ test('unsupported WebGL keeps SVG and company content without fetching the scene
   expect(await page.evaluate(() => performance.getEntriesByName('brand-scene-import').length)).toBe(
     0,
   );
-  await expect(page.locator('.brand-symbol')).toBeVisible();
-  expect(
-    await page.locator('.sculpture-stage').evaluate((el) => getComputedStyle(el).opacity),
-  ).toBe('1');
+  await expect(page.locator('.journey-layer .brand-symbol')).toBeVisible();
+  await expect
+    .poll(() => page.locator('.sculpture-stage').evaluate((el) => getComputedStyle(el).opacity))
+    .toBe('1');
   await expect(page.locator('.hero-title')).toBeVisible();
 });
 
@@ -152,7 +152,7 @@ test('mobile scene is touch-safe, pauses offscreen and resumes after returning',
     const frames = await canvas.getAttribute('data-frames');
     await page.waitForTimeout(250);
     expect(await canvas.getAttribute('data-frames')).toBe(frames);
-    await stage.scrollIntoViewIfNeeded();
+    await page.locator('[data-sculpture-slot=introduction]').scrollIntoViewIfNeeded();
     await expect(canvas).not.toHaveAttribute('data-frames', frames!);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -185,9 +185,9 @@ test('a failed deferred script preserves the SVG and usable document', async ({
   if ((await page.locator('.brand-presentation').getAttribute('data-scene')) === 'failed')
     expect(blocked).toBeGreaterThan(0);
   await expect(page.locator('.hero-title')).toBeVisible();
-  expect(
-    await page.locator('.sculpture-stage').evaluate((el) => getComputedStyle(el).opacity),
-  ).toBe('1');
+  await expect
+    .poll(() => page.locator('.sculpture-stage').evaluate((el) => getComputedStyle(el).opacity))
+    .toBe('1');
 });
 
 test('development sculpture comparisons remain unavailable in production', async ({ request }) => {
@@ -232,7 +232,7 @@ test('initialized scene resizes across all nine approved widths without overflow
     expect(canvas.width).toBeCloseTo(stage.width, 0);
     const viewport = (await page.locator('.sculpture-viewport').boundingBox())!;
     expect(canvas.height).toBeCloseTo(viewport.height, 0);
-    expect(viewport.height - stage.height).toBe(width < 768 ? 0 : 180);
+    expect(viewport.height - stage.height).toBeCloseTo(0, 0);
     expect(canvas.x).toBeGreaterThanOrEqual(0);
     expect(canvas.x + canvas.width).toBeLessThanOrEqual(width);
   }

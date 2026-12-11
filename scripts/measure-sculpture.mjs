@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
 import { mkdir, writeFile } from 'node:fs/promises';
 const phase = process.env.MEASURE_PHASE ?? 'phase04';
-if (!/^phase[0-9]{2}$/.test(phase)) throw new Error('Invalid local evidence phase.');
+if (!/^phase[0-9]{2}b?$/.test(phase)) throw new Error('Invalid local evidence phase.');
 const directory = `artifacts/${phase}`;
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch();

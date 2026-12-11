@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {
   arabicIntroduction,
-  homeSections,
   practiceAreas,
   publishedStatistics,
   homepageClosingTitle,
@@ -37,10 +36,10 @@ test('complete source-backed homepage is present without JavaScript, with all si
   expect(await page.locator('.statistic dt').allTextContents()).toEqual(
     publishedStatistics.value.map((stat) => stat.label),
   );
-  expect(await page.locator('.practice-entry h3').allTextContents()).toEqual(
+  expect(await page.locator('.practice-disclosure h3').allTextContents()).toEqual(
     practiceAreas.value.map((area) => area.title),
   );
-  expect(await page.locator('.practice-entry p').allTextContents()).toEqual(
+  expect(await page.locator('.practice-description p').allTextContents()).toEqual(
     practiceAreas.value.map((area) => area.description),
   );
   expect(await page.locator('.process-stages h3').allTextContents()).toEqual(
@@ -52,110 +51,55 @@ test('complete source-backed homepage is present without JavaScript, with all si
   expect(normalized(await page.locator('.closing-copy h3').innerText())).toBe(homepageClosingTitle);
   await expect(page.locator('.closing-copy p')).toHaveText(arabicIntroduction.value.closing);
   await expect(page.locator('canvas')).toHaveAttribute('aria-hidden', 'true');
-  await expect(page.locator('.brand-symbol')).toBeVisible();
+  await expect(
+    page.locator('[data-sculpture-slot]').first().locator('.brand-symbol'),
+  ).toBeVisible();
   await context.close();
 });
 
-test('six real section anchors track explicit navigation, rapid scroll, history and the footer', async ({
+test('deep links and history retain all six semantic destinations without section navigation', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-  const rail = page.getByRole('navigation', { name: 'أقسام الصفحة', exact: true });
-  await expect(rail.getByRole('link')).toHaveCount(homeSections.length);
-  const header = (await page.locator('.global-header').boundingBox())!;
-  for (const section of homeSections) {
-    await rail.locator(`a[href="#${section.id}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`#${section.id}$`));
-    await expect(rail.locator('a[aria-current="location"]')).toHaveAttribute(
-      'href',
-      `#${section.id}`,
-    );
-    const heading = (await page
-      .locator(`#${section.id} ${section.id === 'introduction' ? 'h1' : 'h2'}`)
-      .boundingBox())!;
-    expect(heading.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
-    expect(heading.x).toBeGreaterThan(
-      (await rail.boundingBox())!.x + (await rail.boundingBox())!.width,
-    );
-  }
-  await page.evaluate(() =>
-    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
-  );
-  await expect(rail.locator('a[aria-current="location"]')).toHaveAttribute('href', '#contact');
-  await page.evaluate(() => {
-    for (const id of ['about', 'process', 'introduction', 'contact', 'practice']) {
-      const el = document.getElementById(id)!;
-      window.scrollTo({ top: el.offsetTop - 128, behavior: 'instant' });
-    }
-  });
-  await expect(rail.locator('a[aria-current="location"]')).toHaveAttribute('href', '#practice');
-  await rail.locator('a[href="#about"]').click();
-  await rail.locator('a[href="#contact"]').click();
+  await page.goto('/#about');
+  await expect(page.locator('#about')).toBeInViewport();
+  await page.goto('/#contact');
+  await expect(page.locator('#contact-title')).toBeInViewport();
   await page.goBack();
   await expect(page).toHaveURL(/#about$/);
-  await expect(rail.locator('a[aria-current="location"]')).toHaveAttribute('href', '#about');
+  for (const id of ['introduction', 'about', 'approach', 'practice', 'process', 'contact'])
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
 });
 
-test('mobile section disclosure supports keyboard, Escape and explicit target focus without crowding the header', async ({
+test('native practice explorer supports keyboard and one expanded practice at a time', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  const summary = page.locator('.mobile-section-disclosure > summary');
-  const details = page.locator('.mobile-section-disclosure');
-  await summary.focus();
-  await page.keyboard.press('Enter');
-  await expect(details).toHaveJSProperty('open', true);
-  await page.keyboard.press('Escape');
-  await expect(details).toHaveJSProperty('open', false);
-  await expect(summary).toBeFocused();
-  await summary.click();
-  await page
-    .getByRole('navigation', { name: 'أقسام الصفحة للجوال' })
-    .getByRole('link', { name: /مجالاتنا القانونية/ })
-    .click();
-  await expect(details).toHaveJSProperty('open', false);
-  await expect(page.locator('#practice')).toBeFocused();
-  await expect(summary).toContainText('04 / 06');
-  await expect(page.locator('.global-header')).toBeVisible();
-  expect(
-    await page.locator('.global-header').evaluate((el) => el.getBoundingClientRect().height),
-  ).toBeLessThanOrEqual(89);
+  await page.goto('/#practice');
+  const details = page.locator('.practice-disclosure');
+  for (let i = 0; i < 6; i++) {
+    const item = details.nth(i);
+    if (!(await item.evaluate((el) => (el as HTMLDetailsElement).open))) {
+      await item.locator('summary').focus();
+      await page.keyboard.press('Enter');
+    }
+    await expect(item).toHaveJSProperty('open', true);
+    await expect(item.locator('p')).toBeVisible();
+    await expect(page.locator('.practice-disclosure[open]')).toHaveCount(1);
+  }
 });
 
-test('practice links retain verified destinations and hover/focus do not reflow rows', async ({
+test('all six practice disclosures retain verified destinations and stable link focus', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/');
-  const entries = page.locator('.practice-entry');
-  await expect(entries).toHaveCount(6);
-  for (let index = 0; index < 6; index++) {
-    const entry = entries.nth(index);
-    await expect(entry).toHaveAttribute('href', `/services/#${practiceAreas.value[index]!.id}`);
-    await entry.scrollIntoViewIfNeeded();
-    // WebKit may round viewport auto-scroll while positioning the pointer.
-    // Document coordinates still detect actual row movement/reflow.
-    const documentBox = () =>
-      entry.evaluate((el) => {
-        const { x, y, width, height } = el.getBoundingClientRect();
-        return { x: x + scrollX, y: y + scrollY, width, height };
-      });
-    const before = await documentBox();
-    await entry.hover();
-    await page.waitForTimeout(190);
-    expect(await documentBox()).toEqual(before);
-    await expect(entry).toHaveCSS('color', 'rgb(34, 77, 61)');
-    expect(await entry.evaluate((el) => getComputedStyle(el, '::before').backgroundColor)).toBe(
-      'rgb(227, 199, 167)',
-    );
-    await expect
-      .poll(() => entry.evaluate((el) => getComputedStyle(el, '::before').transform))
-      .toBe('matrix(1, 0, 0, 1, 0, 0)');
+  await page.goto('/#practice');
+  for (let i = 0; i < 6; i++) {
+    const item = page.locator('.practice-disclosure').nth(i);
+    if (!(await item.evaluate((el) => (el as HTMLDetailsElement).open)))
+      await item.locator('summary').click();
+    const entry = item.locator('.practice-entry');
+    await expect(entry).toHaveAttribute('href', `/services/#${practiceAreas.value[i]!.id}`);
     await entry.focus();
     await expect(entry).toBeFocused();
   }
@@ -210,7 +154,7 @@ for (const width of [390, 1440])
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    if (width === 390) await page.locator('.mobile-section-disclosure > summary').click();
+    await page.locator('.practice-disclosure').last().locator('summary').click();
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();

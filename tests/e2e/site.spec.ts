@@ -23,11 +23,7 @@ for (const id of pages) {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     const defs = id === 'home' ? homeSections : pageSections[id];
-    expect(
-      await page
-        .locator('.section-rail a')
-        .evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
-    ).toEqual(defs.map((s) => `#${s.id}`));
+    await expect(page.locator('.section-rail,.mobile-section-index')).toHaveCount(0);
     for (const section of defs) await expect(page.locator(`#${section.id}`)).toHaveCount(1);
     const global = page.locator('.desktop-global-navigation [aria-current="page"]');
     if (['home', 'about', 'services', 'contact'].includes(id))
@@ -136,7 +132,7 @@ test('internal client transitions reset page sections, retain document identity,
   }
   await page.locator('.practice-entry').first().click();
   await expect(page).toHaveURL(/\/services\/#civil$/);
-  await expect(page.locator('.section-rail [aria-current]')).toHaveAttribute('href', '#civil');
+  await expect(page.locator('#civil-title')).toBeInViewport();
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
   await page.goForward();
@@ -206,14 +202,9 @@ test('mobile route changes and page indices work with real touch and keyboard', 
   await page.locator('.mobile-menu-panel a[href="/services/"]').tap();
   await expect(page).toHaveURL(/\/services\/$/);
   await expect(page.locator('.mobile-menu')).not.toHaveAttribute('open', '');
-  await page.locator('.mobile-section-disclosure>summary').tap();
-  await page.locator('.mobile-section-disclosure a[href="#medical"]').tap();
-  await expect(page.locator('#medical')).toBeFocused();
-  await expect(page.locator('.mobile-current-number')).toHaveText('05 / 06');
-  await page.locator('.mobile-section-disclosure>summary').focus();
-  await page.keyboard.press('Enter');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.mobile-section-disclosure>summary')).toBeFocused();
+  await page.goto('/services/#medical');
+  await expect(page.locator('#medical-title')).toBeInViewport();
+  await expect(page.locator('.mobile-section-index')).toHaveCount(0);
   await context.close();
 });
 test('zoom-equivalent 200% desktop layout and branded 404 recovery', async ({
@@ -264,13 +255,8 @@ test('every page remains navigable at short laptop, landscape mobile and both ta
         await expect(page.locator('.mobile-menu-panel a').last()).toBeInViewport({ ratio: 0.8 });
         await page.keyboard.press('Escape');
         await expect(page.locator('.mobile-menu>summary')).toBeFocused();
-        await page.locator('.mobile-section-disclosure>summary').click();
-        const last = page.locator('.mobile-section-disclosure a').last();
-        await last.focus();
-        await expect(last).toBeInViewport({ ratio: 0.8 });
-        await page.keyboard.press('Escape');
       } else {
-        const last = page.locator('.section-rail a').last();
+        const last = page.locator('.desktop-global-navigation a').last();
         await last.focus();
         await expect(last).toBeInViewport({ ratio: 0.8 });
       }

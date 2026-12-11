@@ -17,21 +17,13 @@ test('motion preserves CSP, initializes without style attributes and follows rev
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
   await expect(page.locator('.home-opening')).toHaveAttribute('data-motion', 'active');
-  const fill = page.locator('.rail-progress-fill');
-  const scale = () =>
-    fill.evaluate((el) => Number(getComputedStyle(el).transform.split('(')[1]?.split(',')[0]));
-  await expect.poll(scale).toBe(0);
-  await page.evaluate(() =>
-    scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
-  );
-  await expect.poll(scale).toBeGreaterThan(0.99);
-  await expect(page.locator('.section-rail [aria-current]')).toHaveAttribute('href', '#contact');
+  const stage = page.locator('.brand-presentation');
+  await expect(page.locator('.home-journey')).toHaveAttribute('data-journey', 'desktop');
+  await expect(stage).toHaveAttribute('data-chapter', 'introduction');
+  await page.locator('#contact .chapter-copy').scrollIntoViewIfNeeded();
+  await expect(stage).toHaveAttribute('data-chapter', 'contact');
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await expect.poll(scale).toBe(0);
-  await expect(page.locator('.section-rail [aria-current]')).toHaveAttribute(
-    'href',
-    '#introduction',
-  );
+  await expect(stage).toHaveAttribute('data-chapter', 'introduction');
   await expect(page.locator('main [style]')).toHaveCount(0);
   expect(errors).toEqual([]);
   expect(
@@ -68,7 +60,7 @@ test('live reduced-motion changes release all choreography and restore a stable 
   // One paused scrub per rule/stage, no duplicate timelines after preference changes.
   expect(
     await page
-      .locator('.process-stage-progress')
+      .locator('.process-number')
       .first()
       .evaluate((el) => el.getAnimations().length),
   ).toBe(1);
@@ -88,24 +80,29 @@ test('unsupported or failing native animation retains all essential text and wor
   await expect(page.locator('.practice-entry')).toHaveCount(6);
   await expect(page.locator('.practice-entry').first()).toBeVisible();
   await expect(page.locator('#practice-title')).toBeVisible();
-  await expect(page.locator('.section-rail [aria-current]')).toHaveAttribute('href', '#practice');
+  await expect(page.locator('[data-sculpture-slot=practice]')).toHaveCount(1);
   await expect(page.locator('#about .company-copy')).toContainText('رواد');
   expect(errors).toEqual([]);
 });
 
-test('process rules progress sequentially and reveal effects do not replay on reverse scrolling', async ({
+test('process stage chambers progress sequentially and reveal effects do not replay on reverse scrolling', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/#process');
   await expect(page.locator('#process')).toHaveAttribute('data-entered', 'true');
   await page.waitForTimeout(1200);
-  const rules = page.locator('.process-stage-progress');
-  const before = await rules.evaluateAll((els) => els.map((el) => getComputedStyle(el).transform));
-  await page.locator('.process-stages li').last().scrollIntoViewIfNeeded();
-  await expect
-    .poll(() => rules.last().evaluate((el) => getComputedStyle(el).transform))
-    .not.toBe(before[3]);
+  const stages = page.locator('.process-stages li');
+  for (let i = 0; i < 4; i++) {
+    await stages.nth(i).evaluate((el) =>
+      scrollTo({
+        top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.4,
+        behavior: 'instant',
+      }),
+    );
+    await expect(stages.nth(i)).toHaveAttribute('data-stage-active', 'true');
+    await expect(page.locator('.process-stages [data-stage-active]')).toHaveCount(1);
+  }
   await page.locator('#about').scrollIntoViewIfNeeded();
   await expect(page.locator('#about')).toHaveAttribute('data-entered', 'true');
   await page.waitForTimeout(1300);
@@ -161,7 +158,7 @@ test('mobile uses shorter effects, secure credit and native touch without moving
   for (const axis of ['x', 'y', 'width', 'height'] as const)
     expect(touchBox?.[axis]).toBeCloseTo(box![axis], 3);
   await page.goto('/#contact');
-  await expect(page.locator('.mobile-current-number')).toHaveText('06 / 06');
+  await expect(page.locator('#contact-title')).toBeInViewport();
   await expect(page.locator('.footer-credit a')).toHaveAttribute('rel', 'noopener noreferrer');
   await context.close();
 });

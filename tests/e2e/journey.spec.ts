@@ -1,0 +1,88 @@
+import { test, expect } from '@playwright/test';
+const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
+
+test('single scene travels reversibly through six reserved compositions at all nine widths', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.goto('/');
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 1000 });
+    await expect(page.locator('.home-journey')).toHaveAttribute(
+      'data-journey',
+      width < 768 ? 'mobile' : 'desktop',
+    );
+    await expect(page.locator('canvas')).toHaveCount(1);
+    const positions: number[] = [];
+    for (const id of [
+      'introduction',
+      'about',
+      'approach',
+      'practice',
+      'process',
+      'contact',
+      'process',
+      'about',
+      'introduction',
+    ]) {
+      await page.locator(`[data-sculpture-slot=${id}]`).evaluate((el) =>
+        scrollTo({
+          top:
+            el.getBoundingClientRect().top +
+            scrollY +
+            el.getBoundingClientRect().height / 2 -
+            innerHeight * 0.56,
+          behavior: 'instant',
+        }),
+      );
+      await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', id);
+      await page.waitForTimeout(25);
+      const box = (await page.locator('.journey-layer').boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(-1);
+      expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+      positions.push(box.x);
+      const collisions = await page.evaluate(() => {
+        const a = document.querySelector('.journey-layer')!.getBoundingClientRect();
+        return Array.from(
+          document.querySelectorAll(
+            '.chapter-copy h2,.chapter-copy h3,.chapter-copy p,.chapter-copy a,.chapter-copy summary,.company-values li,.statistic dd,.hero-title-group,.hero-details',
+          ),
+        )
+          .filter((el) => {
+            if (!el.checkVisibility()) return false;
+            const c = el.getBoundingClientRect();
+            return (
+              c.bottom > 112 &&
+              c.top < innerHeight &&
+              a.right > c.left + 1 &&
+              a.left < c.right - 1 &&
+              a.bottom > c.top + 1 &&
+              a.top < c.bottom - 1
+            );
+          })
+          .map((el) => el.textContent);
+      });
+      expect(collisions).toEqual([]);
+    }
+    if (width >= 768)
+      expect(Math.max(...positions) - Math.min(...positions)).toBeGreaterThan(width * 0.35);
+  }
+});
+
+test('direct fragment, disclosure resize, route return and enlarged text keep scene anchors current', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/#practice');
+  await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', 'practice');
+  await page.locator('.practice-disclosure').last().locator('summary').click();
+  await page.locator('#contact .chapter-copy').scrollIntoViewIfNeeded();
+  await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', 'contact');
+  await page.locator('.desktop-global-navigation a[href="/about/"]').click();
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await page.goBack();
+  await expect(page.locator('canvas')).toHaveCount(1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.home-journey')).toHaveAttribute('data-journey', 'mobile');
+  await expect(page.locator('.home-opening [style]')).toHaveCount(0);
+});

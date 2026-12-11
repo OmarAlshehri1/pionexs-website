@@ -1,7 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
 import { mkdir, writeFile } from 'node:fs/promises';
-const directory = 'artifacts/phase07';
+const directory = `artifacts/${process.env.MEASURE_PHASE ?? 'phase07'}`;
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch();
 const results = [];

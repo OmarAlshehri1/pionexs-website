@@ -1,6 +1,6 @@
 import { chromium, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
-const directory = 'artifacts/phase06';
+const directory = `artifacts/${process.env.MEASURE_PHASE ?? 'phase06'}`;
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch();
 const results = [];
