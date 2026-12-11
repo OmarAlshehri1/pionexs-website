@@ -1,4 +1,35 @@
-# Project progress — Phase 04 complete for visual review
+# Project progress — Phase 05 complete for visual review
+
+Updated: **11 December 2026, Asia/Riyadh**. Owner accepted Phase 04 and explicitly authorized Phase 05. **The complete homepage is implemented and locally validated. Stop before Phase 06 for explicit owner visual approval.** All 19 preceding commits are preserved; four coherent Phase 05 increments make 23 total after the final documentation commit. Nothing was pushed or deployed.
+
+## Current delivery and evidence
+
+Six sourced server-rendered page groups: approved hero/sculpture; introduction/three values; complete rationale/exact 800+/200+/8+ statistics; all six practice descriptions; four process stages; contact. Full footer retains verified destinations, source copyright and owner-directed **تصميم وتطوير VelonWeb**, securely opening https://velonweb.com/ in a new tab. No invented claims or published English draft.
+
+Physical-left rail and distinct native mobile section disclosure cover all six groups. Paper/forest/sand editorial layouts, open practice rows, stepped process, natural enlarged-text wrapping and tighter mobile/fallback framing were reviewed in four rendered passes. Approved sculpture geometry/material/lighting/camera and original assets remain unchanged. No advanced choreography or secondary pages.
+
+- Local production-mode preview: <http://127.0.0.1:3100/>.
+- Full report: [PHASE_05_REVIEW.md](PHASE_05_REVIEW.md).
+- Gallery: `artifacts/phase05/final/index.html` — 57 screenshots, nine widths, individual sections, menus/focus/hover and fallback states.
+- ZIP: `artifacts/phase05/pionexs-phase05-visual-review.zip` — 62 files, 20,725,215 bytes / 19.77 MiB; verified CRC, source bytes, gallery references and full walkthrough coverage.
+- Desktop/mobile actual walkthroughs: 14.76s / 13.96s. Captures/recordings remain ignored, with no private/reference assets in the archive.
+
+## Executed validation and measurements
+
+Exact-lockfile `npm ci`, strict typecheck/ESLint/Prettier, **26 unit/component tests**, brand/font/SVG hashes, production build, **129 production browser tests** (43 each Chromium/Firefox/WebKit), **six development tests** and dependency audit (**zero vulnerabilities**) pass. Final full-page scroll smoke: HTTP 200/enforced CSP/graphics ready/current contact state with no console errors or policy violations in all three engines. Tested axe states report zero violations; no complete accessibility conformance claim.
+
+No dependency/package-lock change. Initial JS **143,166 gzip-equivalent bytes** (+333 vs Phase 04); deferred graphics **207,917** (+11); CSS **9,266** (+2,201). Fonts/images unchanged. Software SwiftShader observation: 20,164/9,796 desktop/mobile triangles, nine calls, zero settled frames in 500ms. Details/method/limits in [PERFORMANCE.md](PERFORMANCE.md). These are local observations, not hardware/field-CWV guarantees.
+
+## History and remaining gate
+
+- `92099f1` — feat: complete sourced Arabic homepage and section navigation
+- `0f3b1b1` — fix: refine homepage reflow and offscreen rendering
+- `53e1aba` — test: validate homepage and package visual evidence
+- Final documentation handoff commit — see git log for generated hash.
+
+Await owner visual approval before Phase 06. Physical mobile/GPU/battery/thermal, manual assistive technology/forced colors/native Arabic review and field CWV remain unmeasured. Existing font/translation/contact/legal/content/asset and retained-page migration production gates remain. No push, preview/production deployment, DNS or WordPress write.
+
+# Historical Phase 04 progress
 
 Updated: **11 December 2026, Asia/Riyadh**. The owner explicitly accepted Phase 03 screenshot composition and approved Phase 04. **Phase 04 is implemented and locally validated; stop before Phase 05 pending explicit visual approval.** All prior 14 commits are intact. Nothing was pushed or deployed.
 
@@ -152,10 +183,10 @@ No remote push, deployment, DNS modification or live WordPress write occurred. L
 
 Original-symbol scene, procedural studio, material alternatives, bounded interaction, quality gates, context-loss fallback and responsive integration implemented. Static checks, 24 unit/component tests and production build pass. Full production browser run: **105 passed**, 35 per engine. Additional visibility/low-memory checks and final evidence/payload reporting are in progress. Earlier failing iteration exposed mobile background overflow and a stale no-canvas Phase 03 test; both were corrected before the 105-test passing run. No CSP exception added.
 
-## Phase 05 initial implementation checkpoint
+## Historical Phase 05 initial implementation checkpoint
 
 Owner accepted Phase 04 and authorized Phase 05; the 19 earlier commits remain intact. Complete source-backed homepage sections/footer, expanded desktop/native-mobile page navigation and mobile/fallback refinements are implemented. Two actual rendered review passes inspected individual desktop sections, full-page rhythm, mobile/tablet opening and open-ledger/native-accordion alternatives. Current strict check, 25 unit/component tests, asset integrity and production build pass. Complete production-browser regression validation, further responsive review, final gallery/walkthroughs/ZIP and measurements are still pending. No completion claim at this checkpoint.
 
-## Phase 05 responsive validation checkpoint
+## Historical Phase 05 responsive validation checkpoint
 
 Three rendered review stages now include desktop section/whole-page rhythm, actual open-ledger vs native accordion study, and mobile/tablet/enlarged-text layouts. After correcting intrinsic reflow and two test selectors, **129 production-browser tests pass**, 43 each Chromium/Firefox/WebKit; **6 development-browser tests pass**. Strict check, **26 unit/component tests**, asset integrity and production build pass. Normal/unavailable/no-JS graphics, original-source content, six anchor groups, rapid scrolling/history, keyboard/native menus, service hover/focus geometry, footer credit/contact, all nine normal/enlarged widths, axe, security and SEO regressions are covered. Final production visual consistency review, complete gallery/videos/ZIP and isolated payload measurements remain in progress.

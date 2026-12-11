@@ -1,6 +1,6 @@
 # Pionexs — PIONEERS law & healthcare
 
-Arabic-first foundation for **رواد القانون والصحة**. **Phase 04 is implemented and locally validated; awaiting owner visual approval before Phase 05.** The Arabic opening includes the refined header/rail and original-symbol interactive 3D sculpture, with an immediate SVG alternative. This local preview does not replace the six-page live website.
+Arabic-first foundation for **رواد القانون والصحة**. **Phase 05 is implemented and locally validated; awaiting owner visual approval before Phase 06.** The complete sourced Arabic homepage includes the editorial opening, approved original-symbol sculpture/SVG alternative, about/values, rationale/statistics, six practices, four process stages, contact and full footer. This local preview does not replace the six-page live website.
 
 ## Run locally
 
@@ -40,9 +40,9 @@ To inspect the actual production build locally (port 3000 must be free):
 ## Current structure
 
 ```text
-src/app/                 Arabic document/home opening, dev specimen, 404, robots/sitemap
+src/app/                 Arabic document/complete homepage, dev specimen, 404, robots/sitemap
 src/components/          global header, native mobile menu, section index, brand images, skip link
-src/sections/home/       source-backed hero and compact real contact endpoint
+src/sections/home/       source-backed hero, about, rationale, practices, process and contact
 src/features/            server SVG presentation, lazy Three/Fiber scene and adaptive rendering
 src/config/              environment, route/navigation and locale publication contracts
 src/content/             source-linked Arabic data, company contacts, unapproved English drafts
@@ -56,19 +56,27 @@ tests/                  meaningful unit/component and three-browser E2E checks
 .github/workflows/       reproducible quality/browser CI; no deployment jobs
 ```
 
-The header and hero content are server-rendered. Native menu enhancement, section observation and an isolated lazy graphics gate use client boundaries. Unrebuilt global links use exact verified live-site URLs; the local section index links only to implemented introduction/contact targets. Three 0.187.0/Fiber 9.8.2 are now isolated behind a dynamic import; GSAP and Drei remain uninstalled. Reduced motion/save-data/low-memory/no-WebGL retain the SVG.
+The header, all homepage content and footer are server-rendered. Native menu enhancement, section observation and an isolated lazy graphics gate use client boundaries. Unrebuilt global links use exact verified live-site URLs; the local section index links only to six implemented homepage groups. Three 0.187.0/Fiber 9.8.2 are now isolated behind a dynamic import; GSAP and Drei remain uninstalled. Reduced motion/save-data/low-memory/no-WebGL retain the SVG.
 
 ## Design and evidence
 
-See [Phase 04 review](docs/PHASE_04_REVIEW.md) for geometry, materials, lighting, interactions, evidence and limits. Local captures/recordings: `artifacts/phase04/final/`. Regenerate with `./scripts/npm.sh exec -- node scripts/capture-sculpture.mjs`; measure initial/deferred payload with `./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs`.
+See the [Phase 05 review](docs/PHASE_05_REVIEW.md) for the complete content inventory, four creative review passes, validation, measurements and limits. Open `artifacts/phase05/final/index.html` for 57 screenshots and two complete walkthroughs, or share `artifacts/phase05/pionexs-phase05-visual-review.zip` (19.77 MiB). Regenerate against the built port-3100 server:
+
+```sh
+./scripts/npm.sh exec -- node scripts/capture-homepage.mjs
+MEASURE_PHASE=phase05 ./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs
+python3 scripts/package-homepage-evidence.py
+```
+
+The [Phase 04 review](docs/PHASE_04_REVIEW.md) remains the accepted sculpture/geometry/material record; its artifacts are preserved separately.
 
 Official colors: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed interim **Tajawal** Arabic and **Manrope** English are self-hosted (SIL OFL 1.1); Shamel rights remain pending. The isolated symbol uses four original filled vector paths, not a traced replacement. The expanded lockup preserves the supplied raster proportions; a final expanded vector export remains a production-quality asset gate.
 
 Sources: [existing website](https://pionexs.com/), authorized original identity assets, [creative reference](https://grlicalaw.com/). Statistics/services remain unchanged in local records and flagged for production confirmation. English drafts are not imported by routes/components or published.
 
-Phase 03 passed `check` (20 unit/component tests), production build, 78 production browser tests, 6 development tests and 9 repeated menu-focus checks across all three engines. Audit: zero vulnerabilities. All nine approved widths and 200% text reflow are covered. Production CSP and preview noindex remain enforced.
+Phase 05 passed strict `check` (26 unit/component tests), production build, **129 production browser tests** (43 per engine) and **six development tests**. Audit: zero vulnerabilities. All nine approved widths and 200% text reflow are covered. Full-page smoke checks found no console errors/CSP violations in Chromium, Firefox or WebKit. Production CSP and preview noindex remain enforced. No dependencies were added. Software-rendered payload observations are documented; physical-device, manual assistive-technology and field-CWV validation remain outstanding.
 
-[Creative review and Phase 04 requirements](docs/PHASE_03_REVIEW.md) records five actual review stages. Regenerate the six-width screenshots, interaction states and walkthrough with `./scripts/npm.sh exec -- node scripts/capture-opening.mjs` against the built port-3100 server. Evidence is ignored under `artifacts/phase03/final/`; browser reports are separated under `playwright-report/production/` and `playwright-report/development/`. See [progress](docs/PROGRESS.md) for exact results and limits.
+See [progress](docs/PROGRESS.md) for current results and limits. Generated evidence and browser reports remain ignored; original private assets and reference captures are excluded from Git.
 
 ## Documentation
 

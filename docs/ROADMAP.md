@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phases 01–03 accepted; Phase 04 accepted by owner visual review; Phase 05 explicitly authorized and in progress. Phase 06 remains gated.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phases 01–03 accepted; Phase 04 accepted by owner visual review; Phase 05 implemented and locally validated; awaiting owner visual approval before Phase 06. Phase 06 remains gated.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
@@ -38,7 +38,7 @@ Implemented and locally validated on 11 December 2026. Five rendered review stag
 
 ## Phase 04 — Interactive 3D Brand Experience
 
-Implemented locally on 11 December 2026. See PHASE_04_REVIEW.md: original topology, six rendered review stages, static fallback and adaptive scene, 25 unit/component tests, 108 production-browser tests, 6 development-browser tests and production build pass. Await owner visual approval; Phase 05 has not begun.
+Implemented locally on 11 December 2026. See PHASE_04_REVIEW.md: original topology, six rendered review stages, static fallback and adaptive scene, 25 unit/component tests, 108 production-browser tests, 6 development-browser tests and production build pass. Accepted by the owner; Phase 05 subsequently authorized.
 
 - **Objectives/scope:** transform approved original symbol into a premium physical sculpture; integrate bounded pointer and scroll poses with static alternative.
 - **Dependencies:** approved Phase 03, clean vector geometry/owner derivative review, accepted lighting/material direction, bundle/geometry budgets.
@@ -49,6 +49,8 @@ Implemented locally on 11 December 2026. See PHASE_04_REVIEW.md: original topolo
 - **Approval gate:** owner approves brand sculpture fidelity/interaction and explicitly authorizes Phase 05.
 
 ## Phase 05 — Complete Homepage Sections
+
+Implemented and locally validated on 11 December 2026. See PHASE_05_REVIEW.md: complete sourced homepage/footer, six-group navigation, four rendered review passes, 26 unit/component tests, 129 production-browser tests, six development-browser tests, strict checks/build and a packaged 57-image/two-recording gallery. Stop before Phase 06 for explicit owner visual approval.
 
 - **Objectives/scope:** finish verified homepage introduction, values/rationale, approved published statistics, six practice families, four-step process and contact/footer composition.
 - **Dependencies:** accepted Phase 04; owner review of any unusual service wording/statistical claims or copy edits; approved licensed media if used.

@@ -58,3 +58,7 @@ The root preview is implemented; the original about/services/contact/legal paths
 ## Phase 03 preview status
 
 The root now has truthful source-backed company/service opening metadata via homeMetadata, retaining forced noindex/nofollow, empty sitemap and robots disallow. No English/canonical/alternate/public company schema is newly published. Unrebuilt global/legal links go to verified live URLs, while local missing pages remain genuine 404s. This routing policy is for local review and does not authorize a homepage-only replacement or redirect plan. All publication/security regression checks pass across three engines.
+
+## Phase 05 implemented evidence — 11 December 2026
+
+The complete homepage now exposes all original Arabic sections/footer through server HTML with one H1 and semantic section headings. No English draft import, invented schema, canonical migration or extra sitemap URL. Preview noindex/nofollow, empty sitemap, robots and real 404/development-specimen guards pass production tests. Legacy secondary/legal links retain exact existing destinations. Homepage completion alone does not satisfy production preservation of all six live pages/media.
