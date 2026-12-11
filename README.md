@@ -2,7 +2,7 @@
 
 Discovery and engineering strategy for rebuilding the Saudi legal practice's WordPress website. **Phase 01 only; implementation has not been authorized.**
 
-The working brand is رواد القانون والصحة. “PIONEERS law & healthcare,” “Pionexs,” and the registered English name must not be treated as interchangeable without owner review.
+The working brand is رواد القانون والصحة. The owner approved **PIONEERS law & healthcare** as the English display name during discovery. Pionexs remains the project/domain name; a registered English legal name has not been verified.
 
 ## Start here
 
