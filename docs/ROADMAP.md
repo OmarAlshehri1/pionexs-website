@@ -106,3 +106,7 @@ Owner expanded this phase to all six verified Arabic pages and accepted Phase 06
 ## Beyond the homepage
 
 The current nine-phase product scope prioritizes the homepage. Rebuilding the about/services/contact/legal pages requires a separately approved scope/sequence; preserving them at production migration is mandatory. Do not imply that Phase 05 automatically implements all pages, or that links to routes missing in a new deployment are acceptable at cutover.
+
+## Phase 07B — explicit owner-authorized creative redesign
+
+This addendum supersedes Phase 07's visual retention requirements, not its publication/safety gates. Scope: remove rails/mobile indices across six Arabic routes; compare two rendered complete-home concepts; integrate one persistent original sculpture through redesigned editorial company, rationale/statistics, service explorer, process and contact chapters; five actual refinement passes, responsive/fallback/profile/regression evidence and local commits. The previous 30 commits remain ancestors. Await owner visual approval of this redesign; do not start Phase 08. Detailed implemented results and remaining limits are recorded in `PHASE_07B_REVIEW.md`.
