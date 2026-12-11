@@ -1,0 +1,46 @@
+# Performance and rendering strategy
+
+All numbers below are proposed budgets/targets, not observed results. No Lighthouse or real-user field measurements were run during Phase 01. Audit date: 11 December 2026.
+
+## Budgets
+
+| Metric / resource | Initial acceptance target | Measurement |
+| --- | --- | --- |
+| Field CWV | p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 separately for mobile/desktop | Authorized CrUX/Search Console or privacy-reviewed RUM when enough data exists |
+| Lighthouse | Aim ≥90 performance on both defined desktop/mobile profiles; document material tradeoffs | Median of three production-build cold runs, fixed tool/device/network profile |
+| Initial route JS excluding deferred WebGL | ≤180KiB compressed transferred | Build analyzer and browser network; count framework/runtime too |
+| Deferred WebGL JS | ≤350KiB compressed incremental target | Separate chunks/network; investigate/select imports if over budget |
+| First viewport images / fallback | ≤200KiB mobile, ≤350KiB desktop | Responsive selected resources, not original master files |
+| Initial fonts | ≤150KiB compressed total; no more than two essential weight files if feasible | Actual licensed subset/coverage review; Arabic shaping takes priority |
+| Initial route transfer excluding deferred 3D | ≤650KiB mobile target | Cold navigation network capture |
+| 3D asset transfer | ≤600KiB total additional model/environment resources | Prefer code extrusion, procedural lights; no large HDR by default |
+| Geometry / draw calls | ≤30k triangles, ≤20 calls initial scene target | Runtime renderer statistics on approved symbol geometry |
+| Rendering | Aim 60fps desktop, sustainable 30fps mobile; no continuous idle work | Browser frame profiles plus representative physical devices |
+
+Budgets are starting constraints; they are not guarantees that a particular library/scene fits. If measurements exceed them, first remove unnecessary imports/passes/resources; record justified exceptions with owner review and retained CWV goals. JS budgets refer to transfer encoding (record gzip/Brotli), not uncompressed bundle sizes.
+
+## Critical path
+
+Server-render essential title, introduction, CTA and footer links. Avoid mandatory preloaders. The hero uses reserved dimensions and a lightweight approved static symbol fallback; it must be eligible to render immediately, while WebGL loads after critical content and capacity checks. Use priority/preload only for the real LCP candidate, not every image. Dynamic import the scene from its client wrapper; avoid shipping Three/Drei through a broad shared barrel. Load no canvas for users choosing static/reduced motion or when WebGL is unavailable.
+
+Use explicit width/height or aspect ratio, responsive sizes and modern formats. Never send 4500px social templates to mobile. Create intentional crops from approved sources, lazy-load below fold, and preserve text as HTML. Self-host licensed WOFF2, subset only with permission and Arabic shaping tests, minimize weights, set sensible font-display and matched fallback metrics to limit CLS. A font swap must not break carefully reviewed Arabic line wraps.
+
+## Adaptive WebGL
+
+Initial proposal: DPR cap 1–1.25 mobile, 1.5 desktop (2 only if profiling justifies it); antialias/material/reflection quality tiers, modest bevel segments and reusable geometry/materials. Avoid multipass post-processing, bloom, real-time shadow maps and large HDR textures by default. Use a small procedural studio environment or licensed optimized environment if approved; shadows may be a cheap reviewed static/contact approximation if sufficient.
+
+Use demand rendering while settled, invalidate on pointer/scroll pose changes, pause when document hidden or hero/active scene out of view, and dispose geometry/materials/textures/listeners on unmount. Do not run GSAP plus an unrelated perpetual loop updating React state each frame. Damp bounded target rotations through refs; no infinite spinning. Detect context creation/loss and show reserved static fallback without retry storms or layout movement. Repeated mount/unmount must not leak GPU contexts.
+
+Reduce quality based on observed frame time and conservative capability tiers, not user-agent labels alone. Respect `prefers-reduced-motion`, save-data signals where available and user choice. Avoid using unreliable deviceMemory/connection support as a mandatory gate. Provide a clear static experience even if imports fail or JavaScript is disabled.
+
+## Layout and animation
+
+Use transforms/opacity, batch reads before writes and measure only at controlled resize/font-ready points. IntersectionObserver controls active sections/offscreen behavior. Scope and revert ScrollTrigger timelines on navigation/breakpoint changes. Avoid global scroll hijacking, repeated getBoundingClientRect during scroll, excessive pinned full-height scenes and animation-induced reading delays. Use stable/small/dynamic viewport units intentionally to handle mobile browser bars without hero jumps.
+
+## Delivery and testing
+
+Cache fingerprinted assets immutably; choose HTML caching based on static/hash versus dynamic nonce CSP decision. Keep untrusted form responses private/no-store. Serve compression and optimized image sizes from approved hosting, with measured cache headers; do not assume CDN behavior. Minimize third-party scripts/maps/tracking and load only after appropriate approval/privacy requirements.
+
+Desktop lab: fixed 1440px viewport, production build, cold/warm navigation and GPU frame profiling. Mobile lab: fixed throttled CPU/network profile at 390px; then real mid-range Android Chrome and iPhone Safari, touch scroll and low-memory/background recovery. Test slow network, offline scene failure, no WebGL, reduced motion and landscape. Record device/browser/build/tool versions and resource waterfall with each result. Lab TBT is not a measured replacement for field INP. Post-release field p75 needs sufficient time/sample; report unavailable data honestly.
+
+Reference: [Core Web Vitals thresholds and lab/field distinctions](https://web.dev/articles/vitals).

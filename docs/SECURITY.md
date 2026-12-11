@@ -1,0 +1,67 @@
+# Proposed application security architecture
+
+No live security testing beyond ordinary public responses was performed. Controls below are design proposals requiring production-build and hosting validation; no claim of complete security or legal compliance is made.
+
+## Public response observations
+
+Ordinary Chrome responses for about/services/contact/legal pages did not expose CSP, HSTS, X-Frame-Options, X-Content-Type-Options or Referrer-Policy in the captured headers. A Cloudflare private-state-token Permissions-Policy was present. A direct robots response had same-origin referrer policy and SAMEORIGIN framing. This variation is a limited endpoint/request snapshot, not proof of every production response or a vulnerability finding. Validate intentional headers on the rebuilt site rather than copying this baseline.
+
+## Threat model and trust boundaries
+
+Public read-mostly corporate pages expose browser rendering, shipped assets/dependencies, build pipeline, hosting and any future enquiry endpoint. Key risks: malicious third-party assets/SVG or content injection, dependency/build compromise, secret leakage, preview indexing, clickjacking, form spam/email injection and disclosure of sensitive legal/medical enquiries. Browser input, third-party responses and deployment configuration are separate trust boundaries. Avoid authentication, uploads, databases, external scripts and remote content fetching unless approved requirements justify them.
+
+## Headers and CSP
+
+| Control | Proposed policy and validation |
+| --- | --- |
+| MIME | `X-Content-Type-Options: nosniff`; verify correct CSS/JS/font/image MIME values |
+| Referrer | `strict-origin-when-cross-origin`; consider stricter contact-page policy after external-link needs review |
+| Permissions | Disable camera, microphone, geolocation, payment by default; allow nothing not used. Test actual browser support and mapping needs |
+| Framing | CSP `frame-ancestors 'none'` and compatible `X-Frame-Options: DENY` unless an approved embed use case exists |
+| HSTS | Only after HTTPS/certificates and host/subdomain inventory are verified. Start conservative max-age; do not enable includeSubDomains/preload blindly |
+| CSP | Start report-only on realistic production preview; resolve expected violations, then enforce and retain monitoring |
+
+Candidate CSP baseline, **not a drop-in configuration**:
+
+```text
+default-src 'self'; base-uri 'self'; object-src 'none';
+frame-ancestors 'none'; form-action 'self';
+script-src 'self' <validated Next inline-script mechanism>;
+style-src 'self' <validated style handling>;
+img-src 'self' data:; font-src 'self'; connect-src 'self';
+frame-src 'none'; worker-src 'self';
+```
+
+Next hydration/RSC inline scripts need validated authorization. Nonce-based CSP requires a fresh cryptographic nonce per request, passed through the framework correctly, and generally dynamic rendering; it must not be cached and reused as a site-wide static nonce. Prefer static server-rendered marketing output when a supported, validated hash/integrity solution is viable. Do not assume experimental integrity support solves all inline chunks. Foundation must run a small production-build CSP compatibility evaluation before selecting static/hash versus dynamic/nonce behavior. Record caching/performance tradeoff explicitly. Never deploy the placeholder policy text above.
+
+GSAP/React may apply inline styles; validate `style-src`/`style-src-attr` separately. If narrowly allowing style attributes is required, document why without allowing arbitrary scripts. Production must not add script `unsafe-eval` merely for dev tooling. WebGL itself does not require remote scripts, eval or WebGPU permission. Permit `blob:` for workers/images only if the measured approved implementation actually needs it. Self-host licensed textures/fonts; a click-to-open map link avoids broad frame permissions. If a map iframe is retained, allow only the required map origin and privacy-review loading behavior. Avoid COEP/COOP unless an actual feature needs isolation; they can break external assets/windows.
+
+Deliver CSP reports to an approved low-volume endpoint/service only if monitoring is needed; rate-limit, redact URLs/PII and set retention. Do not invent a backend just to collect reports. No reporting service is connected now.
+
+## Injection, assets and external links
+
+React escapes text; keep content typed and static. Avoid raw HTML/dangerouslySetInnerHTML. If future rich text is required, sanitize with a reviewed allowlist at ingestion and escape for the output context. Safely serialize JSON-LD, including `<` escaping. Only allow reviewed URL protocols/hosts; never interpolate user data into scripts/CSS/email headers. Use `rel="noopener noreferrer"` for new-tab external links as appropriate, and do not treat user-submitted URLs as trusted redirects.
+
+Treat SVG as code: review/sanitize out scripts, event handlers, foreignObject, external references and embedded files; prefer safe static optimized symbol assets. Never serve untrusted uploads as SVG. Restrict Next image remote patterns to exact approved paths/hosts; no unrestricted image proxy or user-selected server fetch URLs. Inspect derivative assets and strip unnecessary metadata. No private source documents or original identity books in public assets.
+
+## Verified need: contact form planning
+
+The live contact page has an enquiry form; future preservation is justified, but implementation is outside Phase 01 and homepage-only work need not introduce an endpoint early. Proposed bounds: name 1–100 characters, phone 7–25 with international normalization and an explicit Saudi-friendly input, optional email ≤254, message 1–3000, total body ≤16KiB. Validate server-side regardless of client labels; support Arabic Unicode without destructive stripping. Reject unknown fields, invalid content types, oversized bodies and header/control-character injection.
+
+Use same-origin submission. Framework server actions' Origin/Host checks must be understood and tested; for custom endpoints validate Origin against an exact allowlist, reject cross-site requests and use a CSRF token when cookie/session-based trust requires it. SameSite cookies alone are not a full CSRF strategy. No wildcard CORS. Use a honeypot/timing checks as supplementary signals, request-size limits and a bounded durable rate limiter at the edge/provider; do not rely on process-memory limits in serverless. Proposed starting policy: 5 attempts/15 min per privacy-preserving IP key plus a global circuit breaker, tuned for shared networks and abuse evidence.
+
+Deliver through an approved transactional provider using a fixed verified From and recipient; validated email may become Reply-To, never arbitrary headers. Apply provider timeouts/retry limits and avoid duplicate sends. Return generic success/failure with accessible status, not delivery internals. A bot challenge is an escalation only if needed, with accessible alternative and privacy review. No actual messages sent during audit.
+
+Collect only necessary enquiry data; discourage submitting detailed medical records or confidential case attachments. No uploads planned. Define recipient access, storage/retention/deletion, provider location/subprocessors and incident contact with owner before production. Do not log message bodies, raw medical details or contact values. Confirm applicable Saudi privacy obligations with qualified owner/legal review using current official sources before asserting compliance; discovery makes no legal conclusion.
+
+## Supply chain, secrets and release
+
+Commit exact lockfile, use `npm ci`, review new dependencies and scripts, maintain licence inventory and monitor advisories/Dependabot. Triage exploitability and patch supported releases rather than blindly applying breaking audit fixes. Never claim clean dependency results before installation/audit. Keep secret env vars server-only, never in `NEXT_PUBLIC_*`; `.env.example` has names and dummy values only. Inspect built bundles/maps/artifacts for accidental secrets; rotate any disclosed credential instead of merely deleting it.
+
+CI uses least privileges, reviewed actions pinned to immutable SHAs, no production secrets for untrusted PR code, separate preview/production environments and protected release approval. Validate deployment env schema; fail production builds/releases when canonical origin/noindex settings are wrong. Use immutable artifacts and a rollback plan. Do not change DNS or enable HSTS preload during discovery.
+
+## Verification plan
+
+Inspect production-preview and final production response headers on HTML/assets/404s and HTTPS redirects, not just development responses. Browser-test hydration, WebGL, styles, fonts and form under enforced CSP; inspect console and report-only findings first. Test cross-origin form rejection, server validation/length/rate limits, email-header injection and safe provider failure against local/preview mocks only. Audit dependencies/lockfile, review secrets and sanitized SVGs, and check that preview is protected/noindex. Record residual risk and accepted exceptions; do not probe the live WordPress site.
+
+Sources: [Next CSP guidance](https://nextjs.org/docs/app/guides/content-security-policy), [OWASP HTTP headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html), [OWASP cheat sheets](https://owasp.org/projects/cheat-sheet-series).

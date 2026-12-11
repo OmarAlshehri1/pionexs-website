@@ -1,0 +1,44 @@
+# Responsive design and accessibility strategy
+
+Target: applicable WCAG 2.2 AA, with intentional Arabic-first art direction. This is a plan, not a conformance claim. Source standard: [WCAG 2.2](https://www.w3.org/TR/WCAG22/). No formal accessibility audit was executed in discovery.
+
+## Responsive acceptance matrix
+
+| Width | Proposed art direction and key validation |
+| --- | --- |
+| 320 | Single column; complete title/CTA visible without horizontal scroll; static/small symbol; global menu and separate section disclosure |
+| 375, 390 | Mobile primary composition, readable Arabic measures, thumb-friendly controls; validate wrapping and keyboard-open form |
+| 430 | Mobile layout with more breathing room, not stretched desktop hero |
+| 768 | Tablet editorial layout, optional adjacent smaller symbol where text remains readable; test both orientations |
+| 1024 | Decide rail visibility based on actual content fit/height, not desktop label; collapsed navigation if cramped |
+| 1280 | Full header, physical left section rail and right sculpture with protected copy area |
+| 1440 | Primary desktop art-direction reference, precise typography/negative space |
+| 1920 | Maximum content widths and controlled sculpture scaling; no excessively long prose lines |
+
+Test portrait and short landscape (including 844 × 390 and 1024 × 768). Use content-driven breakpoints, clamp-based fluid type, safe-area insets and `min-width:0` grid children. Avoid body-wide overflow hiding as a repair for broken content; clip only decorative canvas layers. Arabic/English routes need independent line-wrap review. Test 200% text zoom and reflow at 400%/320 CSS px equivalent. Menus must scroll internally in short viewports without trapping page access.
+
+## Semantics and keyboard
+
+Use header/nav/main/footer landmarks, skip-to-content link, one meaningful page H1, properly nested section headings and real anchor links. Global navigation and page-section navigation need distinct Arabic/English accessible labels. Active section uses `aria-current="location"` and shape/text emphasis, not color alone. Anchor offsets prevent the fixed header hiding targets; deep-link focus should be intentional and not forcibly moved on passive scroll.
+
+Mobile global menu trigger is a named button with expanded/controls state. If implemented as modal, trap focus within it, make background inert, close on Escape, restore trigger focus and preserve scroll position. Avoid trapping focus for a simple nonmodal disclosure. Closing or navigation must not leave focus in removed DOM. Section disclosure is separately named and must not duplicate/confuse the global page list. All controls work without pointer hover or drag.
+
+Provide obvious focus indicators with adequate contrast and offset; ensure focus is not hidden by sticky elements (WCAG 2.2). Prefer ≥44 × 44 CSS px targets; AA target-size minimum is 24 × 24 subject to spacing/exceptions, not a blanket 44px requirement. Contact links need meaningful names; no punctuation-only links. Touch movement is optional decoration, never a required interaction.
+
+## Color, typography and RTL
+
+Calculated sRGB contrast from the verified HEX values: green/warm white **9.17:1**, green/sand **5.91:1**, sand/warm white **1.55:1** (rounded; recompute against actual rendered states). Sand on warm white fails even the 3:1 large-text threshold.
+
+Text contrast ≥4.5:1 normal and ≥3:1 large; UI boundaries/focus/icons ≥3:1 where required. Check actual combinations and hover/disabled/error states with tooling. Sand on warm white is unsuitable for essential small text unless independently meeting the required ratio; do not let an identity mockup dictate inaccessible body text. Logos have different contrast treatment, but surrounding navigation does not inherit a logo exception.
+
+Set `lang="ar" dir="rtl"` for Arabic and `lang="en" dir="ltr"` for approved English. Isolate email/telephone/numbers with bdi or appropriate directional spans. Preserve Arabic joining, avoid arbitrary letter spacing and verify glyph/diacritic coverage. Physical left rail/right sculpture are intentional artistic grid areas; internal reading flow and keyboard order must follow meaningful DOM order, never visual CSS reordering that confuses reading.
+
+## Motion, canvas and fallback
+
+Honor reduced motion before animation begins, with static poses, no smooth-scroll travel or parallax. Nonessential prolonged moving content needs a pause/static option where applicable; avoid flashing and continuous motion by default. Essential text is visible without animations/JS. Decorative canvas is `aria-hidden`, not keyboard-focusable, and pointer events cannot block links. The accessible logo/firm name lives in HTML/image text alternatives outside canvas. A static symbol fallback occupies identical reserved space for unsupported WebGL, failures and reduced-motion users. No visual-only facts may disappear with canvas.
+
+## Forms and assistive technology
+
+Use persistent visible labels, correct autocomplete/inputmode, clear required/optional state, server validation and explicit Arabic errors linked with `aria-describedby`/invalid. Focus an error summary on submit when helpful and announce delivery status through a polite live region. Do not announce decorative animation/progress frame by frame. Optional email must remain optional in schema and messages. Avoid CAPTCHA unless justified and accessible. No drag-only controls.
+
+Manual checks: keyboard-only through all menus/anchors/form, VoiceOver with Safari, NVDA with Firefox/Chrome when available, zoom/reflow, forced-colors, reduced motion and touch. Automated axe scans complement these checks and cannot establish conformance. Verify photographs/person names before meaningful portrait alt, and empty alt for decorative duplicates.

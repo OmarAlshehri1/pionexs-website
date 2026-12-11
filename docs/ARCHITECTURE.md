@@ -1,0 +1,74 @@
+# Proposed application architecture
+
+Status: proposal only. No framework/dependencies initialized. npm public registry metadata checked read-only on 11 December 2026; these are current stable `latest` snapshots, not an installed/tested combination. Recheck security advisories, engine/peer compatibility and lock exact approved patches at Phase 02.
+
+## Stack evaluation
+
+| Package / observed stable | Decision and tradeoff |
+| --- | --- |
+| Next.js 16.5.1 | App Router, server components, metadata/image/font tooling. Node requirement ≥20.9; use supported Node 24 LTS as proposed baseline, verify host support before adoption |
+| React / react-dom 19.3.1 | Match exact versions; React 19 compatible with proposed Fiber major. No experimental framework/React channel |
+| TypeScript 7.0.2 | Strict mode and explicit content/route/locale contracts; verify eslint/parser and build compatibility before pinning |
+| Tailwind CSS 4.3.5 | Token-driven utilities plus custom CSS for editorial layout, logical properties and choreography; not a component-template library |
+| GSAP 3.15.1 + ScrollTrigger | Optional client-only coordinated timelines; native CSS/IntersectionObserver for simple work. Standard no-charge licence is not MIT; review actual permitted project use and record terms before adoption |
+| Three.js 0.187.0 | Symbol extrusion, PBR, lighting; import only inside 3D boundary. MIT. Browser capability and geometry validation still needed |
+| R3F 9.8.2 | React 19 renderer; peer accepts React ≥19 <19.4 and Three ≥0.156. React 19.3.1 fits observed range. R3F 10 remains alpha per official docs, so exclude it |
+| Drei 10.7.9 | Selective helpers only; React 19/Fiber 9/Three ≥0.159 peers. Avoid importing a broad convenience scene or unlicensed environment assets |
+| Playwright Test 1.66.0 | Proposed E2E, browser/layout/SEO/header and visual checks; Node ≥20. Browsers installed later only when authorized |
+| ESLint 10.16.0 | Flat config; observed Node ^20.19 / ^22.13 / ≥24. Match Next config and TS parser compatibility explicitly |
+| Vitest 5.1.2 | Meaningful pure-logic tests; engine ^22.12 / ^24 / ≥26 excludes local Node 25. Pin compatible Vite peer (observed ^6.4 / ^7 / ^8) in Phase 02 |
+| Testing Library React 16.3.3 | Use for interactive component semantics only; React 18/19 peer. No redundant tests mirroring static markup |
+| axe Playwright 4.14.1 | Automated accessibility adjunct, Node ≥22.12; manual audit still required |
+
+Registry source pattern: `https://registry.npmjs.org/<package>/latest` (scoped names remain scoped). Next/React/Three/Fiber/Drei/Tailwind are MIT, TypeScript/Playwright Apache-2.0, Vitest/Testing Library MIT, axe Playwright MPL-2.0 per metadata. Transitive licences still require review. No package licence assessment substitutes for asset/font permission.
+
+[Node release status](https://nodejs.org/en/about/previous-releases) lists Node 25 as end-of-life and Node 24/26 as supported LTS on the audit date. Node 25.2.1 works for the existing browser inspection tool but is a poor project baseline and incompatible with the proposed Vitest engine range. Do not install or change runtimes during discovery. At foundation, use a project-local runtime declaration, package `engines` and CI's identical LTS. If current TS/ESLint ecosystem support fails the compatibility spike, choose the most recent jointly supported stable versions and document actual evidence rather than force-installing incompatible peers.
+
+Sources: [Next installation](https://nextjs.org/docs/app/getting-started/installation), [R3F introduction/React pairing](https://r3f.docs.pmnd.rs/getting-started/introduction), [GSAP licence](https://gsap.com/standard-license/), public registry metadata above.
+
+## Directory responsibilities (proposed, not created)
+
+```text
+src/
+  app/                 route entries, root layout, metadata endpoints, errors
+    (ar)/              unprefixed Arabic pages; route group adds no URL segment
+    en/                English entries only when content is approved
+  components/
+    layout/            header, footer, accessible global/mobile navigation
+    navigation/        reusable page section rail and mobile section disclosure
+    ui/                small project-specific primitives
+  sections/home/       server-rendered homepage sections and section definitions
+  features/brand-3d/   isolated client entry, scene, geometry, quality, fallback
+  motion/              scoped timelines, preference handling, teardown helpers
+  content/ar/          verified Arabic records with provenance/review status
+  content/en/          reviewed translations, unpublished until complete
+  config/              routes, locale availability, site identity, SEO origin
+  lib/seo/             typed metadata and safely serialized structured data
+  lib/                 small pure utilities; server-only email code if approved
+  styles/              brand tokens, typography, logical layout and global CSS
+  types/               shared contracts when not naturally colocated
+public/                licensed reviewed optimized derivatives only
+tests/                 meaningful unit/component/integration/E2E checks
+docs/                  requirements, decisions, evidence summaries, progress
+.github/workflows/     CI only in an approved later phase
+```
+
+Arabic/English root layouts must set correct document `lang` and `dir`; verify App Router root-layout boundaries during foundation so nested HTML elements are never generated. A locale-aware root layout can use explicit route resolution; multiple root layouts are another acceptable reviewed option. Retaining Arabic URLs is a constraint, not a reason to add an unnecessary locale middleware redirect. Site-wide route identifiers resolve to locale-specific hrefs from one typed table.
+
+## Component and data boundaries
+
+Keep essential headings, prose, service lists, links, footer and SEO as server output. Client islands: menu state, active-section observation, animations and a 3D loader boundary. A client wrapper may dynamically load WebGL with SSR disabled; keep the static fallback and critical text outside it. Do not disable SSR for the entire hero/page. Catch scene initialization/context loss locally without crashing document navigation.
+
+Model `Locale`, `RouteId`, `SectionId`, `PageSection`, `PracticeArea`, `BusinessIdentity`, `SourceReference` and reviewed translation status. Example contract shape: section records have stable `id`, localized `label`, `order`, route context and visibility. Rail observes only registered real section IDs, handles hash/deep links and updates on resize. Components receive serializable typed props; never pass a giant client content store. Availability controls hide unavailable English routes and prevent invalid alternates.
+
+Start with versioned local content, no CMS/database/authentication/global state manager. Menu state is local; preferences come from browser media queries; scroll state lives in refs/observers. Future contact delivery is a minimal reviewed server action/handler, not a reason for a general API or database. A shared distributed limiter may become necessary for a production form; assess hosting support before selecting infrastructure.
+
+Design tokens: central official palette, semantic contrast-safe roles, licensed font weights, spacing, type scale, widths, z-index and motion durations. Keep physical artistic grid areas explicit while applying logical CSS within reading-flow components. Use CSS custom properties as the source of truth; Tailwind references them. Do not scatter color literals or motion constants across scenes and sections.
+
+GSAP owns approved DOM timelines; R3F owns canvas frame updates. A minimal ref/timeline bridge maps scroll progress to target poses; avoid React state updates each frame. Scope timelines to section refs, use responsive media matching, revert on unmount and never hide content permanently before hydration. IntersectionObserver handles active section/offscreen visibility without a global scroll library. No smooth-scroll dependency by default.
+
+## Engineering conventions
+
+PascalCase components, kebab-case non-component files/folders, camelCase values and explicit named exports by default (Next route files use required defaults). Prefer feature colocation and `@/` alias for cross-feature imports; avoid deep barrel imports/circular dependencies. Use strict TS, no unexplained `any`, no ignored errors, typed unknown-input validation at trust boundaries, and server-only imports for secrets/delivery. Extract a reusable primitive only when it has a clear repeated responsibility.
+
+Handle not-found and route errors through App Router boundaries, with useful Arabic messages and non-sensitive logs. Contact errors are generic to visitors with server correlation IDs; no PII in analytics or client logs. All public factual changes carry source/review notes. Document significant tradeoffs in DECISIONS and keep comments focused on constraints, not restating code. Dependency updates must pass compatibility/security/build tests; lockfile committed and `npm ci` used in CI.
