@@ -26,10 +26,6 @@ export function HeroOpening() {
           الثقة <span aria-hidden="true">/</span> العدالة <span aria-hidden="true">/</span> الالتزام
         </p>
       </div>
-      <a className="opening-scroll" href="#contact">
-        <span>تواصل معنا</span>
-        <span aria-hidden="true">↓</span>
-      </a>
     </section>
   );
 }

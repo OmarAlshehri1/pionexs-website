@@ -10,8 +10,11 @@ export function OpeningContact() {
         <h2 id="contact-title">تواصل معنا</h2>
       </div>
       <a className="contact-number" href={company.contacts.phone.href}>
-        <bdi>{company.contacts.phone.display}</bdi>
-        <span aria-hidden="true">↗</span>
+        <bdi>
+          {company.contacts.phone.display.slice(0, 4)}
+          <wbr />
+          {company.contacts.phone.display.slice(4)}
+        </bdi>
       </a>
       <div className="opening-colophon">
         <p>©2025 {company.displayName.ar}</p>

@@ -1,12 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Native nonmodal disclosure: useful without JS, no misleading dialog/focus trap. */
 export function MobileMenu({ children }: { children: ReactNode }) {
   const details = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const menu = details.current;
@@ -27,7 +26,12 @@ export function MobileMenu({ children }: { children: ReactNode }) {
     };
     const media = matchMedia('(min-width: 70rem)');
     const resize = () => {
-      if (media.matches) close();
+      if (media.matches) {
+        const hadFocus = menu.contains(document.activeElement);
+        close();
+        if (hadFocus)
+          menu.closest('header')?.querySelector<HTMLAnchorElement>('.header-brand')?.focus();
+      }
     };
     document.addEventListener('keydown', keydown);
     document.addEventListener('pointerdown', pointerdown);
@@ -43,14 +47,15 @@ export function MobileMenu({ children }: { children: ReactNode }) {
     <details
       className="mobile-menu"
       ref={details}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget instanceof Node &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          event.currentTarget.open = false;
+      }}
     >
-      <summary
-        ref={summary}
-        aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}
-        aria-expanded={open}
-        aria-controls="mobile-global-navigation"
-      >
+      <summary ref={summary} aria-label="القائمة الرئيسية" aria-controls="mobile-global-navigation">
         <span className="menu-toggle-label">القائمة</span>
         <span className="menu-toggle-lines" aria-hidden="true" />
       </summary>

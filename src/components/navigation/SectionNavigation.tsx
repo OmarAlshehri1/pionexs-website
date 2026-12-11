@@ -14,11 +14,10 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
     const update = () =>
       setActive(
         activeSectionId(
-          targets.map((target) => ({
-            id: target.id,
-            top: target.getBoundingClientRect().top,
-            bottom: target.getBoundingClientRect().bottom,
-          })),
+          targets.map((target) => {
+            const { top, bottom } = target.getBoundingClientRect();
+            return { id: target.id, top, bottom };
+          }),
           window.innerHeight,
         ),
       );
@@ -36,6 +35,8 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
       window.removeEventListener('hashchange', update);
     };
   }, [sections]);
+
+  if (!sections.length) return null;
 
   const index = Math.max(
     0,
@@ -62,9 +63,6 @@ export function SectionNavigation({ sections }: { sections: readonly PageSection
           <span>{String(sections.length).padStart(2, '0')}</span>
         </p>
         <ul>{links}</ul>
-        <a className="rail-return" href="#introduction" aria-label="العودة إلى بداية الصفحة">
-          ↑
-        </a>
       </nav>
       <nav className="mobile-section-index" aria-label="أقسام الصفحة للجوال">
         <ul>{links}</ul>

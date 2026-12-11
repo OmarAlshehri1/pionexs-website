@@ -7,7 +7,6 @@ export function BrandPresentation() {
       <div className="sculpture-stage">
         <BrandSymbol />
       </div>
-      <span className="sculpture-ground" aria-hidden="true" />
     </div>
   );
 }

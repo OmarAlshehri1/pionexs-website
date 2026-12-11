@@ -29,7 +29,12 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/app/**/*.{ts,tsx}', 'src/components/**/*.{ts,tsx}'],
+    files: [
+      'src/app/**/*.{ts,tsx}',
+      'src/components/**/*.{ts,tsx}',
+      'src/sections/**/*.{ts,tsx}',
+      'src/features/**/*.{ts,tsx}',
+    ],
     rules: {
       'no-restricted-imports': [
         'error',
