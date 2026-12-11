@@ -20,6 +20,7 @@ export interface PracticeArea {
 export interface PageSection {
   readonly id: string;
   readonly label: string;
+  readonly surface?: 'forest' | 'paper';
 }
 
 export interface HomeCopy {

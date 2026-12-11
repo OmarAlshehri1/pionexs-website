@@ -2,10 +2,10 @@
 
 ## Phase and authorization
 
-Current authorization: **Phase 02 — production foundation, architecture, design system and local validation only** (implemented and locally validated; awaiting owner approval before Phase 03), explicitly approved by the owner after Phase 01. Phase 01 is accepted for foundation development; unresolved matters remain production gates. Read `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/PROJECT_BRIEF.md`, and the relevant specialist documents before work. These records describe proposals, not automatic approval.
+Current authorization: **Phase 03 — premium header, reusable section navigation and editorial hero opening**, explicitly approved by the owner after Phase 02. Preserve all ten existing commits and the validated foundation. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
-- Phase 02 may initialize tooling, typed content, tokens, licensed substitute typography, authorized asset derivatives, security/SEO and a local foundation/specimen preview. Do not implement the final header, section rail, hero, homepage sections, cinematic motion or 3D scene; Phase 03+ requires approval.
+- Implement only Phase 03 header/global navigation, real page-section targets, editorial hero, monumental static original-symbol presentation, mobile navigation and restrained initial motion. Do not build all homepage sections, secondary pages, final Three.js scene or advanced choreography; Phase 04+ requires approval.
 - Never push, deploy, change DNS, alter production infrastructure, or modify the live site without explicit approval. Preview deployment also needs approval.
 - Never modify original brand assets or unrelated repositories. Read-only use of an existing inspection tool is permitted; no changes to its installation.
 - Do not spawn agents unless explicitly authorized by the user or applicable instructions.

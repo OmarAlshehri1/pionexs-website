@@ -60,3 +60,10 @@ export function publishedRoutes(locale: Locale) {
     return path ? [{ id, path }] : [];
   });
 }
+
+/** Unrebuilt pages stay on the verified live site; no local placeholder routes. */
+export function navigationHref(id: RouteId, locale: Locale = 'ar'): string | undefined {
+  if (!locales[locale].contentApproved) return undefined;
+  const route = routes[id];
+  return route.implemented ? route[locale] : new URL(route[locale], 'https://pionexs.com').href;
+}

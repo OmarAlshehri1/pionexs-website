@@ -40,3 +40,11 @@ export function foundationMetadata(): Metadata {
     // No canonical/alternates/share image for an unpublished design study.
   };
 }
+
+export function homeMetadata(): Metadata {
+  const base = foundationMetadata();
+  const title = 'رواد القانون والصحة | المحاماة والاستشارات القانونية';
+  const description =
+    'رواد القانون والصحة شركة محاماة في الطائف متخصصة في المحاماة والاستشارات القانونية والتوثيق.';
+  return { ...base, title, description, openGraph: { ...base.openGraph, title, description } };
+}
