@@ -539,7 +539,12 @@ export async function mountSculpture(
     const silhouette = new MeshBasicMaterial({ color: '#ffffff', toneMapped: false });
     geometries.push(silhouette);
     const mesh = new Mesh(geometry, review.silhouette ? [silhouette, silhouette] : [surface, edge]);
+    // Separate geometry and environment preparation so input can run between tasks.
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    if (closed) return cleanup;
+    performance.mark('brand-environment-start');
     environment = studioEnvironment(renderer, quality.low);
+    performance.measure('brand-environment', 'brand-environment-start');
     scene.environment = environment.texture;
     const shadow = shadowTexture();
     const floorGeometry = new PlaneGeometry(4.4, 2.2);
@@ -564,6 +569,12 @@ export async function mountSculpture(
           performance.mark('brand-scene-ready');
           canvas.dataset.triangles = String(renderer.info.render.triangles);
           canvas.dataset.calls = String(renderer.info.render.calls);
+          canvas.dataset.gpuGeometries = String(renderer.info.memory.geometries);
+          canvas.dataset.gpuTextures = String(renderer.info.memory.textures);
+          canvas.dataset.gpuPrograms = String(renderer.info.programs?.length ?? 0);
+          canvas.dataset.parallelShaders = String(
+            renderer.extensions.has('KHR_parallel_shader_compile'),
+          );
         }
       });
     };

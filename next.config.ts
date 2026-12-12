@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   experimental: { agentUpgrade: false },
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   trailingSlash: true,
   async redirects() {
     return ['/page-sitemap.xml', '/sitemap_index.xml', '/wp-sitemap.xml'].map((source) => ({
@@ -16,10 +17,19 @@ const nextConfig: NextConfig = {
     }));
   },
   async headers() {
-    return [{ source: '/:path*', headers: [...baselineHeaders] }];
+    return [
+      { source: '/:path*', headers: [...baselineHeaders] },
+      {
+        source: '/brand/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+        ],
+      },
+    ];
   },
   images: {
     remotePatterns: [],
+    localPatterns: [{ pathname: '/brand/wordmark.webp', search: '' }],
     formats: ['image/avif', 'image/webp'],
     dangerouslyAllowSVG: false,
   },

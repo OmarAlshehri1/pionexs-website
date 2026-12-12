@@ -33,6 +33,11 @@ test('scene initializes under enforced CSP, remains bounded, interpolates and re
     const canvas = page.locator('.sculpture-canvas');
     expect(Number(await canvas.getAttribute('data-triangles'))).toBeLessThanOrEqual(30000);
     expect(Number(await canvas.getAttribute('data-calls'))).toBeLessThanOrEqual(20);
+    expect(Number(await canvas.getAttribute('data-gpu-geometries'))).toBeGreaterThan(0);
+    expect(Number(await canvas.getAttribute('data-gpu-textures'))).toBeGreaterThan(0);
+    expect(
+      await page.evaluate(() => performance.getEntriesByName('brand-environment').length),
+    ).toBe(1);
     await expect(canvas).not.toHaveAttribute('style', /.+/);
     await page.waitForTimeout(900);
     await page.locator('.footer-preferences > summary').click();

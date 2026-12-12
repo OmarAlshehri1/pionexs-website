@@ -1,9 +1,10 @@
-name: Foundation quality
+name: Production engineering quality
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,6 +30,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
+      - run: node scripts/check-runtime.mjs
       - run: npm ci
       - run: npm run check
       - run: npm audit --audit-level=moderate
@@ -49,10 +51,12 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
+      - run: node scripts/check-runtime.mjs
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: npm run test:e2e -- --project=${{ matrix.browser }}
+      - run: npm run test:e2e:dev -- --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

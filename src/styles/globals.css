@@ -279,3 +279,36 @@
     outline-color: Highlight;
   }
 }
+
+.error-recovery {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 6vw, 6rem);
+}
+.error-recovery p {
+  margin-block: 1.5rem;
+}
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+}
+.error-actions :is(a, button) {
+  min-block-size: 44px;
+}
+.error-actions button {
+  padding: 0.5rem 1rem;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  /* Mask and line graphics need system ink rather than forced Canvas backgrounds. */
+  .global-header .header-wordmark,
+  .global-header .menu-toggle-lines,
+  .global-header .menu-toggle-lines::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

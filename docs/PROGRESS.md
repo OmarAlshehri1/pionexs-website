@@ -308,3 +308,9 @@ Final validation: 36 unit/component tests, strict checks/build/asset hashes, six
 Phase 07D implementation and visual archive are complete; visual approval remains pending. Owner's new brief explicitly authorizes Phase 08 automatically without waiting, superseding the previous wait gate. Starting history: 41 commits. Phase 09, deployment, push, WordPress/DNS/indexing, English, tracking and purchases remain unauthorized.
 
 Audit confirms six live content pages and legacy sitemap aliases, published contact/identity inconsistencies and HTTP/WWW→HTTPS/non-WWW redirects. Implemented centralized publication/canonical-origin contracts, explicit per-route content/index/publication gates, linked source-backed schema and sharing metadata. No indexing flags or English routes enabled. See [engineering audit](PHASE_08_AUDIT.md); full measurements and final results remain pending.
+
+### Phase 08 validated hardening increment
+
+After rejecting explicit shader precompilation for measured mobile TBT regressions, retained original demand-draw behavior, an event-loop opportunity between preparation stages and GPU resource/timing counters. Added Arabic segment/global recovery using installed Next `retry`, strict base/opener/optimizer/cache controls, and CI runtime/development-browser checks. Removed genuinely unreferenced foundation/rail modules and helper-only assertions; preserved source/navigation tests and history.
+
+Actual forced-colors inspection exposed invisible masked header identity/menu lines. Narrow system-ink styling fixes those controls without a normal palette/layout change; Chromium/Firefox exercise the mode, WebKit records its unsupported capability and verifies normal contrast/native keyboard fallback. Final frozen build: strict checks, 40 unit/component, 330 production browser, six development checks and reviewed hashes pass. Repeated final measurements/evidence packaging remain in progress; no hosted CI, deployment or owner approval claimed.

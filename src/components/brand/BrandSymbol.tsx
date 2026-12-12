@@ -11,15 +11,3 @@ export function BrandSymbol() {
     />
   );
 }
-
-export function BrandWordmark() {
-  return (
-    <img
-      className="brand-wordmark"
-      src="/brand/wordmark.webp"
-      width={845}
-      height={418}
-      alt="رواد القانون والصحة — PIONEERS law & healthcare"
-    />
-  );
-}
