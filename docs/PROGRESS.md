@@ -1,8 +1,22 @@
-# Project progress — Phase 07 complete for visual review
+# Project progress — Phase 07C complete for visual review
 
-Updated: **11 December 2026, Asia/Riyadh**. Owner accepted Phase 06 threshold choreography and expanded Phase 07 to all six existing pages. **Complete website implemented and locally validated. Stop before Phase 08 for explicit owner visual approval.** All original 27 commits remain; three genuine Phase 07 increments make **30 total**. No push/deployment/WordPress/DNS/indexing/English publication.
+Updated: **12 December 2026, Asia/Riyadh**. The owner accepts the continuous sculpture direction; Phase 07C refinement is implemented and locally validated. **Stop for explicit visual approval before Phase 08.** All 34 pre-refinement commits remain ancestors; four coherent local increments bring the total to **38**. No push, deployment, WordPress, DNS, indexing or English publication.
 
 ## Current delivery and evidence
+
+Balanced Porcelain/Limestone/deep-forest surfaces, controlled role typography, invisible sculpture reservations, content-driven heights, a complete four-stage process overview, grouped values/figures and a refined native practice explorer. One original champagne sculpture combines independent scroll/pointer/slow autonomous layers and dynamic studio lights. The header pause, hidden/offscreen/reduced paths and safe native/enlarged/no-JS header behavior are tested. All six source-backed Arabic pages, contact/credit and publication/security guards remain.
+
+Final: **237 production-browser checks**, **six development checks**, **36 unit/component tests** and strict checks/build pass; audit zero; reviewed brand/font hashes unchanged. Final dense sweep: **435 positions at nine widths, zero reported collisions**, with separate open-menu geometry coverage. No physical-device/AT/full-conformance claim. Full decisions, actual profile and limitations: [Phase 07C review](PHASE_07C_REVIEW.md).
+
+Evidence: **177 screenshots, seven recordings** in `artifacts/phase07c/pionexs-phase07c-visual-review.zip`; open `artifacts/phase07c/review/index.html`. Includes two palettes, three process layouts, two lighting/idle choices, normal viewport comparisons, full desktop/mobile pages/tours, pause/pointer/fallback/enlarged/native-menu states and an 18-second no-input interval. Original assets/reference/private files are excluded from Git/the review archive where restricted.
+
+Local production preview: **http://127.0.0.1:3100/**. Measured startup initial/graphics JS: 145,129/208,950 gzip-equivalent bytes; fonts unchanged. Software idle samples render ~23.3/17.5 callbacks per second with substantial driver/task cost; paused/hidden/verified mobile-offscreen windows render zero additional frames. Nominal cadence is not physical FPS; source/shader/GPU/battery/manual limits remain explicit.
+
+Local increments: `31830b9` visual/motion refinement; `c84031a` native navigation/enlarged-layout fixes; `b364216` regression/evidence/profile tools; final documentation review commit. Original base: `ea239d2`. No history rewrite or push. Existing licensing/content/translation/contact/media migration production gates remain.
+
+## Phase 07 delivery and evidence — historical
+
+Updated: **11 December 2026, Asia/Riyadh**. Owner accepted Phase 06 threshold choreography and expanded Phase 07 to all six existing pages. **Complete website implemented and locally validated. Stop before Phase 08 for explicit owner visual approval.** All original 27 commits remain; three genuine Phase 07 increments make **30 total**. No push/deployment/WordPress/DNS/indexing/English publication.
 
 All six exact Arabic routes, distinct secondary editorial layouts, all 30 sourced subservices, exact legal wording/provenance, real global links and per-page rails/mobile indices. Source contact channels, branded 404, route focus/history and approved footer credit work across pages. Homepage sculpture/threshold and original brand assets remain. Complete **151-row bilingual review** is offline-only; English application templates and publication remain approval-bound.
 
@@ -272,3 +286,7 @@ Actual isolated payload/profile: initial homepage JS 144,744 gzip-equivalent byt
 Visual package: `artifacts/phase07b/pionexs-phase07b-visual-review.zip`; open `artifacts/phase07b/review/index.html`. **212 screenshots, two slow hero/footer/reverse recordings (56.16s desktop / 46.28s mobile), evidence index, report and validation records.** Reference captures/private originals excluded. Production preview remains `http://127.0.0.1:3100/`.
 
 Preserved the original 30 commits through base `63b47a8`. Four coherent local increments bring the total to **34**: rail/reclaimed pages, persistent journey/redesigned sections, regression/evidence/profile tools, and final review documentation. No history rewrite, push, deployment, WordPress or DNS change. English and indexing remain disabled. **Stop here for owner visual approval; Phase 08 is not authorized.** Existing licensing, content confirmation, translation, contact and media migration gates remain.
+
+## Phase 07C — authorized UI/UX refinement in progress
+
+Owner accepts the continuous sculpture journey direction and explicitly requests calmer color/typography/spacing, invisible reservations, three rendered process alternatives, two palette distributions, two light/motion configurations, accessible pause and actual performance/regression evidence. Preserve all 34 commits; Phase 08, deployment, push, indexing and English publication remain gated. Browser comparisons select Porcelain/Limestone distribution, balanced four-stage overview, Studio lighting and Suspended motion; production checks/evidence are in progress.

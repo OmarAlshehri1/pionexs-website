@@ -1,6 +1,6 @@
 # Pionexs — PIONEERS law & healthcare
 
-Complete Arabic-first local website for **رواد القانون والصحة**. **Phase 07 is implemented and locally validated; awaiting owner visual approval before Phase 08.** All six verified pages now share real global navigation, page-specific indices and the approved footer; the homepage preserves its original-symbol threshold choreography. English translations remain an offline approval draft. No deployment or indexing.
+Complete Arabic-first local website for **رواد القانون والصحة**. **Phase 07C is implemented and locally validated; awaiting owner visual approval before Phase 08.** Six verified routes share global navigation and the approved footer. The homepage uses one continuous original-brand sculpture, balanced light/dark editorial sections, a compact process overview, subtle studio motion and a persistent pause control. English stays an offline approval draft; deployment and indexing remain disabled.
 
 ## Run locally
 
@@ -17,11 +17,11 @@ Use **Node 24.24.0 LTS / npm 11.21.3**. `.node-version`, `.nvmrc`, package engin
 - Sculpture comparisons: <http://127.0.0.1:3000/dev/sculpture/?pass=materials> — development only, production 404.
 - Optional settings: copy `.env.example` to `.env.local`. No secrets are needed. `SITE_ENV` and `APP_ORIGIN` are validated; all current routes remain noindex even with production settings.
 
-To inspect the actual production build locally (port 3000 must be free):
+To inspect the actual production build locally on port 3100:
 
 ```sh
 ./scripts/npm.sh run build
-./scripts/npm.sh run start
+./scripts/npm.sh exec -- next start --hostname 127.0.0.1 --port 3100
 ```
 
 ## Quality checks
@@ -41,8 +41,8 @@ To inspect the actual production build locally (port 3000 must be free):
 
 ```text
 src/app/                 six Arabic routes, dynamic legal documents, dev specimens, branded 404, robots/sitemap
-src/components/          global header, native mobile menu, section index, brand images, skip link
-src/sections/home/       approved source-backed homepage and threshold choreography
+src/components/          server header, native menu, brand images, skip link and legacy section utilities
+src/sections/home/       source-backed refined homepage and continuous sculpture composition
 src/sections/pages/      distinct about, six-practice services, contact and exact legal layouts
 src/features/            server SVG presentation, lazy Three/Fiber scene and adaptive rendering
 src/motion/              native effects, shared scroll scheduler and bounded scene choreography
@@ -58,30 +58,39 @@ tests/                  meaningful unit/component and three-browser E2E checks
 .github/workflows/       reproducible quality/browser CI; no deployment jobs
 ```
 
-The header, all essential page content and footer are server-rendered. Typed per-page section definitions drive physical-left rails and native mobile indices. Internal Next links disable prefetch and preserve route/history/focus behavior. Only the homepage loads deferred Three/Fiber; no GSAP/Drei or new dependency was added. Reduced motion/save-data/low-memory/no-WebGL retain the SVG.
+The header, all essential page content and footer are server-rendered. Typed section identifiers retain semantic fragments; visible rails/mobile indices and their width reservations are removed. Internal Next links disable prefetch and preserve route/history/focus behavior. Only the homepage loads deferred Three/Fiber; no GSAP/Drei or new dependency was added. Reduced motion/save-data/low-memory/no-WebGL retain the SVG. Autonomous float/light and pointer/scroll layers are independent; a session pause, hidden/offscreen suspension and bounded demand-frame scheduling control persistent motion.
 
 ## Design and evidence
 
-See the [Phase 07 review](docs/PHASE_07_REVIEW.md) for all six exact routes, page art direction, five rendered passes, actual payloads and validation limits. Open `artifacts/phase07/final/index.html` or share `artifacts/phase07/pionexs-phase07-visual-review.zip` (89 screenshots, two complete site tours and full offline bilingual review; 95 files). [151 paired translation rows](docs/BILINGUAL_REVIEW.md) remain drafts except the previously approved name/credit wording; legal prose requires specialist/owner approval. No public English route exists.
+Current review: [Phase 07C](docs/PHASE_07C_REVIEW.md), with 177 screenshots, seven recordings, full palette/process/light/motion alternatives and actual software-rendering costs. Open `artifacts/phase07c/review/index.html` or share `artifacts/phase07c/pionexs-phase07c-visual-review.zip`. The earlier [Phase 07 review](docs/PHASE_07_REVIEW.md) for all six exact routes, page art direction, five rendered passes, actual payloads and validation limits. Open `artifacts/phase07/final/index.html` or share `artifacts/phase07/pionexs-phase07-visual-review.zip` (89 screenshots, two complete site tours and full offline bilingual review; 95 files). [151 paired translation rows](docs/BILINGUAL_REVIEW.md) remain drafts except the previously approved name/credit wording; legal prose requires specialist/owner approval. No public English route exists.
 
 Exact Arabic paths: `/`, `/about/`, `/services/`, `/contact/`, `/1الشروط-والأحكام/`, `/1سياسة-الخصوصية/`. All are implemented; unknown/English routes are real 404s. Publication-aware canonical/hreflang/sitemap architecture stays disabled for this noindex preview.
 
-Recreate evidence with a built production-mode preview on port 3100 and installed Chrome; outputs remain ignored:
+Recreate current review evidence with the production preview on 3100 and development on 3000; outputs remain ignored. The before captures are preserved historical Phase 07B evidence.
 
 ```sh
-./scripts/npm.sh exec -- node scripts/render-translation-review.mjs
-./scripts/npm.sh exec -- node scripts/capture-site.mjs
-EVIDENCE_PHASE=phase07 python3 scripts/package-homepage-evidence.py
-./scripts/npm.sh exec -- node scripts/measure-pages.mjs
+./scripts/npm.sh exec -- node scripts/explore-refinement.mjs
+./scripts/npm.sh exec -- node scripts/capture-refinement-evidence.mjs
+./scripts/npm.sh exec -- node scripts/capture-refinement-menus.mjs
+python3 scripts/package-refinement-evidence.py
 ```
 
-Run payload measurement without simultaneous tests/captures. The [Phase 06 motion review](docs/PHASE_06_REVIEW.md) and earlier evidence remain accepted historical records. The full generated bilingual HTML is a local file, never a production asset.
+Run profiling separately from tests/captures:
+
+```sh
+MEASURE_PHASE=phase07c ./scripts/npm.sh exec -- node scripts/check-journey.mjs
+MEASURE_PHASE=phase07c ./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs
+MEASURE_PHASE=phase07c ./scripts/npm.sh exec -- node scripts/measure-pages.mjs
+./scripts/npm.sh exec -- node scripts/profile-refinement.mjs
+```
+
+Earlier phase artifacts remain historical evidence. The full bilingual review is an offline local file; no English route or public draft asset is introduced.
 
 Official colors: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed interim **Tajawal** Arabic and **Manrope** English are self-hosted (SIL OFL 1.1); Shamel rights remain pending. The isolated symbol uses four original filled vector paths, not a traced replacement. The expanded lockup preserves the supplied raster proportions; a final expanded vector export remains a production-quality asset gate.
 
 Sources: [existing website](https://pionexs.com/), authorized original identity assets, [creative reference](https://grlicalaw.com/). Statistics/services remain unchanged in local records and flagged for production confirmation. English drafts are not imported by routes/components or published.
 
-Strict types, lint, formatting, **34 unit/component tests**, reviewed hashes, production build, **216 production browser checks (72 each Chromium/Firefox/WebKit)** and **six development checks** pass; dependency audit zero. Production CSP/noindex and guarded English publication remain. Actual per-page payload measurements and manual screen-reader/native-zoom/physical-device limits are in the report; automated axe success does not establish full conformance.
+Strict types, lint, formatting, **36 unit/component tests**, reviewed hashes, production build, **237 production browser checks (79 each Chromium/Firefox/WebKit)** and **six development checks** pass; dependency audit zero. Production CSP/noindex and guarded English publication remain. Actual per-page payload measurements and manual screen-reader/native-zoom/physical-device limits are in the report; automated axe success does not establish full conformance.
 
 See [progress](docs/PROGRESS.md) and the [production approval register](docs/PRODUCTION_APPROVAL_REGISTER.md). Generated evidence and browser reports remain ignored; private originals and reference captures are excluded from Git.
 

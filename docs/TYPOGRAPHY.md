@@ -31,3 +31,7 @@ Review covers Arabic/English headings, regular/bold samples, paragraphs, numeral
 ## Phase 03 hero evaluation
 
 Retained Tajawal 400/700 after actual desktop/mobile hero review: regular opening, bold central phrase and sand emphasis, followed by the smaller final line of the same verified source sentence. It remains one semantic H1. No font binaries, weights, licences or loading strategy changed; no unlicensed Shamel. Manrope remains for Latin/numerals. All nine widths also pass 200% root-text reflow; unchanged phone digits use bdi/wbr for safe narrow wrapping. Final rendered evidence is under ignored artifacts/phase03/final; native-reader visual approval remains pending.
+
+## Phase 07C controlled interface scale
+
+Licensed fonts/hashes remain unchanged. `--ui-*` tokens centralize hero (64–96px; mobile 40–64), section (36–60), subheading (24–32), step (20–26), body (16–20), statistic (48–80; mobile 40–64), process number (32–56; mobile 28–40), contact, navigation/action (16–18) and supporting-label roles. These are fluid CSS ranges at normal root size, not forced pixel locks under text enlargement. Process descriptions now outweigh numbering; About values are a compact identity group and figures keep equal labels/alignment. Both palette/process comparisons were reviewed at normal desktop/mobile browsing scale. The full six-route/nine-width 200%-text reflow and axe checks remain acceptance evidence, not a native-Arabic specialist or full accessibility-conformance claim. See [Phase 07C review](PHASE_07C_REVIEW.md).

@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phases 01–06 accepted; expanded Phase 07 implemented and locally validated; stop for owner visual approval before Phase 08.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phases 01–06 accepted; continuous sculpture direction accepted; Phase 07C implemented and locally validated. Stop for owner visual approval before Phase 08.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
@@ -110,3 +110,7 @@ The current nine-phase product scope prioritizes the homepage. Rebuilding the ab
 ## Phase 07B — explicit owner-authorized creative redesign
 
 This addendum supersedes Phase 07's visual retention requirements, not its publication/safety gates. Scope: remove rails/mobile indices across six Arabic routes; compare two rendered complete-home concepts; integrate one persistent original sculpture through redesigned editorial company, rationale/statistics, service explorer, process and contact chapters; five actual refinement passes, responsive/fallback/profile/regression evidence and local commits. The previous 30 commits remain ancestors. Await owner visual approval of this redesign; do not start Phase 08. Detailed implemented results and remaining limits are recorded in `PHASE_07B_REVIEW.md`.
+
+## Phase 07C — explicitly authorized UI/UX and 3D refinement
+
+Owner accepts Phase 07B's continuous sculpture direction and authorizes substantial execution refinement within Phase 07: remove visual sculpture frames, compare calmer palettes and three compact process compositions, professional responsive type/spacing, autonomous studio motion and lighting with accessible pause, full-site refinement, actual regression/performance evidence and local review archive. Preserve all 34 existing commits. This is not Phase 08 approval. Stop after local implementation/evidence for explicit owner visual approval; deployment, English, indexing and infrastructure gates remain unchanged. See [Phase 07C review](PHASE_07C_REVIEW.md).

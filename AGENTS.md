@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Phase 07C UI/UX and sculpture refinement explicitly authorized; continuous journey direction approved; Phase 08 remains gated.** Preserve all 34 pre-refinement commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 07C implemented and locally validated; continuous journey direction approved. Stop for owner visual approval; Phase 08 remains gated.** Preserve all 34 pre-refinement commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Replace the superseded hero-only threshold with the authorized continuous homepage sculpture journey; preserve source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.
