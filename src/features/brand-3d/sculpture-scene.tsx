@@ -394,6 +394,8 @@ export async function mountSculpture(
     controls.selection = Number(input.value);
     wake();
   };
+  let pointerClientX = Number.NaN;
+  let pointerClientY = Number.NaN;
   const pointer = (event: PointerEvent) => {
     if (
       !controls.active ||
@@ -402,6 +404,11 @@ export async function mountSculpture(
       controls.mobile
     )
       return;
+    // WebKit can send pointermove after scroll with unchanged viewport coordinates.
+    // Preserve the last intentional pointer input while the scroll layer moves the object.
+    if (event.clientX === pointerClientX && event.clientY === pointerClientY) return;
+    pointerClientX = event.clientX;
+    pointerClientY = event.clientY;
     const rect = stage.getBoundingClientRect();
     if (
       event.clientX < rect.left ||

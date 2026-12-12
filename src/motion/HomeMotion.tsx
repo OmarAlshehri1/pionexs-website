@@ -98,7 +98,11 @@ export function HomeMotion({ concept = 'threshold' }: { concept?: ChoreographyCo
         scrubs.push({ element, animation, top: 0, height: 0, hero });
       };
       const fallback = root.querySelector<HTMLElement>('.sculpture-stage .brand-symbol');
-      if (fallback && !root.classList.contains('home-journey'))
+      if (
+        fallback &&
+        root.querySelector('.hero-opening') &&
+        !root.classList.contains('home-journey')
+      )
         addScrub(
           fallback,
           [

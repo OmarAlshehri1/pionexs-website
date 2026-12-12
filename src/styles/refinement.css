@@ -75,9 +75,21 @@
   margin: 2rem 0 0;
   min-width: 0;
   position: relative;
-  padding-bottom: 17rem;
+}
+.practice-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.practice-option {
+  position: relative;
+}
+.practice-details {
+  margin-top: 1.5rem;
+  min-height: 14rem;
 }
 .practice-option > input {
+  top: 50%;
+  left: 1rem;
   position: absolute;
   opacity: 0;
   width: 1px;
@@ -103,13 +115,17 @@
 }
 .practice-panel {
   display: none;
-  position: absolute;
-  bottom: 0;
   width: 100%;
-  min-height: 14rem;
-  padding-block: 1.5rem 0;
+  min-height: 0;
+  padding: 0;
 }
-.practice-option:has(> input:checked) .practice-panel {
+/* Six verified practices: state links the native index to its separate detail field. */
+.practice-index:has(input[value='0']:checked) [data-practice='0'],
+.practice-index:has(input[value='1']:checked) [data-practice='1'],
+.practice-index:has(input[value='2']:checked) [data-practice='2'],
+.practice-index:has(input[value='3']:checked) [data-practice='3'],
+.practice-index:has(input[value='4']:checked) [data-practice='4'],
+.practice-index:has(input[value='5']:checked) [data-practice='5'] {
   display: block;
 }
 .practice-panel h3 {
@@ -302,8 +318,8 @@
   grid-column: 2;
   grid-row: 1;
   height: 30rem;
-  position: sticky;
-  top: 8rem;
+  position: relative;
+  top: auto;
 }
 .identity-sculpture .brand-presentation {
   height: 100%;
@@ -316,6 +332,8 @@
   font-size: var(--ui-body);
 }
 .secondary-page .about-values {
+  align-self: stretch;
+  width: 100%;
   direction: rtl;
   grid-column: 1 / -1;
   display: flex;
@@ -393,7 +411,7 @@
 .services-atlas .practice-index {
   direction: rtl;
   border: 0;
-  padding: 0 0 17rem;
+  padding: 0;
   min-width: 0;
   position: relative;
 }
@@ -437,13 +455,15 @@
     height: 17rem;
   }
   .secondary-page .about-values {
-    flex-direction: column;
-    gap: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin: 0;
   }
   .secondary-page .about-values li {
+    flex: 1 1 5rem;
     padding-block: 0.75rem;
-    font-size: var(--ui-subheading);
+    font-size: var(--ui-step);
   }
   .contact-arrival,
   .services-atlas {
@@ -528,16 +548,13 @@
 }
 /* Selected from rendered alternatives: compact two-column atlas on wide Services. */
 @media (min-width: 1120px) {
-  .services-atlas .practice-index {
+  .services-atlas .practice-choices {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0 1.5rem;
   }
-  .services-atlas .practice-option {
-    display: contents;
-  }
   .services-atlas .practice-option > label {
-    font-size: var(--ui-label);
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
     min-height: 5rem;
     grid-template-columns: 1.25rem minmax(0, 1fr);
     align-items: start;
@@ -615,6 +632,7 @@
 }
 .home-opening.home-journey .statistic .statistic-number {
   line-height: 1.15;
+  justify-self: right;
 }
 .home-opening.home-journey .statistic-unit {
   grid-row: 2;
@@ -641,4 +659,48 @@
 }
 .secondary-page .sculpture-stage .brand-symbol {
   filter: none;
+}
+/* Keep enough clear space for the approved crossings, with a shorter reading rhythm. */
+.home-opening.home-journey {
+  --chapter-gap: clamp(9rem, 11vw, 10rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-opening.home-journey {
+    --chapter-gap: 3rem;
+  }
+}
+.practice-option > input:not(:checked) + label > span:last-child {
+  visibility: hidden;
+}
+@media (max-width: 767px) {
+  .practice-details {
+    min-height: 0;
+  }
+}
+/* The inset focus ring contrasts with the button on both light and dark chapters. */
+.floating-return:focus-visible {
+  outline: 2px solid var(--brand-paper);
+  outline-offset: -7px;
+}
+@media (forced-colors: active) {
+  .floating-return:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.secondary-page .sculpture-viewport {
+  inset: 0;
+}
+/* Bound the static mark to its reserved slot, including logical-size cascades. */
+.home-journey .sculpture-slot > .brand-symbol {
+  inline-size: 70%;
+  block-size: min(46vh, 28rem);
+  max-block-size: 100%;
+  object-fit: contain;
+}
+@media (max-width: 767px), (max-height: 499px) {
+  .home-journey .sculpture-slot > .brand-symbol {
+    inline-size: 65%;
+    block-size: clamp(9.9rem, 43.2vw, 15.3rem);
+  }
 }

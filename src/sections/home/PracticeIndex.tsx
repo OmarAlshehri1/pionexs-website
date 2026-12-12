@@ -11,24 +11,32 @@ export function PracticeIndex({
   return (
     <fieldset className="practice-index">
       <legend className="visually-hidden">مجالات الممارسة</legend>
-      {practiceAreas.value.map((area, index) => (
-        <div className="practice-option" key={area.id}>
-          <input
-            type="radio"
-            name={`practice-explorer-${namespace}`}
-            id={`choose-${namespace}-${area.id}`}
-            value={index}
-            defaultChecked={index === 0}
-          />
-          <label htmlFor={`choose-${namespace}-${area.id}`}>
-            <span className="practice-number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span>{area.title}</span>
-            <span aria-hidden="true">←</span>
-          </label>
+      <div className="practice-choices">
+        {practiceAreas.value.map((area, index) => (
+          <div className="practice-option" key={area.id}>
+            <input
+              type="radio"
+              name={`practice-explorer-${namespace}`}
+              id={`choose-${namespace}-${area.id}`}
+              value={index}
+              defaultChecked={index === 0}
+            />
+            <label htmlFor={`choose-${namespace}-${area.id}`}>
+              <span className="practice-number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span>{area.title}</span>
+              <span aria-hidden="true">←</span>
+            </label>
+          </div>
+        ))}
+      </div>
+      <div className="practice-details">
+        {practiceAreas.value.map((area, index) => (
           <article
             className="practice-panel"
+            data-practice={index}
+            key={area.id}
             aria-labelledby={`practice-${namespace}-${area.id}-title`}
           >
             <span className="practice-position" aria-hidden="true">
@@ -41,8 +49,8 @@ export function PracticeIndex({
               <span aria-hidden="true">↖</span>
             </a>
           </article>
-        </div>
-      ))}
+        ))}
+      </div>
     </fieldset>
   );
 }

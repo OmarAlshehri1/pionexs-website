@@ -22,7 +22,9 @@ export function FloatingReturn({ startId }: { startId: string }) {
       const overlaps = boxes.some(
         (box) => box.right > x - 4 && box.left < x + 48 && box.bottom > y - 4 && box.top < y + 48,
       );
-      anchor.hidden = sample.y < Math.max(600, sample.height * 0.9) || overlaps;
+      const travel = Math.max(0, sample.documentHeight - sample.height);
+      const threshold = Math.min(Math.max(600, sample.height * 0.9), Math.max(180, travel * 0.5));
+      anchor.hidden = sample.y < threshold || overlaps;
     };
     const measure = () => {
       if (disposed) return;

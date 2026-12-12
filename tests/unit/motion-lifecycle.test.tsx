@@ -51,7 +51,7 @@ it('cancels effects and rejects queued observer deliveries after the page enhanc
       <HomeMotion />
       <section data-motion-section>
         <h2 data-motion-item="heading">نبذة عنا</h2>
-        <div className="page-opening" />
+        <div className="hero-opening" />
         <div className="sculpture-stage">
           <span className="brand-symbol" />
         </div>

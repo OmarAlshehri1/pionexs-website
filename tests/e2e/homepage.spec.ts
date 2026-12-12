@@ -191,6 +191,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
         expect(suffix.left).toBeGreaterThan(digit.left);
         expect(group.box.right).toBeLessThanOrEqual(group.parent.right + 1);
         expect(group.box.left).toBeGreaterThanOrEqual(group.parent.left - 1);
+        expect(Math.abs(group.box.right - group.parent.right)).toBeLessThan(1);
       }
     }
   });

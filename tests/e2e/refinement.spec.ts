@@ -3,6 +3,7 @@ import { routes } from '@/config/routes';
 
 for (const id of ['home', 'about', 'services', 'contact', 'terms', 'privacy'] as const) {
   test(`${id}: delayed floating return and compact footer preference`, async ({ page }) => {
+    if (id === 'contact') await page.setViewportSize({ width: 1440, height: 1000 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(routes[id].ar);
     const arrow = page.getByRole('link', { name: 'العودة إلى البداية', exact: true });
@@ -107,6 +108,56 @@ test('floating return clears reading text and contact targets on narrow pages', 
           .map((el) => el.textContent);
       });
       expect(overlaps, `${id} at ${fraction}`).toEqual([]);
+    }
+  }
+});
+
+test('secondary sculpture frames clear all reading fields while scrolling', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = (() =>
+      null) as typeof HTMLCanvasElement.prototype.getContext;
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const id of ['about', 'services', 'contact', 'terms', 'privacy'] as const) {
+      await page.goto(routes[id].ar);
+      await page.evaluate(() => document.fonts.ready);
+      const collisions = await page.evaluate(async () => {
+        const stages = Array.from(
+          document.querySelectorAll('.sculpture-viewport, .sculpture-stage .brand-symbol'),
+        );
+        const reading = Array.from(
+          document.querySelectorAll('main h1,main h2,main h3,main p,main a,main li,main label'),
+        );
+        const errors: string[] = [];
+        for (let y = 0; y < 1800; y += 180) {
+          scrollTo({ top: y, behavior: 'instant' });
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+          for (const stage of stages) {
+            const a = stage.getBoundingClientRect();
+            if (a.bottom <= 112 || a.top >= innerHeight) continue;
+            for (const el of reading) {
+              if (!el.checkVisibility()) continue;
+              const b = el.getBoundingClientRect();
+              if (
+                b.bottom > 112 &&
+                b.top < innerHeight &&
+                a.left < b.right - 1 &&
+                a.right > b.left + 1 &&
+                a.top < b.bottom - 1 &&
+                a.bottom > b.top + 1
+              )
+                errors.push(`${y}: ${el.textContent?.slice(0, 30)}`);
+            }
+          }
+        }
+        return errors;
+      });
+      expect(collisions, `${id} ${width}px`).toEqual([]);
     }
   }
 });

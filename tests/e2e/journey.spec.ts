@@ -45,7 +45,7 @@ test('single scene travels reversibly through six reserved compositions at all n
         const a = document.querySelector('.journey-layer')!.getBoundingClientRect();
         return Array.from(
           document.querySelectorAll(
-            '.chapter-copy h2,.chapter-copy h3,.chapter-copy p,.chapter-copy a,.chapter-copy summary,.company-values li,.statistic dd,.hero-title-group,.hero-details',
+            '.chapter-copy h2,.chapter-copy h3,.chapter-copy p,.chapter-copy a,.chapter-copy summary,.chapter-copy label,.statistic dt,.company-values li,.statistic dd,.hero-title-group,.hero-details',
           ),
         )
           .filter((el) => {
@@ -86,4 +86,31 @@ test('direct fragment, disclosure resize, route return and enlarged text keep sc
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.home-journey')).toHaveAttribute('data-journey', 'mobile');
   await expect(page.locator('.home-opening [style]')).toHaveCount(0);
+});
+
+test('static homepage symbols stay inside reserved slots without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const escaping = await page.locator('.sculpture-slot').evaluateAll((slots) =>
+      slots
+        .filter((slot) => {
+          const parent = slot.getBoundingClientRect();
+          const mark = slot.querySelector('img')!.getBoundingClientRect();
+          return (
+            mark.top < parent.top - 1 ||
+            mark.bottom > parent.bottom + 1 ||
+            mark.left < parent.left - 1 ||
+            mark.right > parent.right + 1
+          );
+        })
+        .map((slot) => slot.getAttribute('data-sculpture-slot')),
+    );
+    expect(escaping).toEqual([]);
+  }
+  await context.close();
 });
