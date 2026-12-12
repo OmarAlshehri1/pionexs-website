@@ -177,7 +177,7 @@
 }
 .home-journey .published-statistics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   border: 0;
   padding: 0;
   margin-top: 3rem;
@@ -376,10 +376,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.75rem;
-  min-width: 2.75rem;
+  min-height: 44px;
+  min-width: 44px;
   justify-content: center;
-  padding: 0.5rem;
+  padding: 8px;
   border: 0;
   background: transparent;
   color: var(--brand-paper);
@@ -408,9 +408,21 @@
   .home-journey .header-line {
     flex-wrap: wrap;
   }
+  .home-journey .header-brand {
+    /* Keep open native details on a separate row even when the no-JS motion control is hidden. */
+    flex: 1 1 1rem;
+    min-inline-size: 0;
+    max-inline-size: min(12rem, 48vw);
+  }
+  .home-journey .mobile-menu > summary {
+    min-inline-size: 44px;
+  }
   .scene-motion-control {
     margin-left: auto;
     margin-right: 1.5rem;
+  }
+  .home-journey .header-line:has(.mobile-menu[open]) .scene-motion-control {
+    margin-right: calc(max(44px, 1.7rem) + 1.5rem);
   }
 }
 @media (max-width: 767px), (max-height: 499px) {

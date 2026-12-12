@@ -111,7 +111,7 @@ export function SculptureJourney() {
     };
     const observer = new ResizeObserver(measure);
     root
-      .querySelectorAll('[data-sculpture-slot], .chapter-copy, .hero-title-group')
+      .querySelectorAll('[data-sculpture-slot], .chapter-copy, .hero-title-group, .global-header')
       .forEach((el) => observer.observe(el));
     window.addEventListener('resize', measure);
     reduced.addEventListener('change', measure);
