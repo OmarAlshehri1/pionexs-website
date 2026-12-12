@@ -57,13 +57,13 @@ test('live reduced-motion changes release all choreography and restore a stable 
   await expect(page.locator('.brand-presentation')).toHaveAttribute('data-scene', 'static');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(page.locator('.home-opening')).toHaveAttribute('data-motion', 'active');
-  // One paused scrub per rule/stage, no duplicate timelines after preference changes.
+  // Process labels retain full contrast and do not acquire decorative scrubs.
   expect(
     await page
       .locator('.process-number')
       .first()
       .evaluate((el) => el.getAnimations().length),
-  ).toBe(1);
+  ).toBe(0);
 });
 
 test('unsupported or failing native animation retains all essential text and working fragment targets', async ({
@@ -103,7 +103,7 @@ test('all four process stages form a readable desktop overview and remain comple
     .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(size).toBeLessThanOrEqual(56);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(list).toHaveCSS('grid-template-columns', /^[0-9.]+px$/);
+  await expect(list).toHaveCSS('flex-direction', 'column');
   for (const step of await page.locator('.process-stages li').all()) {
     await step.scrollIntoViewIfNeeded();
     await expect(step.locator('h3')).toBeVisible();

@@ -115,12 +115,6 @@ export function HomeMotion({ concept = 'threshold' }: { concept?: ChoreographyCo
           ],
           true,
         );
-      root.querySelectorAll<HTMLElement>('.process-number').forEach((number) =>
-        addScrub(number, [
-          { opacity: 0.72, transform: 'scale(.9)' },
-          { opacity: 1, transform: 'scale(1)' },
-        ]),
-      );
       root
         .querySelectorAll<HTMLElement>('.rail-progress-fill, .mobile-progress-fill')
         .forEach((line) =>
@@ -129,7 +123,9 @@ export function HomeMotion({ concept = 'threshold' }: { concept?: ChoreographyCo
       const measure = () => {
         if (disposed) return;
         for (const scrub of scrubs) {
-          const anchor = scrub.hero ? root.querySelector('.hero-opening')! : scrub.element;
+          const anchor = scrub.hero
+            ? (root.querySelector('.hero-opening, .page-opening') ?? root)
+            : scrub.element;
           const rect = anchor.getBoundingClientRect();
           scrub.top = rect.top + scrollY;
           scrub.height = rect.height;

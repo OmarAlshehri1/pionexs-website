@@ -107,7 +107,7 @@ test('open mobile menu is accessible and does not cover the hero or trap documen
   expect(result.violations).toEqual([]);
 });
 
-test('native mobile navigation and section links work without JavaScript', async ({
+test('native mobile navigation and footer links work without JavaScript', async ({
   browser,
   baseURL,
 }) => {
@@ -122,8 +122,12 @@ test('native mobile navigation and section links work without JavaScript', async
   await toggle.click();
   await expect(page.getByRole('navigation', { name: 'التنقل الرئيسي للجوال' })).toBeVisible();
   await toggle.click();
-  await page.locator('.footer-return').click();
-  await expect(page).toHaveURL(/#introduction$/);
+  await page
+    .locator('.footer-columns nav')
+    .first()
+    .getByRole('link', { name: 'الرئيسية', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('.hero-title')).toBeVisible();
   await context.close();
 });

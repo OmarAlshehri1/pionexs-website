@@ -1,3 +1,5 @@
+import { FloatingReturn } from './FloatingReturn';
+import { SceneMotionControl } from '@/features/brand-3d/SceneMotionControl';
 import { company } from '@/content/company';
 import { homeFooter, practiceAreas } from '@/content/ar/home';
 import { globalNavigation, navigationHref, routes } from '@/config/routes';
@@ -7,15 +9,7 @@ export function SiteFooter({ startId = 'introduction' }: { startId?: string }) {
   const footer = homeFooter.value;
   return (
     <footer data-motion-section className="site-footer">
-      <div className="footer-identity" data-motion-item="copy">
-        <a className="footer-brand" href={`#${startId}`} aria-label={company.displayName.ar}>
-          <span className="header-wordmark" aria-hidden="true" />
-        </a>
-        <a className="editorial-link footer-return" href={`#${startId}`}>
-          <span>العودة إلى البداية</span>
-          <span aria-hidden="true">↑</span>
-        </a>
-      </div>
+      <FloatingReturn startId={startId} />
       <div className="footer-columns">
         <nav aria-labelledby="footer-pages-title">
           <h2 id="footer-pages-title">{footer.pagesHeading}</h2>
@@ -63,6 +57,7 @@ export function SiteFooter({ startId = 'introduction' }: { startId?: string }) {
           </nav>
         </div>
       </div>
+      <SceneMotionControl />
       <div className="opening-colophon footer-colophon">
         <p>{footer.copyright}</p>
         <nav aria-label="الروابط القانونية">

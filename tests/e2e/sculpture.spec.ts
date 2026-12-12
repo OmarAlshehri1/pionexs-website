@@ -35,7 +35,9 @@ test('scene initializes under enforced CSP, remains bounded, interpolates and re
     expect(Number(await canvas.getAttribute('data-calls'))).toBeLessThanOrEqual(20);
     await expect(canvas).not.toHaveAttribute('style', /.+/);
     await page.waitForTimeout(900);
+    await page.locator('.footer-preferences > summary').click();
     await page.locator('.scene-motion-control').click();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await page.mouse.move(5, 150);
     await page.waitForTimeout(1700);
     const initial = await canvas.getAttribute('data-pose');
@@ -144,7 +146,9 @@ test('mobile scene is touch-safe, pauses offscreen and resumes after returning',
   if ((await settle(page)) === 'ready') {
     const canvas = page.locator('canvas');
     await expect(canvas).toHaveAttribute('data-quality', /low/);
+    await page.locator('.footer-preferences > summary').click();
     await page.locator('.scene-motion-control').click();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await page.waitForTimeout(1700);
     const pose = await canvas.getAttribute('data-pose');
     await stage.dispatchEvent('pointermove', { pointerType: 'touch', clientX: 30, clientY: 300 });

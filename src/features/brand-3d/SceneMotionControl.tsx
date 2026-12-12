@@ -15,23 +15,26 @@ export function SceneMotionControl() {
   const paused = useSyncExternalStore(subscribeMotionPreference, motionPaused, serverPaused);
   const reduced = useSyncExternalStore(subscribeReduced, reducedSnapshot, serverPaused);
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>('.home-journey');
+    const root = document.querySelector<HTMLElement>('.home-opening');
     if (root) root.dataset.autonomous = reduced ? 'reduced' : paused ? 'paused' : 'running';
   }, [paused, reduced]);
   return (
-    <button
-      className="scene-motion-control"
-      hidden={!hydrated}
-      type="button"
-      aria-label="إيقاف الحركة التلقائية للمجسم"
-      aria-pressed={paused || reduced}
-      disabled={reduced}
-      onClick={() => setMotionPaused(!paused)}
-    >
-      <span className="motion-control-icon" aria-hidden="true" />
-      <span className="motion-control-label" aria-hidden="true">
-        {reduced || paused ? 'الحركة متوقفة' : 'إيقاف الحركة'}
-      </span>
-    </button>
+    <details className="footer-preferences" hidden={!hydrated}>
+      <summary>تفضيلات العرض</summary>
+      <button
+        className="scene-motion-control"
+        hidden={!hydrated}
+        type="button"
+        aria-label="إيقاف الحركة التلقائية للمجسم"
+        aria-pressed={paused || reduced}
+        disabled={reduced}
+        onClick={() => setMotionPaused(!paused)}
+      >
+        <span className="motion-control-icon" aria-hidden="true" />
+        <span className="motion-control-label" aria-hidden="true">
+          {reduced || paused ? 'الحركة متوقفة' : 'إيقاف الحركة'}
+        </span>
+      </button>
+    </details>
   );
 }

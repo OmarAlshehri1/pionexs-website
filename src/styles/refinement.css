@@ -1,0 +1,644 @@
+/* Phase 07D: shared reading and navigation details. */
+.home-journey .statistic .statistic-number {
+  display: inline-flex;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  letter-spacing: -0.04em;
+  font: inherit;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+.home-journey .published-statistics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 1.5rem;
+}
+.home-journey .statistic {
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--brand-sand);
+}
+.floating-return {
+  position: fixed;
+  z-index: 15;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: max(1rem, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--brand-paper);
+  border-radius: 50%;
+  background: var(--brand-forest);
+  color: var(--brand-paper);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.floating-return[hidden] {
+  display: none;
+}
+.footer-preferences {
+  margin-block: 1rem;
+  font-size: var(--ui-label);
+}
+.footer-preferences summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  width: fit-content;
+}
+.footer-preferences .scene-motion-control {
+  margin: 0;
+}
+.footer-preferences .motion-control-label {
+  display: inline;
+}
+.home-opening .site-footer {
+  padding-block: 2.5rem 4.5rem;
+}
+.home-opening .footer-columns {
+  padding-block: 0;
+  gap: 2rem;
+}
+.home-opening .footer-colophon {
+  margin-top: 1rem;
+}
+@media (max-width: 767px) {
+  .home-journey .statistic .statistic-number {
+    font-size: clamp(2.5rem, 9vw, 3.5rem);
+  }
+}
+/* A native radio index keeps all six source descriptions available without JS. */
+.home-journey .practice-index {
+  border: 0;
+  padding: 0;
+  margin: 2rem 0 0;
+  min-width: 0;
+  position: relative;
+  padding-bottom: 17rem;
+}
+.practice-option > input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.practice-option > label {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 1rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  cursor: pointer;
+  border-bottom: 1px solid currentColor;
+  padding-block: 0.65rem;
+  font-size: var(--ui-step);
+}
+.practice-option > input:checked + label {
+  font-weight: 700;
+}
+.practice-option > input:focus-visible + label {
+  outline: 2px solid var(--brand-forest);
+  outline-offset: 4px;
+}
+.practice-panel {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  min-height: 14rem;
+  padding-block: 1.5rem 0;
+}
+.practice-option:has(> input:checked) .practice-panel {
+  display: block;
+}
+.practice-panel h3 {
+  font-size: var(--ui-subheading);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.practice-panel p {
+  font-size: var(--ui-body);
+  line-height: 1.85;
+}
+/* Four linked stages form a compact reading path rather than isolated blocks. */
+.home-opening.home-journey .process-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.home-opening.home-journey .process-stages li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 0 1.75rem;
+  position: relative;
+}
+.home-opening.home-journey .process-stages li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 2.5rem;
+  bottom: 0.5rem;
+  right: 1.2rem;
+  width: 1px;
+  background: var(--brand-forest);
+}
+.home-opening.home-journey .process-number {
+  font-size: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+.home-opening.home-journey .process-stages p {
+  margin-top: 0.35rem;
+}
+/* Secondary openings retain a physical right sculpture with independent RTL reading. */
+.secondary-page .page-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  direction: ltr;
+  gap: 5vw;
+  min-height: 34rem;
+  align-items: center;
+  padding-block: 3rem;
+}
+.page-opening-copy {
+  direction: rtl;
+  grid-column: 1;
+  grid-row: 1;
+}
+.page-opening-copy > p {
+  font-size: var(--ui-body);
+  line-height: 1.95;
+  margin-top: 2rem;
+  max-width: 30em;
+}
+.secondary-page .page-sculpture {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  height: 25rem;
+  position: relative;
+}
+.page-sculpture .brand-presentation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.secondary-page .page-opening h1 {
+  font-size: var(--ui-section);
+}
+.secondary-page:is(.page-terms, .page-privacy) .page-opening {
+  min-height: 20rem;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+}
+.secondary-page:is(.page-terms, .page-privacy) .page-sculpture {
+  height: 12rem;
+}
+.secondary-page .about-profile h2 {
+  max-width: 15em;
+}
+.secondary-page .about-values li {
+  font-size: var(--ui-subheading);
+  padding-block: 1.5rem;
+}
+.secondary-page .contact-directory h2 {
+  font-size: var(--ui-label);
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 767px), (max-height: 499px) {
+  .secondary-page .page-opening {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    min-height: 0;
+  }
+  .secondary-page .page-sculpture {
+    height: 14rem;
+    order: 1;
+  }
+  .secondary-page:is(.page-terms, .page-privacy) .page-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5rem;
+    min-height: 0;
+    gap: 1rem;
+  }
+  .secondary-page:is(.page-terms, .page-privacy) .page-sculpture {
+    height: 7rem;
+  }
+  .home-journey .practice-index {
+    padding-bottom: 0;
+  }
+  .practice-panel {
+    position: static;
+    min-height: 0;
+    padding-bottom: 2rem;
+  }
+}
+
+.home-opening.home-journey .statistic {
+  display: grid;
+  grid-template-rows: 6.5rem auto;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1rem 0 0;
+}
+.home-opening.home-journey .statistic dd {
+  grid-row: 1;
+  margin: 0;
+}
+.home-opening.home-journey .statistic dt {
+  grid-row: 2;
+}
+/* Each standalone page has a different information-led opening. */
+.identity-masthead,
+.contact-masthead,
+.services-masthead {
+  padding: 2.5rem var(--opening-gutter);
+  direction: rtl;
+}
+.identity-masthead h1,
+.contact-masthead h1,
+.services-masthead h1 {
+  font-size: var(--ui-section);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.identity-masthead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 1rem 5vw;
+}
+.identity-masthead .page-edition {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.identity-masthead p,
+.services-masthead p {
+  font-size: var(--ui-body);
+  line-height: 1.9;
+  max-width: 34em;
+}
+.secondary-page .about-profile {
+  padding-block: 3rem;
+}
+.secondary-page .about-profile > h2 {
+  font-size: var(--ui-section);
+  margin-bottom: 2rem;
+}
+.secondary-page .profile-composition {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  direction: ltr;
+  gap: 2rem 5vw;
+}
+.identity-sculpture {
+  grid-column: 2;
+  grid-row: 1;
+  height: 30rem;
+  position: sticky;
+  top: 8rem;
+}
+.identity-sculpture .brand-presentation {
+  height: 100%;
+  width: 100%;
+}
+.secondary-page .profile-composition > .page-prose {
+  direction: rtl;
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--ui-body);
+}
+.secondary-page .about-values {
+  direction: rtl;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+.secondary-page .about-values li {
+  flex: 1;
+  font-size: var(--ui-section);
+  border-top: 1px solid var(--brand-forest);
+  border-bottom: 0;
+}
+.contact-masthead .page-edition,
+.services-masthead .page-edition {
+  margin-bottom: 0.75rem;
+}
+.contact-arrival {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  direction: ltr;
+  gap: 5vw;
+  padding: 0 var(--opening-gutter) 3rem;
+}
+.contact-sculpture {
+  grid-column: 2;
+  grid-row: 1;
+  height: 27rem;
+}
+.contact-sculpture .brand-presentation {
+  height: 100%;
+}
+.secondary-page .contact-directory {
+  direction: rtl;
+  grid-column: 1;
+  grid-row: 1;
+  padding: 1.5rem 0;
+  align-self: center;
+}
+.secondary-page .directory-phone {
+  font-size: clamp(2rem, 4vw, 4rem);
+  padding-block: 0.75rem;
+}
+.secondary-page .directory-email {
+  font-size: var(--ui-subheading);
+}
+.services-masthead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 1rem 5vw;
+}
+.services-masthead .page-edition {
+  grid-column: 1 / -1;
+}
+.services-atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6vw;
+  direction: ltr;
+  padding: 2rem var(--opening-gutter) 3rem;
+  background: var(--brand-paper);
+  color: var(--brand-forest);
+  --focus: var(--brand-forest);
+}
+.services-sculpture {
+  height: 30rem;
+  align-self: center;
+  position: sticky;
+  top: 8rem;
+}
+.services-sculpture .brand-presentation {
+  height: 100%;
+}
+.services-atlas .practice-index {
+  direction: rtl;
+  border: 0;
+  padding: 0 0 17rem;
+  min-width: 0;
+  position: relative;
+}
+.services-atlas .practice-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 44px;
+  margin-top: 0.75rem;
+}
+.secondary-page .service-chapter {
+  padding-block: 3rem;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 4vw;
+}
+.secondary-page .service-chapter h2 {
+  font-size: var(--ui-subheading);
+  margin-bottom: 1rem;
+}
+.secondary-page .chapter-index {
+  font-size: var(--ui-label);
+  margin-bottom: 1rem;
+}
+@media (max-width: 767px), (max-height: 499px) {
+  .identity-masthead,
+  .services-masthead {
+    display: block;
+  }
+  .identity-masthead p,
+  .services-masthead p {
+    margin-top: 1rem;
+  }
+  .secondary-page .profile-composition {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .identity-sculpture {
+    position: relative;
+    top: auto;
+    height: 17rem;
+  }
+  .secondary-page .about-values {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+  }
+  .secondary-page .about-values li {
+    padding-block: 0.75rem;
+    font-size: var(--ui-subheading);
+  }
+  .contact-arrival,
+  .services-atlas {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-sculpture {
+    height: 13rem;
+  }
+  .secondary-page .contact-directory {
+    width: 100%;
+  }
+  .services-sculpture {
+    position: relative;
+    top: auto;
+    height: 13rem;
+    width: 100%;
+  }
+  .services-atlas .practice-index {
+    padding: 0;
+  }
+  .secondary-page .service-chapter {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+/* Values become the identity's typographic focal point; source paragraphs support them. */
+.home-opening.home-journey .company-introduction .home-section-title {
+  font-size: var(--ui-label);
+}
+.home-opening.home-journey .company-editorial {
+  gap: 1.75rem;
+  margin-top: 1rem;
+}
+.home-opening.home-journey .company-values-composition {
+  margin: 0;
+}
+.home-opening.home-journey .company-values-composition > p {
+  display: none;
+}
+.home-opening.home-journey .company-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--brand-forest);
+}
+.home-opening.home-journey .company-values li {
+  font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+  font-weight: 400;
+}
+.home-opening.home-journey .company-copy p:first-child {
+  font-weight: 700;
+}
+.home-opening.home-journey .published-statistics {
+  margin-top: 2rem;
+}
+.home-opening.home-journey .approach-copy {
+  padding-top: 1.5rem;
+}
+
+.secondary-page .practice-position {
+  display: block;
+  direction: ltr;
+  text-align: right;
+  font:
+    400 var(--ui-label)/1.5 var(--font-english),
+    sans-serif;
+  margin-bottom: 0.75rem;
+}
+.secondary-page .legal-introduction {
+  max-width: 42em;
+  font-size: var(--ui-body);
+  margin-bottom: 2rem;
+}
+.secondary-page .legal-section > div {
+  max-width: 42em;
+}
+.secondary-page .legal-section h2 {
+  font-size: var(--ui-subheading);
+}
+/* Selected from rendered alternatives: compact two-column atlas on wide Services. */
+@media (min-width: 1120px) {
+  .services-atlas .practice-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+  .services-atlas .practice-option {
+    display: contents;
+  }
+  .services-atlas .practice-option > label {
+    font-size: var(--ui-label);
+    min-height: 5rem;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    align-items: start;
+    padding-block: 1rem;
+  }
+  .services-atlas .practice-option > label > span:last-child {
+    display: none;
+  }
+}
+.page-opening-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .secondary-page:is(.page-terms, .page-privacy) .page-opening {
+    display: block;
+  }
+  .secondary-page:is(.page-terms, .page-privacy) .page-sculpture {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 0 1rem auto;
+  }
+}
+.founder-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5vw;
+}
+.secondary-page .founder-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 2rem 0;
+}
+.secondary-page .profile-index {
+  font-size: var(--ui-label);
+}
+.secondary-page .founder-profile h3 {
+  font-size: var(--ui-subheading);
+  line-height: 1.6;
+}
+.secondary-page .founder-profile > p {
+  font-size: var(--ui-body);
+  line-height: 1.95;
+  max-width: 34em;
+}
+.secondary-page :is(.team-section, .alliances-section) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  gap: 5vw;
+}
+.secondary-page :is(.team-section, .alliances-section) h2 {
+  margin-bottom: 0;
+  font-size: var(--ui-section);
+}
+.secondary-page :is(.team-section, .alliances-section) .page-prose {
+  max-width: 38em;
+  font-size: var(--ui-body);
+}
+@media (max-width: 767px) {
+  .founder-spread,
+  .secondary-page :is(.team-section, .alliances-section) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+/* Shared figure rows reserve the years line without a large fixed-height gap. */
+.home-opening.home-journey .statistic {
+  grid-template-rows: auto auto;
+  border-bottom: 0;
+}
+.home-opening.home-journey .statistic dd {
+  display: grid;
+  grid-template-rows: auto 1.5rem;
+}
+.home-opening.home-journey .statistic .statistic-number {
+  line-height: 1.15;
+}
+.home-opening.home-journey .statistic-unit {
+  grid-row: 2;
+  margin: 0;
+  line-height: 1.5;
+}
+@media (max-width: 1119px) {
+  .home-opening.home-journey .published-statistics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+    gap: 1rem;
+  }
+  .home-opening.home-journey .statistic .statistic-number {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+  }
+}
+@media (max-width: 767px) {
+  .home-opening.home-journey .statistic .statistic-number {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+  .home-opening.home-journey .statistic dt {
+    font-size: var(--ui-label);
+    line-height: 1.6;
+  }
+}
+.secondary-page .sculpture-stage .brand-symbol {
+  filter: none;
+}

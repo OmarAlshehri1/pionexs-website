@@ -1,3 +1,4 @@
+import { sceneProfile, sceneProfiles, type SceneProfile } from './profiles';
 import { createRoot, extend, useFrame, useThree } from '@react-three/fiber';
 import type { RootStore } from '@react-three/fiber';
 import { Component, useRef } from 'react';
@@ -61,6 +62,8 @@ type Controls = {
   active: boolean;
   concept: ChoreographyConcept;
   journey: boolean;
+  profile: SceneProfile;
+  selection: number;
   paused: boolean;
   elapsed: number;
   fps: number;
@@ -175,14 +178,20 @@ function Sculpture({
     const choreography = sculptureChoreography(controls.scroll, controls.mobile, controls.concept);
     const travel = Math.sin(controls.scroll * Math.PI * 5);
     const journey = controls.journey;
+    const profile = sceneProfiles[controls.profile];
     const idle = journey
       ? autonomousPose(controls.elapsed, controls.idle, controls.low)
       : autonomousPose(0);
     const target = controls.front
       ? { x: 0, y: 0, z: 0, offsetY: 0, scale: 1 }
       : {
-          x: base.x + choreography.x + idle.x,
-          y: base.y + choreography.y + (journey ? travel * 0.34 : 0) + idle.y,
+          x: base.x + choreography.x + idle.x + profile.pitch,
+          y:
+            base.y +
+            choreography.y +
+            (journey ? travel * 0.34 : 0) +
+            idle.y +
+            (profile.yaw + controls.selection * profile.selectionYaw),
           z:
             base.z +
             choreography.z +
@@ -287,6 +296,13 @@ export async function mountSculpture(
   });
   // WebGLRenderer installs setSize as an instance function, so a prototype override
   // would be shadowed. Wrap the actual instance method and prohibit CSS writes.
+  const releaseContext = renderer.forceContextLoss.bind(renderer);
+  let contextReleased = false;
+  renderer.forceContextLoss = () => {
+    if (contextReleased || context.isContextLost()) return;
+    contextReleased = true;
+    releaseContext();
+  };
   const resizeDrawingBuffer = renderer.setSize.bind(renderer);
   renderer.setSize = (width, height) => resizeDrawingBuffer(width, height, false);
   renderer.setClearColor(0, 0);
@@ -309,7 +325,9 @@ export async function mountSculpture(
     mobile: false,
     front: review.front ?? false,
     active: true,
-    journey: !!stage.closest('.home-journey'),
+    journey: sceneProfiles[sceneProfile(stage.dataset.sceneProfile)].ambient,
+    profile: sceneProfile(stage.dataset.sceneProfile),
+    selection: 0,
     paused: motionPaused(),
     elapsed: 0,
     fps: quality.low ? 18 : 24,
@@ -370,8 +388,20 @@ export async function mountSculpture(
   const wake = () => {
     if (controls.active) store?.getState().invalidate();
   };
+  const selectPractice = (event: Event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.name.startsWith('practice-explorer')) return;
+    controls.selection = Number(input.value);
+    wake();
+  };
   const pointer = (event: PointerEvent) => {
-    if (!controls.active || event.pointerType !== 'mouse' || controls.mobile) return;
+    if (
+      !controls.active ||
+      controls.profile === 'legal' ||
+      event.pointerType !== 'mouse' ||
+      controls.mobile
+    )
+      return;
     const rect = stage.getBoundingClientRect();
     if (
       event.clientX < rect.left ||
@@ -400,9 +430,12 @@ export async function mountSculpture(
   };
   const scroll = () => {
     if (!controls.active) return;
-    controls.scroll = stage.closest('.home-journey')
-      ? Number(stage.dataset.journeyProgress ?? 0)
-      : Math.max(0, Math.min(1, (scrollY - heroTop) / (heroHeight * 0.8)));
+    controls.scroll =
+      controls.profile === 'legal'
+        ? 0
+        : stage.closest('.home-journey')
+          ? Number(stage.dataset.journeyProgress ?? 0)
+          : Math.max(0, Math.min(1, (scrollY - heroTop) / (heroHeight * 0.8)));
     wake();
   };
   let unsubscribeScroll = () => {};
@@ -449,6 +482,7 @@ export async function mountSculpture(
     resize.disconnect();
     visibility.disconnect();
     canvas.removeEventListener('webglcontextlost', lost);
+    document.removeEventListener('change', selectPractice);
     document.removeEventListener('pointermove', pointer);
     stage.removeEventListener('pointerleave', leave);
     unsubscribeScroll();
@@ -552,6 +586,7 @@ export async function mountSculpture(
     resize.observe(stage);
     resize.observe(viewport);
     visibility.observe(viewport);
+    document.addEventListener('change', selectPractice);
     document.addEventListener('pointermove', pointer, { passive: true });
     stage.addEventListener('pointerleave', leave, { passive: true });
     measureHero();

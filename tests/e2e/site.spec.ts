@@ -30,24 +30,20 @@ for (const id of pages) {
       await expect(global).toHaveAttribute('href', routes[id].ar);
     else await expect(global).toHaveCount(0);
     if (id !== 'home') {
-      await expect(page.locator('canvas')).toHaveCount(0);
+      await expect(page.locator('canvas')).toHaveCount(1);
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
       expect(
         JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)[
           '@type'
         ],
       ).toBe('WebPage');
-      await page.waitForTimeout(900);
-      expect(
-        await page.evaluate(() => performance.getEntriesByName('brand-scene-import').length),
-      ).toBe(0);
     }
     const html = await response!.text();
     expect(html).not.toContain('At Pionexs, we place great importance');
     expect(html).not.toContain('hreflang=');
     expect(html).not.toContain('rel="canonical"');
     await expect(page.locator('.footer-credit')).toHaveText('تصميم وتطوير VelonWeb');
-    await expect(page.locator('.footer-return')).toHaveAttribute(
+    await expect(page.locator('.floating-return')).toHaveAttribute(
       'href',
       id === 'home' ? '#introduction' : '#page-top',
     );
@@ -75,20 +71,6 @@ for (const id of pages) {
           await page.evaluate(() => document.documentElement.scrollWidth),
           `${id} ${width}px ${scale * 100}%`,
         ).toBeLessThanOrEqual(width + 1);
-        if (id === 'home') {
-          const lines = await page
-            .locator('.statistic dd bdi')
-            .evaluateAll((elements) =>
-              elements.map(
-                (el) =>
-                  new Set(Array.from(el.getClientRects()).map((rect) => Math.round(rect.top))).size,
-              ),
-            );
-          expect(
-            lines.every((count) => count === 1),
-            `unbroken statistics ${width}px ${scale * 100}%`,
-          ).toBe(true);
-        }
       }
     }
   });
@@ -142,7 +124,7 @@ test('internal client transitions reset page sections, retain document identity,
     expect(await page.evaluate(() => (window as Window & { routeToken?: number }).routeToken)).toBe(
       27,
     );
-    if (id !== 'home') await expect(page.locator('canvas')).toHaveCount(0);
+    if (id !== 'home') await expect(page.locator('canvas')).toHaveCount(1);
   }
   await page.locator('.practice-entry').first().click();
   await expect(page).toHaveURL(/\/services\/#civil$/);

@@ -44,6 +44,14 @@ export function SculptureJourney() {
           Math.min(current.width / baseWidth, current.height / baseHeight) *
           (index === 0 ? 0.95 : 0.88);
       } else {
+        const hold = (anchor: Anchor) => {
+          const half = Math.min(baseHeight, anchor.height) / 2;
+          return Math.max(
+            anchor.y - anchor.height / 2 + half,
+            Math.min(center, anchor.y + anchor.height / 2 - half),
+          );
+        };
+        y = hold(current);
         for (let i = 1; i < anchors.length; i++) {
           const next = anchors[i]!;
           const previous = anchors[i - 1]!;
@@ -58,12 +66,12 @@ export function SculptureJourney() {
               Math.min(1, mix(previous.width, next.width, smooth) / baseWidth) *
               (1 - 0.6 * Math.sin(t * Math.PI));
             current = t < 0.5 ? previous : next;
+            y =
+              center <= start
+                ? mix(end - (baseHeight * scale) / 2, start + (baseHeight * scale) / 2, t)
+                : hold(next);
           }
         }
-        y = Math.max(
-          anchors[0]!.y - anchors[0]!.height / 2 + baseHeight / 2,
-          Math.min(center, anchors.at(-1)!.y + anchors.at(-1)!.height / 2 - baseHeight / 2),
-        );
       }
       const transform = `translate3d(${x - (baseWidth * scale) / 2}px,${y - scrollY - (baseHeight * scale) / 2}px,0) scale(${scale})`;
       // setKeyframes changes native effect data, never the CSP-prohibited style attribute.

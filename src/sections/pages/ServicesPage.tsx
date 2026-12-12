@@ -1,9 +1,23 @@
-import { PageShell, PageOpening } from './PageShell';
+import { BrandPresentation } from '@/features/brand-presentation/BrandPresentation';
+import { PracticeIndex } from '@/sections/home/PracticeIndex';
+import { PageShell } from './PageShell';
 import { secondary, servicePageAreas } from '@/content/ar/pages';
 export function ServicesPage() {
   return (
     <PageShell page="services">
-      <PageOpening number="03" title="خدماتنا" lead={secondary.servicesLead} />
+      <header id="page-top" className="services-masthead" tabIndex={-1}>
+        <span className="page-edition" aria-hidden="true">
+          03 / 06
+        </span>
+        <h1>خدماتنا</h1>
+        <p>{secondary.servicesLead}</p>
+      </header>
+      <div className="services-atlas">
+        <div className="services-sculpture">
+          <BrandPresentation profile="services" />
+        </div>
+        <PracticeIndex destination="" namespace="services" />
+      </div>
       {servicePageAreas.map((area, index) => (
         <section
           key={area.id}

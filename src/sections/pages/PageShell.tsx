@@ -1,4 +1,6 @@
+import { BrandPresentation } from '@/features/brand-presentation/BrandPresentation';
 import '@/styles/pages.css';
+import '@/styles/refinement.css';
 import { headers } from 'next/headers';
 import { pageStructuredData, serializeStructuredData } from '@/lib/seo/structured-data';
 import type { ReactNode } from 'react';
@@ -36,18 +38,25 @@ export function PageOpening({
   title,
   lead,
   number,
+  profile,
 }: {
   title: string;
   lead?: string;
   number: string;
+  profile: 'about' | 'services' | 'contact' | 'legal';
 }) {
   return (
     <header id="page-top" className="page-opening" tabIndex={-1}>
-      <span className="page-edition" aria-hidden="true">
-        {number} / 06
-      </span>
-      <h1>{title}</h1>
-      {lead && <p>{lead}</p>}
+      <div className="page-sculpture">
+        <BrandPresentation profile={profile} />
+      </div>
+      <div className="page-opening-copy">
+        <span className="page-edition" aria-hidden="true">
+          {number} / 06
+        </span>
+        <h1>{title}</h1>
+        {lead && <p>{lead}</p>}
+      </div>
     </header>
   );
 }

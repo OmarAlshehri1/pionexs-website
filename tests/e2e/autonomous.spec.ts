@@ -34,9 +34,11 @@ test('keyboard pause freezes persistent motion and lighting, survives reload, an
   await page.setViewportSize({ width: 1440, height: 1000 });
   if (!(await scene(page))) return;
   const control = page.locator('.scene-motion-control');
+  await page.locator('.footer-preferences > summary').click();
   await control.focus();
   await page.keyboard.press('Enter');
   await expect(control).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(2000);
   const a = await canvasData(page);
   await page.mouse.move(5, 130);
@@ -51,8 +53,10 @@ test('keyboard pause freezes persistent motion and lighting, survives reload, an
   await expect(page.locator('.brand-presentation')).toHaveAttribute('data-scene', 'ready', {
     timeout: 25000,
   });
+  await page.locator('.footer-preferences > summary').click();
   await control.focus();
   await page.keyboard.press('Enter');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await expect(control).toHaveAttribute('aria-pressed', 'false');
   const before = await canvasData(page);
   await page.waitForTimeout(700);
@@ -100,13 +104,9 @@ test('mobile uses lighter motion and suspends its offscreen frame without losing
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   if (!(await scene(page))) return;
-  const controlBox = (await page.locator('.scene-motion-control').boundingBox())!;
-  expect(controlBox.width).toBeGreaterThanOrEqual(44);
-  expect(controlBox.height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('.global-header .scene-motion-control')).toHaveCount(0);
   await page.locator('.mobile-menu > summary').click();
-  const openControl = (await page.locator('.scene-motion-control').boundingBox())!;
-  const menuToggle = (await page.locator('.mobile-menu > summary').boundingBox())!;
-  expect(openControl.x + openControl.width).toBeLessThanOrEqual(menuToggle.x);
+  await expect(page.locator('.mobile-menu')).toHaveAttribute('open', '');
   await page.keyboard.press('Escape');
   await expect(page.locator('canvas')).toHaveAttribute('data-quality', /low/);
   await expect.poll(async () => Number((await canvasData(page)).cadence)).toBeLessThanOrEqual(18);

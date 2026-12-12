@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { sceneQuality } from './quality';
 import type { SceneReview } from './art-direction';
 
+let releaseActiveScene: (() => void) | undefined;
+
 type ResourceNavigator = Navigator & {
   deviceMemory?: number;
   connection?: EventTarget & { saveData?: boolean };
@@ -32,6 +34,7 @@ export function BrandEnhancement({ review }: { review?: SceneReview }) {
     const navigatorHints = navigator as ResourceNavigator;
     let cancelled = false;
     let dispose: (() => void) | undefined;
+    let ownedContext: WebGL2RenderingContext | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let idle: number | undefined;
     let generation = 0;
@@ -40,7 +43,11 @@ export function BrandEnhancement({ review }: { review?: SceneReview }) {
     const reset = () => {
       generation++;
       started = false;
-      dispose?.();
+      if (releaseActiveScene === reset) releaseActiveScene = undefined;
+      if (dispose) dispose();
+      else if (ownedContext && !ownedContext.isContextLost())
+        ownedContext.getExtension('WEBGL_lose_context')?.loseContext();
+      ownedContext = null;
       dispose = undefined;
       stage.dataset.scene = 'static';
       if (timer) clearTimeout(timer);
@@ -63,12 +70,15 @@ export function BrandEnhancement({ review }: { review?: SceneReview }) {
       const version = ++generation;
       let context: WebGL2RenderingContext | null = null;
       try {
+        releaseActiveScene?.();
+        releaseActiveScene = reset;
         // Use this exact context in Three; no throwaway probe or second GPU context.
         context = canvas.getContext('webgl2', {
           alpha: true,
           antialias: true,
           powerPreference: 'low-power',
         });
+        ownedContext = context;
         if (!context) {
           stage.dataset.scene = 'unavailable';
           return;
@@ -77,14 +87,20 @@ export function BrandEnhancement({ review }: { review?: SceneReview }) {
         performance.mark('brand-scene-import');
         const { mountSculpture } = await import('./sculpture-scene');
         if (cancelled || version !== generation) {
-          context.getExtension('WEBGL_lose_context')?.loseContext();
+          if (!context.isContextLost()) context.getExtension('WEBGL_lose_context')?.loseContext();
           return;
         }
-        const cleanup = await mountSculpture(canvas, context, quality, review);
+        const cleanup = await mountSculpture(
+          canvas,
+          context,
+          stage.dataset.sceneProfile === 'legal' ? { low: true, dpr: 1 } : quality,
+          review,
+        );
         if (cancelled || version !== generation) cleanup();
         else dispose = cleanup;
       } catch {
-        context?.getExtension('WEBGL_lose_context')?.loseContext();
+        if (context && !context.isContextLost())
+          context.getExtension('WEBGL_lose_context')?.loseContext();
         if (!cancelled && version === generation) stage.dataset.scene = 'failed';
       }
     };

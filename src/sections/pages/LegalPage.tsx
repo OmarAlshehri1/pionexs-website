@@ -5,7 +5,7 @@ export function LegalPage({ document }: { document: 'terms' | 'privacy' }) {
   const data = secondary.legal[document];
   return (
     <PageShell page={document}>
-      <PageOpening number={document === 'terms' ? '05' : '06'} title={data.title} />
+      <PageOpening profile="legal" number={document === 'terms' ? '05' : '06'} title={data.title} />
       <div className="legal-document">
         <p className="legal-introduction">
           <SourceText>{data.intro}</SourceText>

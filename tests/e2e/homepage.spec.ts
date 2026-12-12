@@ -36,10 +36,10 @@ test('complete source-backed homepage is present without JavaScript, with all si
   expect(await page.locator('.statistic dt').allTextContents()).toEqual(
     publishedStatistics.value.map((stat) => stat.label),
   );
-  expect(await page.locator('.practice-disclosure h3').allTextContents()).toEqual(
+  expect(await page.locator('.practice-panel h3').allTextContents()).toEqual(
     practiceAreas.value.map((area) => area.title),
   );
-  expect(await page.locator('.practice-description p').allTextContents()).toEqual(
+  expect(await page.locator('.practice-panel p').allTextContents()).toEqual(
     practiceAreas.value.map((area) => area.description),
   );
   expect(await page.locator('.process-stages h3').allTextContents()).toEqual(
@@ -71,37 +71,21 @@ test('deep links and history retain all six semantic destinations without sectio
     await expect(page.locator(`#${id}`)).toHaveCount(1);
 });
 
-test('native practice explorer supports keyboard and one expanded practice at a time', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/#practice');
-  const details = page.locator('.practice-disclosure');
-  for (let i = 0; i < 6; i++) {
-    const item = details.nth(i);
-    if (!(await item.evaluate((el) => (el as HTMLDetailsElement).open))) {
-      await item.locator('summary').focus();
-      await page.keyboard.press('Enter');
-    }
-    await expect(item).toHaveJSProperty('open', true);
-    await expect(item.locator('p')).toBeVisible();
-    await expect(page.locator('.practice-disclosure[open]')).toHaveCount(1);
-  }
-});
-
-test('all six practice disclosures retain verified destinations and stable link focus', async ({
+test('native practice index supports keyboard, one detail at a time and verified destinations', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/#practice');
+  const inputs = page.locator('.practice-option input');
+  await inputs.first().focus();
   for (let i = 0; i < 6; i++) {
-    const item = page.locator('.practice-disclosure').nth(i);
-    if (!(await item.evaluate((el) => (el as HTMLDetailsElement).open)))
-      await item.locator('summary').click();
-    const entry = item.locator('.practice-entry');
-    await expect(entry).toHaveAttribute('href', `/services/#${practiceAreas.value[i]!.id}`);
-    await entry.focus();
-    await expect(entry).toBeFocused();
+    if (i) await page.keyboard.press('ArrowDown');
+    await expect(inputs.nth(i)).toBeChecked();
+    await expect(page.locator('.practice-panel:visible')).toHaveCount(1);
+    await expect(page.locator('.practice-panel:visible .practice-entry')).toHaveAttribute(
+      'href',
+      `/services/#${practiceAreas.value[i]!.id}`,
+    );
   }
 });
 
@@ -154,7 +138,7 @@ for (const width of [390, 1440])
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('.practice-disclosure').last().locator('summary').click();
+    await page.locator('.practice-option label').last().click();
     const result = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -166,3 +150,48 @@ for (const width of [390, 1440])
       .analyze();
     expect(footer.violations).toEqual([]);
   });
+
+for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+  test(`statistic suffixes share a rendered line and baseline at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/#approach');
+    await page.evaluate(() => document.fonts.ready);
+    for (const enlarged of [false, true]) {
+      if (enlarged)
+        await page.evaluate(() => {
+          const sheet = document.createElement('style');
+          sheet.nonce = document.querySelector('script[nonce]')?.getAttribute('nonce') ?? '';
+          sheet.textContent = 'html { font-size: 200% !important; }';
+          document.head.append(sheet);
+        });
+      const groups = await page.locator('.statistic-number').evaluateAll((elements) =>
+        elements.map((el) => {
+          const node = el.firstChild!;
+          const rects = Array.from(node.textContent!).map((_, i) => {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const r = range.getBoundingClientRect();
+            return { top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+          });
+          return {
+            text: node.textContent,
+            rects,
+            box: el.getBoundingClientRect().toJSON(),
+            parent: el.parentElement!.getBoundingClientRect().toJSON(),
+          };
+        }),
+      );
+      expect(groups.map((g) => g.text)).toEqual(['800+', '200+', '8+']);
+      for (const group of groups) {
+        const digit = group.rects[0]!;
+        const suffix = group.rects.at(-1)!;
+        expect(Math.abs(digit.top - suffix.top)).toBeLessThan(1);
+        expect(Math.abs(digit.bottom - suffix.bottom)).toBeLessThan(1);
+        expect(suffix.left).toBeGreaterThan(digit.left);
+        expect(group.box.right).toBeLessThanOrEqual(group.parent.right + 1);
+        expect(group.box.left).toBeGreaterThanOrEqual(group.parent.left - 1);
+      }
+    }
+  });
+}

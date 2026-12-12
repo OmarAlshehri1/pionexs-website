@@ -75,11 +75,12 @@ test('direct fragment, disclosure resize, route return and enlarged text keep sc
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/#practice');
   await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', 'practice');
-  await page.locator('.practice-disclosure').last().locator('summary').click();
+  await page.locator('.practice-option label').last().click();
   await page.locator('#contact .chapter-copy').scrollIntoViewIfNeeded();
   await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', 'contact');
   await page.locator('.desktop-global-navigation a[href="/about/"]').click();
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('.brand-presentation')).toHaveAttribute('data-scene-profile', 'about');
+  await expect(page.locator('canvas')).toHaveCount(1);
   await page.goBack();
   await expect(page.locator('canvas')).toHaveCount(1);
   await page.setViewportSize({ width: 390, height: 844 });

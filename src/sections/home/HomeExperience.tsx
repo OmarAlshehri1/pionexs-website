@@ -1,4 +1,3 @@
-import { SceneMotionControl } from '@/features/brand-3d/SceneMotionControl';
 import type { SceneReview } from '@/features/brand-3d/art-direction';
 import { HomeMotion } from '@/motion/HomeMotion';
 import type { ChoreographyConcept } from '@/motion/system';
@@ -12,6 +11,7 @@ import { ContactClosing } from '@/sections/home/ContactClosing';
 import { BrandPresentation } from '@/features/brand-presentation/BrandPresentation';
 import { SculptureJourney } from '@/features/brand-3d/SculptureJourney';
 import '@/styles/journey.css';
+import '@/styles/refinement.css';
 import { HeroOpening } from '@/sections/home/HeroOpening';
 
 export function HomeExperience({
@@ -24,7 +24,7 @@ export function HomeExperience({
   return (
     <div className="home-opening home-journey">
       <HomeMotion {...(concept ? { concept } : {})} />
-      <GlobalHeader actions={<SceneMotionControl />} />
+      <GlobalHeader />
       <div className="journey-layer">
         <BrandPresentation {...(review ? { review } : {})} />
       </div>
