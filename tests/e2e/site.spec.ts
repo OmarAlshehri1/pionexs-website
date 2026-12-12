@@ -75,6 +75,20 @@ for (const id of pages) {
           await page.evaluate(() => document.documentElement.scrollWidth),
           `${id} ${width}px ${scale * 100}%`,
         ).toBeLessThanOrEqual(width + 1);
+        if (id === 'home') {
+          const lines = await page
+            .locator('.statistic dd bdi')
+            .evaluateAll((elements) =>
+              elements.map(
+                (el) =>
+                  new Set(Array.from(el.getClientRects()).map((rect) => Math.round(rect.top))).size,
+              ),
+            );
+          expect(
+            lines.every((count) => count === 1),
+            `unbroken statistics ${width}px ${scale * 100}%`,
+          ).toBe(true);
+        }
       }
     }
   });

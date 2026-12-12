@@ -85,34 +85,30 @@ test('unsupported or failing native animation retains all essential text and wor
   expect(errors).toEqual([]);
 });
 
-test('process stage chambers progress sequentially and reveal effects do not replay on reverse scrolling', async ({
+test('all four process stages form a readable desktop overview and remain complete on mobile', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/#process');
-  await expect(page.locator('#process')).toHaveAttribute('data-entered', 'true');
-  await page.waitForTimeout(1200);
-  const stages = page.locator('.process-stages li');
-  for (let i = 0; i < 4; i++) {
-    await stages.nth(i).evaluate((el) =>
-      scrollTo({
-        top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.4,
-        behavior: 'instant',
-      }),
-    );
-    await expect(stages.nth(i)).toHaveAttribute('data-stage-active', 'true');
-    await expect(page.locator('.process-stages [data-stage-active]')).toHaveCount(1);
+  const list = page.locator('.process-stages');
+  await list.evaluate((el) =>
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY - 240, behavior: 'instant' }),
+  );
+  await expect(page.locator('.process-stages li')).toHaveCount(4);
+  for (const step of await page.locator('.process-stages li').all())
+    await expect(step).toBeInViewport({ ratio: 1 });
+  const size = await page
+    .locator('.process-number')
+    .first()
+    .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(size).toBeLessThanOrEqual(56);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(list).toHaveCSS('grid-template-columns', /^[0-9.]+px$/);
+  for (const step of await page.locator('.process-stages li').all()) {
+    await step.scrollIntoViewIfNeeded();
+    await expect(step.locator('h3')).toBeVisible();
+    await expect(step.locator('p')).toBeVisible();
   }
-  await page.locator('#about').scrollIntoViewIfNeeded();
-  await expect(page.locator('#about')).toHaveAttribute('data-entered', 'true');
-  await page.waitForTimeout(1300);
-  await page.locator('#process').scrollIntoViewIfNeeded();
-  await page.locator('#about').scrollIntoViewIfNeeded();
-  expect(
-    await page
-      .locator('#about [data-motion-item]')
-      .evaluateAll((els) => els.flatMap((el) => el.getAnimations()).length),
-  ).toBe(0);
 });
 
 test('mobile uses shorter effects, secure credit and native touch without moving row geometry', async ({

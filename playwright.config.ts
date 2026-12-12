@@ -16,6 +16,7 @@ export default defineConfig({
         'motion.spec.ts',
         'site.spec.ts',
         'journey.spec.ts',
+        'autonomous.spec.ts',
       ],
   fullyParallel: true,
   outputDir: development ? 'test-results/development' : 'test-results/production',

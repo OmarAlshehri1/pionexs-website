@@ -1,5 +1,7 @@
 import { chromium } from '@playwright/test';
 import { writeFile, mkdir } from 'node:fs/promises';
+const phase = process.env.MEASURE_PHASE ?? 'phase07b';
+if (!/^phase[0-9]{2}[bc]?$/.test(phase)) throw Error('Invalid evidence phase');
 const b = await chromium.launch({ channel: 'chrome' });
 const results = [];
 for (const [width, height] of [
@@ -53,8 +55,8 @@ for (const [width, height] of [
   await p.close();
 }
 await b.close();
-await mkdir('artifacts/phase07b', { recursive: true });
-await writeFile('artifacts/phase07b/collisions.json', JSON.stringify(results, null, 2));
+await mkdir(`artifacts/${phase}`, { recursive: true });
+await writeFile(`artifacts/${phase}/collisions.json`, JSON.stringify(results, null, 2));
 console.log(
   results.map((r) => ({
     width: r.width,

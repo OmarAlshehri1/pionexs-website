@@ -89,6 +89,16 @@ test('open mobile menu is accessible and does not cover the hero or trap documen
   const panel = (await page.locator('.mobile-menu-panel').boundingBox())!;
   const hero = (await page.locator('.hero-opening').boundingBox())!;
   expect(panel.y + panel.height).toBeLessThanOrEqual(hero.y);
+  // Opening the native menu changes header height and must remeasure the scene anchors.
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const a = document.querySelector('.journey-layer')!.getBoundingClientRect();
+        const t = document.querySelector('.hero-title-group')!.getBoundingClientRect();
+        return a.right > t.left && a.left < t.right && a.bottom > t.top && a.top < t.bottom;
+      }),
+    )
+    .toBe(false);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
   const result = await new AxeBuilder({ page })
