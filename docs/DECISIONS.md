@@ -162,3 +162,9 @@ Use one escaped, nonce-authorized graph per route with Organization, WebSite, We
 **Phase 08 final semantics/evidence:** Lighthouse's broader heading-order rule found Services H1→H3 despite WCAG-filtered axe checks. Use H2 for Services and H3 below Home's existing H2; retain identical class-based visual styling. Update only the intentionally changed Services heading expectation, preserving content/scene assertions, and add six-route visible heading-sequence coverage. Final browser rerun passes 330 checks. Preserve repeated baseline/final, separate cold-driver and rejected-precompile evidence; final mobile medians 96–98 versus baseline 98–99 are not marketed as a speedup. Keep preview SEO 66 and separate local fixture SEO 100, with every actual release authorization false.
 
 **Phase 08 delivery boundary:** local engineering and curated evidence are complete; no 07D visual or 08 technical owner acceptance inferred. Record WordPress enquiry-form replacement acceptance as a release decision. Prepare hosting/backup/rollback/English/measurement steps without executing them. Preserve all 44 genuine commits and stop before Phase 09, push, deployment, indexing or external modifications.
+
+## Phase 09A — accepted baseline and hosted verification
+
+Owner explicitly visually approves 07D and accepts 08 for staging. Audited non-force GitHub push and a protected connected Vercel preview are authorized; all business/content/production/09B gates remain. Preserve existing PUBLIC repository visibility and all 44 commits.
+
+Actual first hosted CI exposes unavailable WebGL2 in Linux headless Firefox, preventing the pending-context test from exercising preparation. Keep the meaningful assertions; run Linux CI browsers with Xvfb and software Mesa rendering. Treat software rendering as lifecycle verification, not physical GPU performance. Vercel expired credentials require owner device sign-in; do not bypass authentication or invent a successful deployment.

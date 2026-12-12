@@ -37,7 +37,14 @@ export default defineConfig({
       },
     ],
   ],
-  use: { baseURL, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+  use: {
+    baseURL,
+    // Linux headless Firefox cannot create WebGL2 on the hosted runner.
+    // CI uses a real Xvfb display and Mesa software rendering for lifecycle checks.
+    headless: !(process.env.CI && process.platform === 'linux'),
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+  },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },

@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phases 01–06 accepted; continuous sculpture direction accepted; Phase 07D and owner-authorized Phase 08 implemented locally. Visual/technical acceptance remains pending. Stop before Phase 09.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phase 07D is owner-approved visually; Phase 08 is accepted as the local engineering baseline for hosted staging. Phase 09A GitHub/CI/protected Vercel preview is authorized. Stop before Phase 09B and production migration.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 
@@ -122,3 +122,7 @@ Authorized by the owner after rejecting Phase 07C. All six Arabic pages receive 
 ## Phase 08 execution authorization — 12 December 2026
 
 Owner explicitly authorizes Phase 08 automatically after completed 07D, without granting final visual approval. Perform local repository/SEO/security/performance/3D/accessibility/QA audits, justified corrections, repeated Lighthouse, migration/deployment/rollback preparation and a curated engineering package. This supersedes the prior wait-before-08 gate. Preserve all 41 commits and the 07D direction. No Phase 09, push, deployment, WordPress/DNS changes, public indexing, English publication, analytics, purchases or external profile changes. Business/legal/credential/device blockers are recorded while independent authorized work continues.
+
+## Phase 09A execution authorization — 12 December 2026
+
+Owner visually approves 07D and accepts 08 for staging validation. Authorizes audited non-force push of all 44 preserved commits to the existing OmarAlshehri1/pionexs-website repository, actual hosted CI and a connected protected Vercel preview using the authorized account. Verify real hosted behavior and prepare exact remaining migration/backup/rollback and business decisions. No creative redesign or unnecessary architecture changes. Do not connect pionexs.com, change DNS, modify/delete WordPress, enable indexing, publish English, activate tracking, buy services or begin 09B. Existing business/content/rights/manual-device gates are not approved by this authorization.

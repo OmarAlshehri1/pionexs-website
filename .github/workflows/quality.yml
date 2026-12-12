@@ -37,6 +37,8 @@ jobs:
       - run: npm run build
 
   browsers:
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -55,8 +57,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
-      - run: npm run test:e2e -- --project=${{ matrix.browser }}
-      - run: npm run test:e2e:dev -- --project=${{ matrix.browser }}
+      - run: xvfb-run --auto-servernum npm run test:e2e -- --project=${{ matrix.browser }}
+      - run: xvfb-run --auto-servernum npm run test:e2e:dev -- --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
