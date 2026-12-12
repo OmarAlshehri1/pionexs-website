@@ -6,8 +6,9 @@ export function PracticeIndex({
   namespace = 'home',
 }: {
   destination?: string;
-  namespace?: string;
+  namespace?: 'home' | 'services';
 }) {
+  const Heading = namespace === 'services' ? 'h2' : 'h3';
   return (
     <fieldset className="practice-index">
       <legend className="visually-hidden">مجالات الممارسة</legend>
@@ -42,7 +43,9 @@ export function PracticeIndex({
             <span className="practice-position" aria-hidden="true">
               {String(index + 1).padStart(2, '0')} / 06
             </span>
-            <h3 id={`practice-${namespace}-${area.id}-title`}>{area.title}</h3>
+            <Heading className="practice-panel-title" id={`practice-${namespace}-${area.id}-title`}>
+              {area.title}
+            </Heading>
             <p id={`practice-${namespace}-${area.id}-description`}>{area.description}</p>
             <a className="practice-entry" href={`${destination}#${area.id}`}>
               <span>المزيد</span>

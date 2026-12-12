@@ -1,6 +1,6 @@
 # Controlled development roadmap
 
-**Phases 01–06 accepted; continuous sculpture direction accepted; Phase 07D implemented locally; final visual approval pending. Stop for owner visual approval before Phase 08.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
+**Phases 01–06 accepted; continuous sculpture direction accepted; Phase 07D and owner-authorized Phase 08 implemented locally. Visual/technical acceptance remains pending. Stop before Phase 09.** Every next phase requires explicit owner approval; a roadmap entry does not authorize execution. Security, SEO, accessibility, responsive design, performance and factual-content integrity are acceptance concerns in every phase. Proposed scope below is reviewable, not automatically approved.
 
 ## Phase 01 — Discovery, Brand Analysis & Engineering Strategy
 

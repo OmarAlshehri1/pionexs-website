@@ -1,8 +1,14 @@
-# Project progress — Phase 07C complete for visual review
+# Project progress — Phase 08 complete for owner review
 
-Updated: **12 December 2026, Asia/Riyadh**. The owner accepts the continuous sculpture direction; Phase 07C refinement is implemented and locally validated. **Stop for explicit visual approval before Phase 08.** All 34 pre-refinement commits remain ancestors; four coherent local increments bring the total to **38**. No push, deployment, WordPress, DNS, indexing or English publication.
+Updated: **12 December 2026, Asia/Riyadh**. Phase 07D implementation and its visual archive are complete; owner visual acceptance remains pending. The owner explicitly authorized Phase 08 without that gate. Phase 08 local engineering, final verification and review evidence are complete. **Stop before Phase 09.** All 41 pre-08 commits remain ancestors; three coherent local Phase 08 increments bring the total to **44**. No push, deployment, WordPress/DNS change, indexing, tracking or English publication.
 
 ## Current delivery and evidence
+
+Local production preview: <http://127.0.0.1:3100/>. [Phase 08 engineering report](PHASE_08_REVIEW.md) contains the complete before/after Lighthouse tables, payload/profiling, audit findings and remaining limitations. Review archive: `artifacts/phase08/pionexs-phase08-engineering-review.zip`; offline evidence index: `artifacts/phase08/review/index.html`. Phase 07D's original package and all historical evidence remain preserved.
+
+Final strict checks, production build, **40 unit/component tests, 330 production browser checks and six development checks** pass. Dependency audit reports zero known findings. No hosted CI, physical-device, manual screen-reader, full WCAG/security certification or field CWV/INP claim. Source copy, original geometry/material, asset/font hashes and exact application lockfile are preserved. Owner visual/technical, business/contact/legal/rights/media and hosting/release approvals remain open.
+
+## Historical Phase 07C delivery snapshot
 
 Balanced Porcelain/Limestone/deep-forest surfaces, controlled role typography, invisible sculpture reservations, content-driven heights, a complete four-stage process overview, grouped values/figures and a refined native practice explorer. One original champagne sculpture combines independent scroll/pointer/slow autonomous layers and dynamic studio lights. The header pause, hidden/offscreen/reduced paths and safe native/enlarged/no-JS header behavior are tested. All six source-backed Arabic pages, contact/credit and publication/security guards remain.
 
@@ -314,3 +320,11 @@ Audit confirms six live content pages and legacy sitemap aliases, published cont
 After rejecting explicit shader precompilation for measured mobile TBT regressions, retained original demand-draw behavior, an event-loop opportunity between preparation stages and GPU resource/timing counters. Added Arabic segment/global recovery using installed Next `retry`, strict base/opener/optimizer/cache controls, and CI runtime/development-browser checks. Removed genuinely unreferenced foundation/rail modules and helper-only assertions; preserved source/navigation tests and history.
 
 Actual forced-colors inspection exposed invisible masked header identity/menu lines. Narrow system-ink styling fixes those controls without a normal palette/layout change; Chromium/Firefox exercise the mode, WebKit records its unsupported capability and verifies normal contrast/native keyboard fallback. Final frozen build: strict checks, 40 unit/component, 330 production browser, six development checks and reviewed hashes pass. Repeated final measurements/evidence packaging remain in progress; no hosted CI, deployment or owner approval claimed.
+
+## Phase 08 final integrated review
+
+Final Lighthouse evidence contains 36 baseline and 36 final desktop/mobile reports, plus six isolated release-contract SEO reports. Final performance medians are Home mobile 96, all other mobile 98, desktop 100; automated accessibility/best practices 100. Preview SEO stays 66 and isolated publication SEO 100. Mobile baseline 98–99 and first-cold Home 73 remain visible; no blanket speedup claim. The shared Services selector H1→H3 issue found by Lighthouse is corrected to H2, preserving Home H3 under H2 and normal styling. All six heading sequences are regression checked; full production suite rerun: 330 passed.
+
+All six routes have normal captures at nine approved widths; actual inspection rechecks Services, statistics, focus/menu/footer and SVG fallbacks after the semantic correction. Native 200%/400% zoom: all twelve route/factor combinations retain zero horizontal overflow. Curated review includes 31 selected original screenshots, full repeated Lighthouse evidence, sanitized validation, measured raw records, URL/media CSVs and deployment/rollback/approval/portfolio documentation. Hashes and archive CRC/link checks accompany the review. Local CI configuration is validated; hosted execution/hosting rollback remain unperformed.
+
+Phase 08 increments: `0990211` publication/schema contracts; `0d3c5f8` recovery/security/graphics/high contrast; final heading/accessibility/evidence/documentation increment. Total 44 genuine commits, preserving all 41 pre-08 ancestors. Stop before Phase 09; owner visual/technical, content/business/contact/legal/rights/media and actual hosting/release decisions remain pending.

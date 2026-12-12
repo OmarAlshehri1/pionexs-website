@@ -6,7 +6,9 @@ import { join } from 'node:path';
 // https://developer.chrome.com/docs/extensions/reference/api/tabs#method-setZoom
 const temp = await mkdtemp(join(tmpdir(), 'pionexs-zoom-'));
 const extension = join(temp, 'extension');
-const output = 'artifacts/phase07d/zoom';
+const phase = process.env.MEASURE_PHASE ?? 'phase07d';
+if (!['phase07d', 'phase08'].includes(phase)) throw Error('Invalid measure phase');
+const output = `artifacts/${phase}/zoom`;
 await mkdir(extension);
 await mkdir(output, { recursive: true });
 await writeFile(

@@ -1,30 +1,50 @@
 # Pionexs — PIONEERS law & healthcare
 
-Complete Arabic-first local website for **رواد القانون والصحة**. **Phase 07D is implemented and locally validated; awaiting owner visual approval before Phase 08.** Six verified routes share global navigation and the approved footer. The homepage uses one continuous original-brand sculpture, balanced light/dark editorial sections, a connected process, native practice selector and subtle studio motion. All six pages have distinct sculpture profiles; motion preferences live in the compact footer. English stays an offline approval draft; deployment and indexing remain disabled.
+Arabic-first Next.js website for **رواد القانون والصحة** in Taif. Phase 07D and its visual package are complete; owner visual approval is pending. Phase 08 local engineering and its evidence package are complete; owner technical acceptance is pending. **Stop before Phase 09.** No push, deployment, WordPress/DNS change, public indexing, English publication or tracking activation is authorized.
 
-## Run locally
+## Local setup
 
-Use **Node 24.24.0 LTS / npm 11.21.3**. `.node-version`, `.nvmrc`, package engines and `.npmrc` define the runtime. The existing system Node 25 was left untouched. This workstation has a checksum-verified official Node runtime under ignored `.tools/node`; `scripts/npm.sh` uses it when available, otherwise it checks the selected Node 24 runtime. On another machine, select the pinned version using your preferred version manager first.
+Pinned **Node 24.24.0 / npm 11.21.3**. `scripts/npm.sh` selects the ignored project-local runtime when available, otherwise validates the selected runtime. It never replaces the system runtime. The exact application lockfile is preserved.
 
 ```sh
 ./scripts/npm.sh ci
 ./scripts/npm.sh run dev
 ```
 
-- Development opening: <http://127.0.0.1:3000/>
-- Built production-mode review: <http://127.0.0.1:3100/> (while the review server runs).
-- Local typography specimen: <http://127.0.0.1:3000/dev/typography/> — development only, 404 in every production build.
-- Sculpture comparisons: <http://127.0.0.1:3000/dev/sculpture/?pass=materials> — development only, production 404.
-- Optional settings: copy `.env.example` to `.env.local`. No secrets are needed. `SITE_ENV` and `APP_ORIGIN` are validated; all current routes remain noindex even with production settings.
-
-To inspect the actual production build locally on port 3100:
+Development: <http://127.0.0.1:3000/>. Production-mode local review: <http://127.0.0.1:3100/> while its server runs.
 
 ```sh
 ./scripts/npm.sh run build
 ./scripts/npm.sh exec -- next start --hostname 127.0.0.1 --port 3100
 ```
 
-## Quality checks
+Optional local configuration is documented in `.env.example`; no secrets are required. `SITE_ENV` and `APP_ORIGIN` are validated. Production settings are rejected on a Vercel preview/development deployment. Code authorization plus individual route/content/publication/indexability gates remain false; an environment variable cannot enable indexing. Dev specimens return 404 in every production build.
+
+## Application architecture
+
+Server components own the header, complete source content, native controls, footer, metadata and escaped nonce-authorized JSON-LD. Ten small authored client modules handle menu/focus, recovery, shared scroll/motion preference and optional graphics. The shared Three/Fiber renderer is deferred on all six pages, with distinct Home/About/Services/Contact/legal profiles, one active context lease, adaptive quality, independent input/ambient state, pause and hidden/offscreen suspension. Original SVG and all essential text/navigation remain available without JavaScript/WebGL and under reduced motion/save-data/low-capacity hints. No authentication, database, new enquiry form, external embed or analytics SDK.
+
+```text
+src/app/                 six Arabic routes, metadata endpoints, recovery and dev specimens
+src/config/              canonical origin, route/locale/publication/environment contracts
+src/content/             source-backed Arabic and protected, unimported English drafts
+src/components/          semantic shell, native navigation, recovery and structured data
+src/sections/            distinct server-first Home and standalone page compositions
+src/features/            SVG presentation and shared deferred route-specific graphics
+src/motion/              native effects and shared event-driven scroll measurements
+src/lib/                 safe URLs, CSP/security headers and SEO serialization
+src/styles/              central tokens, responsive compositions and licensed local fonts
+public/brand/            reviewed original-outline/raster derivatives and provenance
+licenses/                explicit OFL/MIT notices and source/derivative records
+scripts/                 local runtime, validation, profiling and evidence utilities
+.github/workflows/       pinned least-privilege quality/browser checks; no deployment
+```
+
+Exact retained Arabic paths: `/`, `/about/`, `/services/`, `/contact/`, `/1الشروط-والأحكام/`, `/1سياسة-الخصوصية/`. The leading legal-slug `1` is intentional. Unknown and English routes are genuine 404s; sitemap compatibility aliases redirect in one hop. Preview robots disallows crawling, sitemap is empty, metadata/response noindex stays enforced, and no unavailable hreflang/canonical is advertised.
+
+Official palette: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed self-hosted Tajawal/Manrope derivatives are interim typography; Shamel web rights remain pending. Original assets/fonts/photography/reference captures and private documents are not imported into Git. Verified source wording, all six practices/30 subservices, figures, biographies and policies are preserved with their approval gates.
+
+## Validation
 
 ```sh
 ./scripts/npm.sh run check
@@ -35,77 +55,40 @@ To inspect the actual production build locally on port 3100:
 ./scripts/npm.sh run audit:dependencies
 ```
 
-`check` runs TypeScript, ESLint, formatting, unit/component tests and reviewed brand/font hash/SVG checks. Production E2E uses port 3100 and a built application; development E2E uses port 3000. Playwright starts the relevant server if needed. HTML reports/traces and generated review captures are ignored. Do not interpret an existing workflow file as a successful GitHub Actions run.
+`check` runs strict types, lint, formatting, unit/component tests and brand/font hash/SVG safety checks. Production browser tests use **3100**, development **3000**. Final product verification: **40 unit/component, 330 production browser and six development checks** pass across Chromium/Firefox/WebKit. Audit reports zero known vulnerabilities for the unchanged application graph; this does not establish complete security. The current enforced CSP uses per-request nonces/dynamic no-store documents, with no unsafe script/style exception. Error recovery uses the installed Next stable `retry` API and never displays exception details.
 
-## Current structure
+Actual header/parser/SEO/indexing/route/lifecycle/failure checks are separate from screenshot inspection. Forced-colors header graphics were corrected; Chromium/Firefox exercise the mode, WebKit records its capability limit and checks native fallback. Physical phones, manual VoiceOver/NVDA, full WCAG conformance, field CWV/INP and hosted CI/deployment/rollback execution are not claimed.
 
-```text
-src/app/                 six Arabic routes, dynamic legal documents, dev specimens, branded 404, robots/sitemap
-src/components/          server header, native menu, brand images, skip link and legacy section utilities
-src/sections/home/       source-backed refined homepage and continuous sculpture composition
-src/sections/pages/      distinct about, six-practice services, contact and exact legal layouts
-src/features/            server SVG presentation, lazy Three/Fiber scene and adaptive rendering
-src/motion/              native effects, shared scroll scheduler and bounded scene choreography
-src/config/              environment, route/navigation and locale publication contracts
-src/content/             source-linked Arabic data, company contacts, unapproved English drafts
-src/lib/                 URL safety, security headers/CSP, metadata and JSON-LD utilities
-src/proxy.ts             fresh request nonces, noindex and uncached document responses
-src/styles/              official/semantic tokens, responsive CSS, local licensed fonts
-public/brand/            original-outline symbol, lossless expanded lockup, provenance
-licenses/fonts/          OFL notices and exact font source/derivative hashes
-scripts/                 local runtime wrapper, asset checks and browser capture helper
-tests/                  meaningful unit/component and three-browser E2E checks
-.github/workflows/       reproducible quality/browser CI; no deployment jobs
-```
+## Engineering and visual evidence
 
-The header, all essential page content and footer are server-rendered. Typed section identifiers retain semantic fragments; visible rails/mobile indices and their width reservations are removed. Internal Next links disable prefetch and preserve route/history/focus behavior. Only the homepage loads deferred Three/Fiber; no GSAP/Drei or new dependency was added. Reduced motion/save-data/low-memory/no-WebGL retain the SVG. Autonomous float/light and pointer/scroll layers are independent; a session pause, hidden/offscreen suspension and bounded demand-frame scheduling control persistent motion.
+[Phase 08 audit](docs/PHASE_08_AUDIT.md) · [Final engineering report](docs/PHASE_08_REVIEW.md) · [Offline evidence index](artifacts/phase08/review/index.html) · [Engineering ZIP](artifacts/phase08/pionexs-phase08-engineering-review.zip).
 
-## Design and evidence
+[Phase 07D report](docs/PHASE_07D_REVIEW.md) · [Visual defect register](docs/PHASE_07D_VISUAL_REGISTER.md) · [Visual index](artifacts/phase07d/review/index.html) · [Visual ZIP](artifacts/phase07d/pionexs-phase07d-visual-review.zip). Historical phase reports/evidence remain preserved; artifacts and private discovery stay ignored by Git.
 
-Current review: [Phase 07C](docs/PHASE_07C_REVIEW.md), with 177 screenshots, seven recordings, full palette/process/light/motion alternatives and actual software-rendering costs. Open `artifacts/phase07c/review/index.html` or share `artifacts/phase07c/pionexs-phase07c-visual-review.zip`. The earlier [Phase 07 review](docs/PHASE_07_REVIEW.md) for all six exact routes, page art direction, five rendered passes, actual payloads and validation limits. Open `artifacts/phase07/final/index.html` or share `artifacts/phase07/pionexs-phase07-visual-review.zip` (89 screenshots, two complete site tours and full offline bilingual review; 95 files). [151 paired translation rows](docs/BILINGUAL_REVIEW.md) remain drafts except the previously approved name/credit wording; legal prose requires specialist/owner approval. No public English route exists.
-
-Exact Arabic paths: `/`, `/about/`, `/services/`, `/contact/`, `/1الشروط-والأحكام/`, `/1سياسة-الخصوصية/`. All are implemented; unknown/English routes are real 404s. Publication-aware canonical/hreflang/sitemap architecture stays disabled for this noindex preview.
-
-Recreate current review evidence with the production preview on 3100 and development on 3000; outputs remain ignored. The before captures are preserved historical Phase 07B evidence.
+Regenerate captures with the production preview running:
 
 ```sh
-./scripts/npm.sh exec -- node scripts/explore-refinement.mjs
-./scripts/npm.sh exec -- node scripts/capture-refinement-evidence.mjs
-./scripts/npm.sh exec -- node scripts/capture-refinement-menus.mjs
-python3 scripts/package-refinement-evidence.py
+CAPTURE_PHASE=phase08 ./scripts/npm.sh exec -- node scripts/capture-quality-review.mjs
+CAPTURE_PHASE=phase08 ./scripts/npm.sh exec -- node scripts/capture-quality-details.mjs
+MEASURE_PHASE=phase08 ./scripts/npm.sh exec -- node scripts/check-native-zoom.mjs
 ```
 
-Run profiling separately from tests/captures:
+Lighthouse is an isolated local audit tool, not an application dependency. Use the pinned version in ignored `.tools/phase08-audit`; this does not change the app lockfile. Run performance jobs separately from browser/capture jobs; repeated samples and cold/driver variability remain visible in the report.
 
 ```sh
-MEASURE_PHASE=phase07c ./scripts/npm.sh exec -- node scripts/check-journey.mjs
-MEASURE_PHASE=phase07c ./scripts/npm.sh exec -- node scripts/measure-sculpture.mjs
-MEASURE_PHASE=phase07c ./scripts/npm.sh exec -- node scripts/measure-pages.mjs
-./scripts/npm.sh exec -- node scripts/profile-refinement.mjs
+./scripts/npm.sh install --prefix .tools/phase08-audit --no-save --ignore-scripts lighthouse@13.8.0
+AUDIT_STAGE=final ./scripts/npm.sh exec -- node scripts/audit-lighthouse.mjs
+MEASURE_PHASE=phase08 ./scripts/npm.sh exec -- node scripts/profile-quality.mjs
+MEASURE_PHASE=phase08 ./scripts/npm.sh exec -- node scripts/measure-pages.mjs
+./scripts/npm.sh exec -- node scripts/measure-interactions.mjs
+python3 scripts/summarize-engineering.py
+python3 scripts/package-engineering-evidence.py
 ```
 
-Earlier phase artifacts remain historical evidence. The full bilingual review is an offline local file; no English route or public draft asset is introduced.
+`CHROME_PATH` can explicitly select a supported installed Chrome. On this Mac the audit defaults to the same installed Chrome used for baseline; it does not modify that installation. The separate `serve-release-fixture.mjs` binds only to loopback **3201**, changes only publication directives/canonicals for SEO contract testing, and never enables indexing in the actual application. It is not a deployment or business-approval bypass. Complete Lighthouse reports, exact conditions, rejected candidates and limits are retained. With the fixture running in a separate terminal, use `AUDIT_STAGE=release-fixture AUDIT_RUNS=1` for its six SEO-only audits. The summary/package scripts require the retained baseline/final/public-audit/capture/validation artifacts and deliberately fail if evidence is missing; they are not standalone application build commands. Historical baseline measurements must remain associated with their original build, not regenerated against changed code.
 
-Official colors: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed interim **Tajawal** Arabic and **Manrope** English are self-hosted (SIL OFL 1.1); Shamel rights remain pending. The isolated symbol uses four original filled vector paths, not a traced replacement. The expanded lockup preserves the supplied raster proportions; a final expanded vector export remains a production-quality asset gate.
+## Production gates and documentation
 
-Sources: [existing website](https://pionexs.com/), authorized original identity assets, [creative reference](https://grlicalaw.com/). Statistics/services remain unchanged in local records and flagged for production confirmation. English drafts are not imported by routes/components or published.
+[Deployment/rollback runbook](docs/DEPLOYMENT_RUNBOOK.md) · [Owner approval register](docs/PRODUCTION_APPROVAL_REGISTER.md) · [Migration](docs/URL_MIGRATION.md) · [17-row URL mapping](docs/PHASE_08_MIGRATION.csv) · [23 media variants](docs/PHASE_08_MEDIA_MIGRATION.csv) · [Arabic search/local SEO research](docs/ARABIC_SEARCH_RESEARCH.md) · [SEO](docs/SEO_STRATEGY.md) · [Security](docs/SECURITY.md) · [Performance](docs/PERFORMANCE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Testing](docs/TESTING_STRATEGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Portfolio draft](docs/PORTFOLIO_CASE_STUDY.md) · [Progress](docs/PROGRESS.md) · [Decisions](docs/DECISIONS.md) · [Roadmap](docs/ROADMAP.md).
 
-Strict types, lint, formatting, **36 unit/component tests**, reviewed hashes, production build, **237 production browser checks (79 each Chromium/Firefox/WebKit)** and **six development checks** pass; dependency audit zero. Production CSP/noindex and guarded English publication remain. Actual per-page payload measurements and manual screen-reader/native-zoom/physical-device limits are in the report; automated axe success does not establish full conformance.
-
-See [progress](docs/PROGRESS.md) and the [production approval register](docs/PRODUCTION_APPROVAL_REGISTER.md). Generated evidence and browser reports remain ignored; private originals and reference captures are excluded from Git.
-
-## Documentation
-
-| Area                     | Documents                                                                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status and authorization | [Progress](docs/PROGRESS.md), [decisions](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md), [agent instructions](AGENTS.md)                               |
-| Scope and architecture   | [Brief](docs/PROJECT_BRIEF.md), [architecture](docs/ARCHITECTURE.md)                                                                                    |
-| Creative and identity    | [Reference/wireframe](docs/DESIGN_REFERENCE.md), [brand](docs/BRAND_GUIDELINES.md), [assets](docs/ASSET_INVENTORY.md), [typography](docs/TYPOGRAPHY.md) |
-| Content and search       | [Content](docs/CONTENT_INVENTORY.md), [English drafts](docs/ENGLISH_DRAFTS.md), [SEO](docs/SEO_STRATEGY.md), [migration](docs/URL_MIGRATION.md)         |
-| Quality                  | [Security](docs/SECURITY.md), [performance](docs/PERFORMANCE.md), [accessibility](docs/ACCESSIBILITY.md), [testing](docs/TESTING_STRATEGY.md)           |
-
-No push, deployment, DNS change or live WordPress modification is authorized or performed. Photography rights, official font/translation approval, contact/legal clarification, published-claim review and preservation of all live routes remain production gates.
-
-## Phase 07D review
-
-[Final report](docs/PHASE_07D_REVIEW.md) · [Visual defect register](docs/PHASE_07D_VISUAL_REGISTER.md) · [Curated offline index](artifacts/phase07d/review/index.html) · [Review ZIP](artifacts/phase07d/pionexs-phase07d-visual-review.zip). Artifacts are local and ignored by Git. Owner visual approval remains pending; Phase 08 is gated.
+Owner visual/technical acceptance, legal/business/contact/claims confirmation, font/media rights, full legacy preservation, translations and actual hosting/domain/HTTPS/rollback validation remain production gates. Source publication is not independent substantiation. No live-site or external account modification occurred in Phase 08.

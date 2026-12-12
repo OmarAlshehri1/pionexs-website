@@ -35,7 +35,7 @@ for (const [id, path] of [
   });
   await page.goto(`http://127.0.0.1:3100${path}`);
   await page.evaluate(() => document.fonts.ready);
-  if (process.env.MEASURE_PHASE === 'phase07d' || id === 'home')
+  if (await page.locator('.brand-presentation').count())
     await expect(page.locator('.brand-presentation')).toHaveAttribute('data-scene', 'ready', {
       timeout: 25000,
     });
@@ -82,6 +82,7 @@ for (const [id, path] of [
       bodies.filter((b) => b.type === 'image'),
       'decoded',
     ),
+    requestCount: bodies.length,
     runtime,
     resources: bodies,
   });

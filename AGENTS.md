@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Phase 07D complete; visual approval pending. Owner explicitly authorizes Phase 08 local production engineering without further confirmation. Stop before Phase 09.** Preserve all 41 pre-08 commits and subsequent genuine implementation history. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 07D and Phase 08 implemented and locally validated; owner visual/technical approval pending. Stop before Phase 09.** Preserve all 44 genuine commits, including the original ten and all 41 pre-08 commits. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Replace the superseded hero-only threshold with the authorized continuous homepage sculpture journey; preserve source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.

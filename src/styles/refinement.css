@@ -128,7 +128,7 @@
 .practice-index:has(input[value='5']:checked) [data-practice='5'] {
   display: block;
 }
-.practice-panel h3 {
+.practice-panel .practice-panel-title {
   font-size: var(--ui-subheading);
   line-height: 1.5;
   margin-bottom: 1rem;

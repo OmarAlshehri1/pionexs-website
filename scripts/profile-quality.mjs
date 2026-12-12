@@ -1,9 +1,11 @@
 import { chromium, expect } from '@playwright/test';
 import { readFile, writeFile } from 'node:fs/promises';
 const browser = await chromium.launch({ channel: 'chrome' });
+const phase = process.env.MEASURE_PHASE ?? 'phase07d';
+if (!['phase07d', 'phase08'].includes(phase)) throw Error('Invalid profile phase');
 const scope = process.env.PROFILE_ROUTES?.split(',');
 const prior = scope
-  ? JSON.parse(await readFile('artifacts/phase07d/route-profiles.json', 'utf8'))
+  ? JSON.parse(await readFile(`artifacts/${phase}/route-profiles.json`, 'utf8'))
   : null;
 const results = prior?.results.filter((row) => !scope.includes(row.id)) ?? [];
 for (const [width, height] of [
@@ -97,6 +99,14 @@ for (const [width, height] of [
         sceneImport: performance.getEntriesByName('brand-scene-import')[0]?.startTime,
         sceneReady: performance.getEntriesByName('brand-scene-ready')[0]?.startTime,
         geometry: performance.getEntriesByName('brand-geometry')[0]?.duration,
+        environment: performance.getEntriesByName('brand-environment')[0]?.duration,
+        jsHeap: performance.memory
+          ? {
+              used: performance.memory.usedJSHeapSize,
+              total: performance.memory.totalJSHeapSize,
+              limit: performance.memory.jsHeapSizeLimit,
+            }
+          : null,
         ...window.routeProfile,
       };
     });
@@ -124,7 +134,7 @@ for (const [width, height] of [
 }
 await browser.close();
 await writeFile(
-  'artifacts/phase07d/route-profiles.json',
+  `artifacts/${phase}/route-profiles.json`,
   JSON.stringify(
     {
       method:

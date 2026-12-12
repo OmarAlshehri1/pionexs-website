@@ -5,6 +5,14 @@ for (const id of Object.keys(routes) as RouteId[]) {
   test(`${id}: linked structured graph, sharing metadata and release guards`, async ({ page }) => {
     const response = await page.goto(routes[id].ar);
     expect(response?.status()).toBe(200);
+    const levels = await page
+      .locator('h1,h2,h3,h4,h5,h6')
+      .evaluateAll((headings) =>
+        headings.filter((h) => h.checkVisibility()).map((h) => Number(h.tagName.slice(1))),
+      );
+    expect(levels[0]).toBe(1);
+    for (let i = 1; i < levels.length; i++)
+      expect(levels[i]! - levels[i - 1]!).toBeLessThanOrEqual(1);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'ar_SA');
     const script = page.locator('script[type="application/ld+json"]');

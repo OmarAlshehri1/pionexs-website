@@ -1,6 +1,8 @@
 import { chromium, expect } from '@playwright/test';
 import { readFile, writeFile } from 'node:fs/promises';
-const dir = 'artifacts/phase07d/final';
+const phase = process.env.CAPTURE_PHASE ?? 'phase07d';
+if (!['phase07d', 'phase08'].includes(phase)) throw Error('Invalid capture phase');
+const dir = `artifacts/${phase}/final`;
 const manifest = JSON.parse(await readFile(`${dir}/manifest.json`, 'utf8'));
 const browser = await chromium.launch({ channel: 'chrome' });
 async function shot(page, name, label) {

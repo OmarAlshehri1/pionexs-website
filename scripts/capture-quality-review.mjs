@@ -1,6 +1,8 @@
 import { chromium, expect } from '@playwright/test';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-const directory = 'artifacts/phase07d/final';
+const phase = process.env.CAPTURE_PHASE ?? 'phase07d';
+if (!['phase07d', 'phase08'].includes(phase)) throw Error('Invalid capture phase');
+const directory = `artifacts/${phase}/final`;
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const routes = [

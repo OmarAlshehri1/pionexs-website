@@ -52,9 +52,9 @@ test('secondary route scenes release the previous context and Services reacts to
       const before = await page.locator('canvas').getAttribute('data-pose');
       await page.locator('.practice-option label').last().click();
       await expect(page.locator('canvas')).not.toHaveAttribute('data-pose', before!);
-      await expect(page.locator('.practice-panel:visible h3')).toHaveText(
-        'الوصايا والتركات والأحوال الشخصية',
-      );
+      await expect(
+        page.locator('.practice-panel:visible').getByRole('heading', { level: 2 }),
+      ).toHaveText('الوصايا والتركات والأحوال الشخصية');
     }
   }
 });
