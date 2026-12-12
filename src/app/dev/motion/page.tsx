@@ -8,5 +8,13 @@ export default async function MotionReview({
 }) {
   if (process.env.NODE_ENV !== 'development') notFound();
   const query = await searchParams;
-  return <HomeExperience concept={query.concept === 'recede' ? 'recede' : 'threshold'} />;
+  return (
+    <HomeExperience
+      concept={query.concept === 'recede' ? 'recede' : 'threshold'}
+      review={{
+        lighting: query.light === 'silk' ? 'silk' : 'studio',
+        idle: query.idle === 'drift' ? 'drift' : 'suspended',
+      }}
+    />
+  );
 }

@@ -2,6 +2,25 @@
   --brand-forest: #224d3d;
   --brand-sand: #e3c7a7;
   --brand-paper: #fff9f7;
+  --tone-deep: #142f27;
+  --tone-limestone: #f0eae1;
+  --tone-champagne: #c5a77f;
+
+  --ui-hero: clamp(4rem, 5.5vw, 6rem);
+  --ui-hero-mobile: clamp(2.5rem, 10.5vw, 4rem);
+  --ui-section: clamp(2.25rem, 3.8vw, 3.75rem);
+  --ui-subheading: clamp(1.5rem, 2vw, 2rem);
+  --ui-step: clamp(1.25rem, 1.55vw, 1.625rem);
+  --ui-body: clamp(1rem, 0.94rem + 0.3vw, 1.25rem);
+  --ui-statistic: clamp(3rem, 5vw, 5rem);
+  --ui-statistic-mobile: clamp(2.5rem, 12vw, 4rem);
+  --ui-process: clamp(2rem, 3vw, 3.5rem);
+  --ui-process-mobile: clamp(1.75rem, 7vw, 2.5rem);
+  --ui-contact: clamp(2rem, 3.6vw, 3.75rem);
+  --ui-contact-mobile: clamp(1.5rem, 7vw, 2.5rem);
+  --ui-navigation: clamp(1rem, 1.1vw, 1.125rem);
+  --ui-action: clamp(1rem, 1.05vw, 1.125rem);
+  --ui-label: clamp(0.8125rem, 0.8rem + 0.1vw, 0.9375rem);
 
   --surface: var(--brand-paper);
   --surface-inverse: var(--brand-forest);

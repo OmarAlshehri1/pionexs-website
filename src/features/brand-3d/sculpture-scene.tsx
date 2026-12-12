@@ -28,6 +28,8 @@ import type { WebGLRenderTarget } from 'three';
 import { extrudeSymbol, symbolShapes } from './geometry';
 import { subscribeScroll } from '@/motion/scroll';
 import { sculptureChoreography, type ChoreographyConcept } from '@/motion/system';
+import { autonomousPose, type IdleDirection } from './autonomous';
+import { motionPaused, subscribeMotionPreference } from './motion-preference';
 import { dampPose, introductoryPose } from './quality';
 import { materialDirections, sculpturePalette } from './art-direction';
 import type { SceneReview } from './art-direction';
@@ -58,6 +60,12 @@ type Controls = {
   front: boolean;
   active: boolean;
   concept: ChoreographyConcept;
+  journey: boolean;
+  paused: boolean;
+  elapsed: number;
+  fps: number;
+  low: boolean;
+  idle: IdleDirection;
 };
 
 function brushedTexture(ceramic: boolean, low: boolean) {
@@ -143,6 +151,10 @@ function Sculpture({
   controls: Controls;
   report: (data: {
     pose: string;
+    idlePose: string;
+    lightPose: string;
+    pointer: string;
+    scrollPose: string;
     frames: number;
     triangles: number;
     calls: number;
@@ -152,6 +164,9 @@ function Sculpture({
   lighting: string;
 }) {
   const group = useRef<Group>(null);
+  const keyLight = useRef<DirectionalLight>(null);
+  const fillLight = useRef<DirectionalLight>(null);
+  const rimLight = useRef<DirectionalLight>(null);
   const { invalidate, gl, setDpr } = useThree();
   const samples = useRef({ slow: 0, frames: 0, lowered: false });
   useFrame((_, delta) => {
@@ -159,20 +174,41 @@ function Sculpture({
     const base = introductoryPose(controls.x, controls.y, 0, controls.mobile);
     const choreography = sculptureChoreography(controls.scroll, controls.mobile, controls.concept);
     const travel = Math.sin(controls.scroll * Math.PI * 5);
-    const journey = gl.domElement.closest('.home-journey');
+    const journey = controls.journey;
+    const idle = journey
+      ? autonomousPose(controls.elapsed, controls.idle, controls.low)
+      : autonomousPose(0);
     const target = controls.front
       ? { x: 0, y: 0, z: 0, offsetY: 0, scale: 1 }
       : {
-          x: base.x + choreography.x,
-          y: base.y + choreography.y + (journey ? travel * 0.34 : 0),
+          x: base.x + choreography.x + idle.x,
+          y: base.y + choreography.y + (journey ? travel * 0.34 : 0) + idle.y,
           z:
             base.z +
             choreography.z +
-            (journey ? Math.sin(controls.scroll * Math.PI * 4) * 0.045 : 0),
-          offsetY: journey ? 0 : choreography.offsetY,
+            (journey ? Math.sin(controls.scroll * Math.PI * 4) * 0.045 : 0) +
+            idle.z,
+          offsetY: journey ? idle.offsetY : choreography.offsetY,
           scale: journey ? 1 - Math.sin(controls.scroll * Math.PI * 3) * 0.035 : choreography.scale,
         };
     const rotation = group.current.rotation;
+    group.current.position.x = dampPose(group.current.position.x, idle.offsetX, delta);
+    if (journey && ['studio', 'silk'].includes(lighting)) {
+      const phase = controls.elapsed * 0.45;
+      if (keyLight.current) {
+        keyLight.current.position.x = -3 + Math.sin(phase) * 0.6;
+        keyLight.current.intensity =
+          (lighting === 'silk' ? 1.35 : 1.85) + Math.sin(phase * 0.7) * 0.09;
+      }
+      if (fillLight.current)
+        fillLight.current.intensity =
+          (lighting === 'silk' ? 0.8 : 0.6) + Math.sin(phase * 0.8) * 0.035;
+      if (rimLight.current) {
+        rimLight.current.position.x = 2 + Math.sin(phase * 0.6) * 0.4;
+        rimLight.current.intensity =
+          (lighting === 'silk' ? 1.25 : 1.65) + Math.sin(phase * 0.55) * 0.06;
+      }
+    }
     rotation.x = dampPose(rotation.x, target.x, delta);
     rotation.y = dampPose(rotation.y, target.y, delta);
     rotation.z = dampPose(rotation.z, target.z, delta);
@@ -183,17 +219,23 @@ function Sculpture({
       Math.abs(rotation.y - target.y) +
       Math.abs(rotation.z - target.z) +
       Math.abs(group.current.position.y - target.offsetY) +
-      Math.abs(group.current.scale.x - target.scale);
-    if (error > 0.0003) invalidate();
+      Math.abs(group.current.scale.x - target.scale) +
+      Math.abs(group.current.position.x - idle.offsetX);
+    if (error > 0.0003 && (!journey || controls.paused)) invalidate();
     report({
       pose: `${rotation.x.toFixed(4)},${rotation.y.toFixed(4)}`,
+      idlePose: `${idle.offsetX.toFixed(4)},${idle.offsetY.toFixed(4)},${idle.y.toFixed(4)}`,
+      lightPose: `${keyLight.current?.position.x.toFixed(4)},${keyLight.current?.intensity.toFixed(4)}`,
+      pointer: `${controls.x.toFixed(3)},${controls.y.toFixed(3)}`,
+      scrollPose: controls.scroll.toFixed(5),
       frames: ++samples.current.frames,
       triangles: gl.info.render.triangles,
       calls: gl.info.render.calls,
       lowered: samples.current.lowered,
     });
     // Downgrade once after sustained slow moving frames, never upgrade/restart an idle loop.
-    if (delta > 0.032 && delta < 0.15) samples.current.slow++;
+    if (delta > (controls.journey && !controls.paused ? 1.8 / controls.fps : 0.045) && delta < 0.25)
+      samples.current.slow++;
     if (samples.current.slow > 18 && !samples.current.lowered) {
       samples.current.lowered = true;
       setDpr(1);
@@ -203,16 +245,19 @@ function Sculpture({
     <>
       <hemisphereLight args={[sculpturePalette.paper, sculpturePalette.forest, 0.65]} />
       <directionalLight
+        ref={keyLight}
         position={lighting === 'raking' ? [-5, 1, 2] : [-3, 5, 5]}
         color={sculpturePalette.paper}
         intensity={lighting === 'soft' ? 1.1 : 2.1}
       />
       <directionalLight
+        ref={fillLight}
         position={[4, 0, 3]}
         color={sculpturePalette.sand}
         intensity={lighting === 'soft' ? 1.2 : 0.5}
       />
       <directionalLight
+        ref={rimLight}
         position={[2, 4, -3]}
         color={sculpturePalette.paper}
         intensity={lighting === 'raking' ? 3 : 1.6}
@@ -264,13 +309,41 @@ export async function mountSculpture(
     mobile: false,
     front: review.front ?? false,
     active: true,
+    journey: !!stage.closest('.home-journey'),
+    paused: motionPaused(),
+    elapsed: 0,
+    fps: quality.low ? 18 : 24,
+    low: quality.low,
+    idle: review.idle ?? 'suspended',
     concept:
       stage.closest<HTMLElement>('[data-choreography]')?.dataset.choreography === 'recede'
         ? 'recede'
         : 'threshold',
   };
+  let ambientTimer: ReturnType<typeof setTimeout> | undefined;
+  let ambientStamp = performance.now();
+  const scheduleAmbient = () => {
+    if (ambientTimer) clearTimeout(ambientTimer);
+    ambientTimer = undefined;
+    if (!controls.journey || controls.paused || !controls.active || controls.front) return;
+    ambientStamp = performance.now();
+    ambientTimer = setTimeout(() => {
+      const now = performance.now();
+      controls.elapsed += Math.min(0.12, (now - ambientStamp) / 1000);
+      store?.getState().invalidate();
+      canvas.dataset.cadence = String(controls.fps);
+      scheduleAmbient();
+    }, 1000 / controls.fps);
+  };
+  const preference = () => {
+    controls.paused = motionPaused();
+    scheduleAmbient();
+    if (controls.active) store?.getState().invalidate();
+  };
+  const unsubscribePreference = subscribeMotionPreference(preference);
   const active = () => {
     controls.active = visible && !document.hidden && !closed;
+    scheduleAmbient();
     if (store) {
       store.getState().setFrameloop(controls.active ? 'demand' : 'never');
       if (controls.active) {
@@ -298,7 +371,7 @@ export async function mountSculpture(
     if (controls.active) store?.getState().invalidate();
   };
   const pointer = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse' || controls.mobile) return;
+    if (!controls.active || event.pointerType !== 'mouse' || controls.mobile) return;
     const rect = stage.getBoundingClientRect();
     if (
       event.clientX < rect.left ||
@@ -314,6 +387,7 @@ export async function mountSculpture(
     wake();
   };
   const leave = () => {
+    if (controls.x === 0 && controls.y === 0) return;
     controls.x = controls.y = 0;
     wake();
   };
@@ -329,10 +403,6 @@ export async function mountSculpture(
     controls.scroll = stage.closest('.home-journey')
       ? Number(stage.dataset.journeyProgress ?? 0)
       : Math.max(0, Math.min(1, (scrollY - heroTop) / (heroHeight * 0.8)));
-    if (stage.closest('.home-journey')) {
-      controls.x = Math.sin(controls.scroll * Math.PI * 6) * 2;
-      controls.y = Math.sin(controls.scroll * Math.PI * 4);
-    }
     wake();
   };
   let unsubscribeScroll = () => {};
@@ -373,6 +443,8 @@ export async function mountSculpture(
     if (closed) return;
     closed = true;
     abort.abort();
+    if (ambientTimer) clearTimeout(ambientTimer);
+    unsubscribePreference();
     cancelAnimationFrame(readyFrame);
     resize.disconnect();
     visibility.disconnect();
@@ -461,13 +533,18 @@ export async function mountSculpture(
           controls={controls}
           report={(data) => {
             canvas.dataset.pose = data.pose;
+            canvas.dataset.idlePose = data.idlePose;
+            canvas.dataset.lightPose = data.lightPose;
+            canvas.dataset.pointer = data.pointer;
+            canvas.dataset.scrollPose = data.scrollPose;
             canvas.dataset.frames = String(data.frames);
             canvas.dataset.triangles = String(data.triangles);
             canvas.dataset.calls = String(data.calls);
+            if (data.lowered) controls.fps = controls.low ? 12 : 18;
             if (data.lowered) canvas.dataset.quality = 'adaptive-low';
           }}
           ready={ready}
-          lighting={review.lighting ?? 'gallery'}
+          lighting={review.lighting ?? (controls.journey ? 'studio' : 'gallery')}
         />
       </SceneBoundary>,
     );

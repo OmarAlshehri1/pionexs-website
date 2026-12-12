@@ -29,6 +29,9 @@ export function PracticeAreas() {
                   </span>
                 </summary>
                 <div className="practice-description">
+                  <span className="practice-position" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')} / 06
+                  </span>
                   <p id={`practice-${area.id}-description`}>{area.description}</p>
                   <a
                     className="practice-entry"

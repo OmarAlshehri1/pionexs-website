@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Phase 07B creative redesign explicitly authorized; Phase 08 remains gated.** Preserve all 30 pre-redesign commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
+Current status: **Phase 07C UI/UX and sculpture refinement explicitly authorized; continuous journey direction approved; Phase 08 remains gated.** Preserve all 34 pre-refinement commits. Preserve the original ten commits and subsequent genuine implementation history. Read relevant project documents before changes; future phases remain gated.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Replace the superseded hero-only threshold with the authorized continuous homepage sculpture journey; preserve source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.
@@ -38,6 +38,6 @@ Prohibit generic AI layouts, repetitive rounded card grids, excessive glass, ran
 - Use the pinned Node 24.24.0/npm 11.21.3 environment; the ignored project-local runtime is selected by `scripts/npm.sh` when available. Never replace the system runtime or alter other projects. Use `npm ci` and preserve exact lockfile integrity.
 - Read installed Next documentation for changed APIs. Keep automatic framework agent-file generation/upgrades disabled so project instructions and dependency decisions remain controlled. Generated next-env.d.ts is ignored.
 - Keep the root opening preview noindex and the developer specimen unavailable in production builds. Never publish English draft imports, unimplemented sitemap URLs or invented company schema. Production readiness requires all legacy routes/media, not merely this preview.
-- Keep all authored components server-first. Do not install GSAP/Three/Fiber/Drei until the approved phase requires them. Future motion/WebGL must preserve current CSP, fallback, responsive and accessibility guarantees or document/test an intentional reviewed policy change.
+- Keep all authored components server-first. Do not install GSAP/Three/Fiber/Drei until the approved phase requires them. Phase 07C authorizes subtle autonomous motion and dynamic studio lighting within the single scene, with a user pause control, reduced-motion/hidden/offscreen suspension and measured adaptive frame scheduling. Preserve current CSP, fallback, responsive and accessibility guarantees.
 - Use centralized tokens and explicitly licensed Tajawal/Manrope derivatives. Only the three named OFL font exceptions are allowed; original Shamel/source identity files and unconfirmed photos remain excluded. Brand/font changes require provenance/hash and visual review.
 - Validate actual changes with `check`, production build and relevant Playwright mode. Production browser tests use port 3100; development mode uses 3000. Mac WebKit link traversal tests use Option+Tab. Never confuse browser automation evaluation with a parser-injection security test.

@@ -1,6 +1,7 @@
 export type MaterialDirection = 'champagne' | 'satin' | 'ceramic';
-export type LightingDirection = 'gallery' | 'soft' | 'raking';
+export type LightingDirection = 'gallery' | 'soft' | 'raking' | 'studio' | 'silk';
 export type SceneReview = {
+  idle?: 'suspended' | 'drift';
   silhouette?: boolean;
   material?: MaterialDirection;
   lighting?: LightingDirection;

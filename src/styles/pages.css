@@ -381,3 +381,66 @@
 .secondary-page .about-values li:nth-child(3) {
   padding-inline-start: 2rem;
 }
+
+/* Phase 07C: shared controlled type and content-driven page openings. */
+.secondary-page {
+  --page-space: clamp(3rem, 5vw, 5rem);
+}
+.secondary-page .page-opening {
+  min-height: 0;
+  padding-block: 3.5rem;
+}
+.secondary-page .page-opening h1 {
+  font-size: var(--ui-section);
+}
+.secondary-page .page-opening > p {
+  font-size: var(--ui-body);
+}
+.secondary-page .page-section h2 {
+  font-size: var(--ui-section);
+}
+.secondary-page .page-opening::after {
+  display: none;
+}
+.secondary-page .about-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.secondary-page .about-values li {
+  font-size: var(--ui-subheading);
+  padding: 0;
+  border: 0;
+}
+.secondary-page .about-values li:nth-child(n) {
+  padding: 0;
+}
+.secondary-page .chapter-index {
+  font-size: var(--ui-process);
+}
+.secondary-page .founder-profile h3 {
+  font-size: var(--ui-subheading);
+}
+.secondary-page .directory-phone {
+  font-size: var(--ui-contact);
+}
+.secondary-page .directory-email {
+  font-size: var(--ui-subheading);
+}
+.secondary-page .page-prose,
+.secondary-page .founder-profile > p,
+.secondary-page .service-items li {
+  font-size: var(--ui-body);
+}
+.home-opening .global-links a {
+  font-size: var(--ui-navigation);
+}
+@media (max-width: 767px) {
+  .secondary-page .profile-composition {
+    gap: 2rem;
+  }
+}
+
+.secondary-page .profile-index {
+  font-size: var(--ui-process);
+}

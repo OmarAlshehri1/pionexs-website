@@ -4,7 +4,6 @@ import { BrandSymbol } from '@/components/brand/BrandSymbol';
 export function SculptureSlot({ chapter }: { chapter: string }) {
   return (
     <div className="sculpture-slot" data-sculpture-slot={chapter} aria-hidden="true">
-      <div className="slot-plinth" />
       <BrandSymbol />
     </div>
   );

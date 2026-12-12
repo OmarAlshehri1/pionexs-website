@@ -17,13 +17,6 @@ export function CompanyIntroduction() {
       <div className="chapter-copy chapter-copy-left">
         <SectionHeading section="about" />
         <div className="company-editorial">
-          <ul className="company-values" aria-label="قيمنا">
-            {arabicIntroduction.value.values.map((value) => (
-              <li data-motion-item="value" key={value}>
-                {value}
-              </li>
-            ))}
-          </ul>
           <div className="company-copy">
             {paragraphs.map((paragraph) => (
               <p data-motion-item="copy" key={paragraph}>
@@ -34,6 +27,16 @@ export function CompanyIntroduction() {
               <span>تعرف علينا</span>
               <span aria-hidden="true">↗</span>
             </a>
+          </div>
+          <div className="company-values-composition">
+            <p>قيمنا</p>
+            <ul className="company-values" aria-label="قيمنا">
+              {arabicIntroduction.value.values.map((value) => (
+                <li data-motion-item="value" key={value}>
+                  {value}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

@@ -19,7 +19,6 @@ export function SculptureJourney() {
     if (!root || !layer || !stage) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let anchors: Anchor[] = [];
-    let stages: { element: HTMLElement; top: number; bottom: number }[] = [];
     let animation: Animation | undefined;
     let disposed = false;
     let mobile = false;
@@ -29,11 +28,6 @@ export function SculptureJourney() {
     const update = () => {
       if (!animation || !anchors.length) return;
       const center = scrollY + innerHeight * 0.56;
-      for (const stage of stages) {
-        if (center >= stage.top && center < stage.bottom)
-          stage.element.dataset.stageActive = 'true';
-        else delete stage.element.dataset.stageActive;
-      }
       let current = anchors[0]!;
       let x = current.x,
         y: number,
@@ -57,11 +51,12 @@ export function SculptureJourney() {
           const start = next.y - next.height / 2;
           const t = clamp((center - end) / Math.max(1, start - end));
           if (center >= end) {
-            const smooth = t * t * (3 - 2 * t);
+            const crossing = clamp((t - 0.2) / 0.6);
+            const smooth = crossing * crossing * (3 - 2 * crossing);
             x = mix(previous.x, next.x, smooth);
             scale =
-              (mix(previous.width, next.width, smooth) / baseWidth) *
-              (1 - 0.4 * Math.sin(t * Math.PI));
+              Math.min(1, mix(previous.width, next.width, smooth) / baseWidth) *
+              (1 - 0.6 * Math.sin(t * Math.PI));
             current = t < 0.5 ? previous : next;
           }
         }
@@ -98,12 +93,6 @@ export function SculptureJourney() {
           };
         },
       );
-      stages = Array.from(root.querySelectorAll<HTMLElement>('.process-stages li')).map(
-        (element) => {
-          const r = element.getBoundingClientRect();
-          return { element, top: r.top + scrollY, bottom: r.bottom + scrollY };
-        },
-      );
       root.dataset.journey = mobile ? 'mobile' : 'desktop';
       documentHeight = document.documentElement.scrollHeight;
       baseWidth = stage.offsetWidth;
@@ -137,7 +126,6 @@ export function SculptureJourney() {
       window.removeEventListener('resize', measure);
       reduced.removeEventListener('change', measure);
       delete root.dataset.journey;
-      stages.forEach(({ element }) => delete element.dataset.stageActive);
     };
   }, []);
   return null;
