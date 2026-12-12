@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm exec --yes --package=npm@11.21.3 -- npm ci",
+  "buildCommand": "npm exec --yes --package=npm@11.21.3 -- npm run build",
+  "git": {
+    "deploymentEnabled": false
+  }
+}

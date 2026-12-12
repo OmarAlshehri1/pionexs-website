@@ -126,3 +126,7 @@ Owner explicitly authorizes Phase 08 automatically after completed 07D, without 
 ## Phase 09A execution authorization — 12 December 2026
 
 Owner visually approves 07D and accepts 08 for staging validation. Authorizes audited non-force push of all 44 preserved commits to the existing OmarAlshehri1/pionexs-website repository, actual hosted CI and a connected protected Vercel preview using the authorized account. Verify real hosted behavior and prepare exact remaining migration/backup/rollback and business decisions. No creative redesign or unnecessary architecture changes. Do not connect pionexs.com, change DNS, modify/delete WordPress, enable indexing, publish English, activate tracking, buy services or begin 09B. Existing business/content/rights/manual-device gates are not approved by this authorization.
+
+### Superseding Phase 09A execution boundary
+
+Owner subsequently instructs the agent to stop Vercel authorization/deployment and handle only the GitHub audit/push, actual CI/fixes, repository readiness and exact manual deployment/indexing instructions. Vercel, domain configuration and Search Console are owner-managed. No further Vercel authentication, project changes or deployments; DNS and WordPress remain untouched. The 09B gate and all content/business/release approvals remain closed.

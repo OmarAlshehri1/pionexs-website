@@ -48,6 +48,51 @@ describe('production release contract', () => {
       ).paths,
     ).toEqual([]);
   });
+  it('uses the generated HTTPS preview origin without authorizing publication', () => {
+    for (const providerStage of ['preview', 'production']) {
+      const env = readEnvironment({
+        SITE_ENV: 'preview',
+        VERCEL: '1',
+        VERCEL_ENV: providerStage,
+        VERCEL_URL: 'pionexs-review-example.vercel.app',
+      });
+      expect(env.origin).toBe('https://pionexs-review-example.vercel.app');
+      expect(env.stage).toBe('preview');
+      expect(currentPublication(env).paths).toEqual([]);
+    }
+    expect(
+      readEnvironment({
+        SITE_ENV: 'preview',
+        VERCEL: '1',
+        VERCEL_URL: 'ignored.vercel.app',
+        APP_ORIGIN: 'https://approved-preview.example',
+      }).origin,
+    ).toBe('https://approved-preview.example');
+  });
+  it('rejects malformed generated origins and never uses them to infer production', () => {
+    for (const host of [
+      'https://x.vercel.app',
+      'x.vercel.app/route',
+      'user@x.vercel.app',
+      'x.vercel.app:443',
+      'x.vercel.app.evil.example',
+      'pionexs.com',
+      '-bad.vercel.app',
+    ]) {
+      expect(() =>
+        readEnvironment({ SITE_ENV: 'preview', VERCEL: '1', VERCEL_URL: host }),
+      ).toThrow();
+    }
+    expect(() => readEnvironment({ SITE_ENV: 'preview', VERCEL_URL: 'x.vercel.app' })).toThrow();
+    expect(() =>
+      readEnvironment({
+        SITE_ENV: 'production',
+        VERCEL: '1',
+        VERCEL_ENV: 'production',
+        VERCEL_URL: 'x.vercel.app',
+      }),
+    ).toThrow();
+  });
   it('keeps canonical path matching safe for Arabic encoding and rejects redirect-like entries', () => {
     const paths = [routes.terms.ar];
     expect(isIndexablePath(encodeURI(routes.terms.ar), paths)).toBe(true);

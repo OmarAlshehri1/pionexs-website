@@ -1,6 +1,8 @@
 # Pionexs — PIONEERS law & healthcare
 
-Arabic-first Next.js website for **رواد القانون والصحة** in Taif. Phase 07D and its visual package are complete; owner visual approval is pending. Phase 08 local engineering and its evidence package are complete; owner technical acceptance is pending. **Stop before Phase 09.** No push, deployment, WordPress/DNS change, public indexing, English publication or tracking activation is authorized.
+Arabic-first Next.js website for **رواد القانون والصحة** in Taif. The owner visually approves Phase 07D and accepts Phase 08 as the engineering baseline for staging. Phase 09A covers verified GitHub publication, actual hosted CI and deployment preparation. **Vercel deployment, domain configuration and Search Console are now owner-managed. Stop before Phase 09B.** No production-domain connection, DNS/WordPress change, indexing, English publication, tracking or purchase is authorized.
+
+[GitHub repository](https://github.com/OmarAlshehri1/pionexs-website) · [Actual CI runs](https://github.com/OmarAlshehri1/pionexs-website/actions/workflows/quality.yml) · [Exact owner deployment and indexing instructions](docs/PHASE_09A_HANDOFF.md).
 
 ## Local setup
 
@@ -55,15 +57,15 @@ Official palette: `#224D3D`, `#E3C7A7`, `#FFF9F7`. Licensed self-hosted Tajawal/
 ./scripts/npm.sh run audit:dependencies
 ```
 
-`check` runs strict types, lint, formatting, unit/component tests and brand/font hash/SVG safety checks. Production browser tests use **3100**, development **3000**. Final product verification: **40 unit/component, 330 production browser and six development checks** pass across Chromium/Firefox/WebKit. Audit reports zero known vulnerabilities for the unchanged application graph; this does not establish complete security. The current enforced CSP uses per-request nonces/dynamic no-store documents, with no unsafe script/style exception. Error recovery uses the installed Next stable `retry` API and never displays exception details.
+`check` runs strict types, lint, formatting, unit/component tests and brand/font hash/SVG safety checks. Production browser tests use **3100**, development **3000**. Verification: **42 unit/component tests** pass locally (40 in Phase 08). The retained **330 production browser and six development checks** pass in actual GitHub CI across Chromium/Firefox/WebKit; the final main commit is checked again after push. Audit reports zero known vulnerabilities for the unchanged application graph; this does not establish complete security. The current enforced CSP uses per-request nonces/dynamic no-store documents, with no unsafe script/style exception. Error recovery uses the installed Next stable `retry` API and never displays exception details.
 
-Actual header/parser/SEO/indexing/route/lifecycle/failure checks are separate from screenshot inspection. Forced-colors header graphics were corrected; Chromium/Firefox exercise the mode, WebKit records its capability limit and checks native fallback. Physical phones, manual VoiceOver/NVDA, full WCAG conformance, field CWV/INP and hosted CI/deployment/rollback execution are not claimed.
+Actual header/parser/SEO/indexing/route/lifecycle/failure checks are separate from screenshot inspection. Forced-colors header graphics were corrected; Chromium/Firefox exercise the mode, WebKit records its capability limit and checks native fallback. Physical phones, manual VoiceOver/NVDA, full WCAG conformance, field CWV/INP and hosted Vercel/deployment/rollback execution are not claimed. Actual GitHub CI results are linked in the handoff.
 
 ## Engineering and visual evidence
 
-[Phase 08 audit](docs/PHASE_08_AUDIT.md) · [Final engineering report](docs/PHASE_08_REVIEW.md) · [Offline evidence index](artifacts/phase08/review/index.html) · [Engineering ZIP](artifacts/phase08/pionexs-phase08-engineering-review.zip).
+[Phase 08 audit](docs/PHASE_08_AUDIT.md) · [Phase 08 engineering report](docs/PHASE_08_REVIEW.md). Its ignored local evidence lives in `artifacts/phase08/review/index.html` and `artifacts/phase08/pionexs-phase08-engineering-review.zip`; generated archives are deliberately not uploaded to GitHub.
 
-[Phase 07D report](docs/PHASE_07D_REVIEW.md) · [Visual defect register](docs/PHASE_07D_VISUAL_REGISTER.md) · [Visual index](artifacts/phase07d/review/index.html) · [Visual ZIP](artifacts/phase07d/pionexs-phase07d-visual-review.zip). Historical phase reports/evidence remain preserved; artifacts and private discovery stay ignored by Git.
+[Phase 07D report](docs/PHASE_07D_REVIEW.md) · [Visual defect register](docs/PHASE_07D_VISUAL_REGISTER.md) · Local visual index: `artifacts/phase07d/review/index.html`; archive: `artifacts/phase07d/pionexs-phase07d-visual-review.zip`. Historical phase reports/evidence remain preserved; artifacts and private discovery stay ignored by Git.
 
 Regenerate captures with the production preview running:
 
@@ -91,4 +93,12 @@ python3 scripts/package-engineering-evidence.py
 
 [Deployment/rollback runbook](docs/DEPLOYMENT_RUNBOOK.md) · [Owner approval register](docs/PRODUCTION_APPROVAL_REGISTER.md) · [Migration](docs/URL_MIGRATION.md) · [17-row URL mapping](docs/PHASE_08_MIGRATION.csv) · [23 media variants](docs/PHASE_08_MEDIA_MIGRATION.csv) · [Arabic search/local SEO research](docs/ARABIC_SEARCH_RESEARCH.md) · [SEO](docs/SEO_STRATEGY.md) · [Security](docs/SECURITY.md) · [Performance](docs/PERFORMANCE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Testing](docs/TESTING_STRATEGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Portfolio draft](docs/PORTFOLIO_CASE_STUDY.md) · [Progress](docs/PROGRESS.md) · [Decisions](docs/DECISIONS.md) · [Roadmap](docs/ROADMAP.md).
 
-Owner visual/technical acceptance, legal/business/contact/claims confirmation, font/media rights, full legacy preservation, translations and actual hosting/domain/HTTPS/rollback validation remain production gates. Source publication is not independent substantiation. No live-site or external account modification occurred in Phase 08.
+Owner visual acceptance and local-baseline acceptance are recorded. Business/contact/claims/legal confirmation, font/media rights, full legacy preservation, translations, hosted preview acceptance and actual hosting/domain/HTTPS/rollback validation remain production gates. Source publication is not independent substantiation. No live-site or external account modification occurred in Phase 08.
+
+## Owner-managed Vercel staging
+
+Use the Next.js preset, repository root and Node **24.x** satisfying the existing **>=24.24.0 <25** engine range. `vercel.json` pins installation to `npm exec --yes --package=npm@11.21.3 -- npm ci` and build to `npm exec --yes --package=npm@11.21.3 -- npm run build`; keep framework output defaults. Automatic Git deployments are disabled so GitHub updates cannot silently promote production. The owner creates deployments from the chosen green commit and configures project protection.
+
+Set `SITE_ENV=preview` and `NEXT_TELEMETRY_DISABLED=1` for staging, including any initial provider Production environment. Enable Vercel system variables. Omit `APP_ORIGIN` to derive the validated generated HTTPS deployment origin, or explicitly set the exact allocated staging origin. No secrets or analytics IDs are required. Preview remains noindex with an empty sitemap; changing an environment variable cannot approve publication.
+
+Production indexing later requires owner approval, `SITE_ENV=production`, exact canonical `APP_ORIGIN`, provider production environment, a reviewed code authorization and each route's publication/index/content approvals, followed by a rebuild and actual canonical-host checks. Keep Preview settings separate and English unpublished. Full step-by-step setup, protection caveats, current CI evidence, remaining approvals, migration and backup/rollback requirements: [Phase 09A handoff](docs/PHASE_09A_HANDOFF.md).

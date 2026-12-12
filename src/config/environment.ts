@@ -11,7 +11,16 @@ export function readEnvironment(env: Record<string, string | undefined> = proces
       'Production settings cannot be used on a Vercel preview or development deployment.',
     );
   }
-  const url = new URL(env.APP_ORIGIN ?? 'http://localhost:3000');
+  let origin = env.APP_ORIGIN;
+  // Vercel supplies its generated hostname at build and runtime. This is only
+  // a preview-origin convenience; it cannot approve publication or production.
+  if (!origin && stage === 'preview' && env.VERCEL === '1' && env.VERCEL_URL) {
+    if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.vercel\.app$/i.test(env.VERCEL_URL)) {
+      throw new Error('VERCEL_URL must be a generated Vercel deployment hostname.');
+    }
+    origin = `https://${env.VERCEL_URL}`;
+  }
+  const url = new URL(origin ?? 'http://localhost:3000');
   if (url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
     throw new Error('APP_ORIGIN must be an origin without credentials, path, query or fragment.');
   }
