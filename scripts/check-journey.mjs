@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import { writeFile, mkdir } from 'node:fs/promises';
 const phase = process.env.MEASURE_PHASE ?? 'phase07b';
-if (!/^phase[0-9]{2}[bc]?$/.test(phase)) throw Error('Invalid evidence phase');
+if (!/^phase[0-9]{2}[bcd]?$/.test(phase)) throw Error('Invalid evidence phase');
 const b = await chromium.launch({ channel: 'chrome' });
 const results = [];
 for (const [width, height] of [
@@ -27,7 +27,7 @@ for (const [width, height] of [
       const a = document.querySelector('.journey-layer').getBoundingClientRect();
       // Test the entire drawing region, not an inferred mesh silhouette.
       for (const el of document.querySelectorAll(
-        '.chapter-copy h2,.chapter-copy h3,.chapter-copy p,.chapter-copy a,.chapter-copy summary,.company-values li,.statistic dd,.hero-title-group,.hero-details',
+        '.chapter-copy h2,.chapter-copy h3,.chapter-copy p,.chapter-copy a,.chapter-copy summary,.chapter-copy label,.statistic dt,.company-values li,.statistic dd,.hero-title-group,.hero-details',
       )) {
         if (!el.checkVisibility()) continue;
         const c = el.getBoundingClientRect();
@@ -65,3 +65,5 @@ console.log(
     first: r.collisions[0],
   })),
 );
+
+if (results.some((result) => result.collisions.length > 0)) process.exitCode = 1;

@@ -86,9 +86,20 @@ test('open mobile menu is accessible and does not cover the hero or trap documen
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByLabel('القائمة الرئيسية', { exact: true }).click();
-  const panel = (await page.locator('.mobile-menu-panel').boundingBox())!;
-  const hero = (await page.locator('.hero-opening').boundingBox())!;
-  expect(panel.y + panel.height).toBeLessThanOrEqual(hero.y);
+  await page.evaluate(() => document.fonts.ready);
+  // Native focus/scroll anchoring can move the document during font loading.
+  // This opening-state assertion explicitly starts at the document top.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  // Compare settled entrance edges in one layout snapshot.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const panel = document.querySelector('.mobile-menu-panel')!.getBoundingClientRect();
+        const hero = document.querySelector('.hero-opening')!.getBoundingClientRect();
+        return hero.top - panel.bottom;
+      }),
+    )
+    .toBeGreaterThanOrEqual(0);
   // Opening the native menu changes header height and must remeasure the scene anchors.
   await expect
     .poll(async () =>

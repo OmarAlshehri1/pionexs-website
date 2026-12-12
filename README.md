@@ -1,6 +1,6 @@
 # Pionexs — PIONEERS law & healthcare
 
-Complete Arabic-first local website for **رواد القانون والصحة**. **Phase 07C is implemented and locally validated; awaiting owner visual approval before Phase 08.** Six verified routes share global navigation and the approved footer. The homepage uses one continuous original-brand sculpture, balanced light/dark editorial sections, a compact process overview, subtle studio motion and a persistent pause control. English stays an offline approval draft; deployment and indexing remain disabled.
+Complete Arabic-first local website for **رواد القانون والصحة**. **Phase 07D is implemented and locally validated; awaiting owner visual approval before Phase 08.** Six verified routes share global navigation and the approved footer. The homepage uses one continuous original-brand sculpture, balanced light/dark editorial sections, a connected process, native practice selector and subtle studio motion. All six pages have distinct sculpture profiles; motion preferences live in the compact footer. English stays an offline approval draft; deployment and indexing remain disabled.
 
 ## Run locally
 
@@ -105,3 +105,7 @@ See [progress](docs/PROGRESS.md) and the [production approval register](docs/PRO
 | Quality                  | [Security](docs/SECURITY.md), [performance](docs/PERFORMANCE.md), [accessibility](docs/ACCESSIBILITY.md), [testing](docs/TESTING_STRATEGY.md)           |
 
 No push, deployment, DNS change or live WordPress modification is authorized or performed. Photography rights, official font/translation approval, contact/legal clarification, published-claim review and preservation of all live routes remain production gates.
+
+## Phase 07D review
+
+[Final report](docs/PHASE_07D_REVIEW.md) · [Visual defect register](docs/PHASE_07D_VISUAL_REGISTER.md) · [Curated offline index](artifacts/phase07d/review/index.html) · [Review ZIP](artifacts/phase07d/pionexs-phase07d-visual-review.zip). Artifacts are local and ignored by Git. Owner visual approval remains pending; Phase 08 is gated.

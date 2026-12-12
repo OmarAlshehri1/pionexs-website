@@ -35,7 +35,7 @@ for (const [id, path] of [
   });
   await page.goto(`http://127.0.0.1:3100${path}`);
   await page.evaluate(() => document.fonts.ready);
-  if (id === 'home')
+  if (process.env.MEASURE_PHASE === 'phase07d' || id === 'home')
     await expect(page.locator('.brand-presentation')).toHaveAttribute('data-scene', 'ready', {
       timeout: 25000,
     });
