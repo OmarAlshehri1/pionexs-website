@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { readEnvironment } from '@/config/environment';
 import { locales, type Locale } from '@/config/locales';
 import { routes, publicPath, type RouteId } from '@/config/routes';
+import { currentPublication } from '@/config/publication';
 import { company } from '@/content/company';
 
 export function approvedAlternates(id: RouteId, origin: string) {
@@ -15,7 +16,9 @@ export function approvedAlternates(id: RouteId, origin: string) {
 
 export function canonicalFor(id: RouteId, locale: Locale, env = readEnvironment()) {
   const path = publicPath(id, locale);
-  return env.stage === 'production' && path ? new URL(path, env.origin).href : undefined;
+  return path && currentPublication(env).paths.includes(path)
+    ? new URL(path, env.origin).href
+    : undefined;
 }
 
 export function foundationMetadata(): Metadata {
@@ -41,11 +44,7 @@ export function foundationMetadata(): Metadata {
 }
 
 export function homeMetadata(): Metadata {
-  const base = foundationMetadata();
-  const title = 'رواد القانون والصحة | المحاماة والاستشارات القانونية';
-  const description =
-    'رواد القانون والصحة شركة محاماة في الطائف متخصصة في المحاماة والاستشارات القانونية والتوثيق.';
-  return { ...base, title, description, openGraph: { ...base.openGraph, title, description } };
+  return pageMetadata('home');
 }
 
 export const pageDescriptions: Record<RouteId, string> = {
@@ -59,14 +58,24 @@ export const pageDescriptions: Record<RouteId, string> = {
   privacy: 'سياسة الخصوصية المنشورة وبيانات التواصل الخاصة بموقع رواد القانون والصحة.',
 };
 export function pageMetadata(id: RouteId): Metadata {
-  const title = `${routes[id].label} | ${company.displayName.ar}`;
+  const title =
+    id === 'home'
+      ? 'رواد القانون والصحة | المحاماة والاستشارات القانونية'
+      : `${routes[id].label} | ${company.displayName.ar}`;
   const description = pageDescriptions[id];
-  const canonical = canonicalFor(id, 'ar');
+  const env = readEnvironment();
+  const publication = currentPublication(env);
+  const canonical = canonicalFor(id, 'ar', env);
+  const index = publication.paths.includes(routes[id].ar);
   return {
     ...foundationMetadata(),
     title,
     description,
-    ...(canonical ? { alternates: { canonical } } : {}),
+    robots: { index, follow: index, googleBot: { index, follow: index } },
+    ...(canonical
+      ? { alternates: { canonical, languages: approvedAlternates(id, env.origin) } }
+      : {}),
+    twitter: { card: 'summary', title, description },
     openGraph: {
       type: 'website',
       locale: 'ar_SA',

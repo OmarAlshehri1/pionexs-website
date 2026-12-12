@@ -13,9 +13,11 @@ export const servicesOrder = [
   'medical',
   'personal',
 ] as const;
-export const servicePageAreas = servicesOrder.map((id) =>
-  practiceAreas.value.find((area) => area.id === id)!,
-);
+export const servicePageAreas = servicesOrder.map((id) => {
+  const area = practiceAreas.value.find((area) => area.id === id);
+  if (!area) throw new Error(`Missing verified practice: ${id}`);
+  return area;
+});
 export const pageSections = {
   about: defineSections([
     { id: 'profile', label: 'نبذة عنا' },

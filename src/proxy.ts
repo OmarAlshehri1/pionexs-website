@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
+import { currentPublication, isIndexablePath } from '@/config/publication';
 import { contentSecurityPolicy } from '@/lib/security/headers';
 
 export function proxy(request: NextRequest) {
@@ -17,8 +18,10 @@ export function proxy(request: NextRequest) {
     policy,
   );
   response.headers.set('Cache-Control', 'private, no-store');
-  // Every route in this foundation is unpublished, irrespective of deployment environment.
-  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  const publication = currentPublication();
+  // Unknown routes and unpublished locales remain protected even after a future release.
+  if (!isIndexablePath(request.nextUrl.pathname, publication.paths))
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 }
 

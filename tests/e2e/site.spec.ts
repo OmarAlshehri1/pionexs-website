@@ -29,15 +29,19 @@ for (const id of pages) {
     if (['home', 'about', 'services', 'contact'].includes(id))
       await expect(global).toHaveAttribute('href', routes[id].ar);
     else await expect(global).toHaveCount(0);
-    if (id !== 'home') {
-      await expect(page.locator('canvas')).toHaveCount(1);
-      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
-      expect(
-        JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)[
-          '@type'
-        ],
-      ).toBe('WebPage');
-    }
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    const data = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').textContent())!,
+    );
+    expect(data['@context']).toBe('https://schema.org');
+    expect(
+      data['@graph'].some(
+        (node: Record<string, string>) =>
+          node['@type'] ===
+          (id === 'about' ? 'AboutPage' : id === 'contact' ? 'ContactPage' : 'WebPage'),
+      ),
+    ).toBe(true);
+    if (id !== 'home') await expect(page.locator('canvas')).toHaveCount(1);
     const html = await response!.text();
     expect(html).not.toContain('At Pionexs, we place great importance');
     expect(html).not.toContain('hreflang=');
@@ -166,6 +170,8 @@ test('encoded legal links, genuine 404s, English safeguards and legacy sitemap e
       expect((await request.get(path)).status()).toBe(200);
   for (const path of [
     '/unknown/',
+    encodeURI(encodeURI(routes.terms.ar)),
+    encodeURI(encodeURI(routes.privacy.ar)),
     '/unknown/nested/',
     '/en/',
     '/en/about/',

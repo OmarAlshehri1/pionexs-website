@@ -118,3 +118,7 @@ Owner accepts Phase 07B's continuous sculpture direction and authorizes substant
 ## Phase 07D — owner creative correction
 
 Authorized by the owner after rejecting Phase 07C. All six Arabic pages receive distinct compositions and shared route-specific sculpture profiles; nonwrapping figures, native practice selector, connected process, footer preferences and unobstructed floating return. See [review](PHASE_07D_REVIEW.md) and [visual register](PHASE_07D_VISUAL_REGISTER.md). Automated validation and internal visual inspection do not grant owner approval. **Stop before Phase 08.** No push, preview deployment, production, DNS, WordPress, indexing or English publication is authorized.
+
+## Phase 08 execution authorization — 12 December 2026
+
+Owner explicitly authorizes Phase 08 automatically after completed 07D, without granting final visual approval. Perform local repository/SEO/security/performance/3D/accessibility/QA audits, justified corrections, repeated Lighthouse, migration/deployment/rollback preparation and a curated engineering package. This supersedes the prior wait-before-08 gate. Preserve all 41 commits and the 07D direction. No Phase 09, push, deployment, WordPress/DNS changes, public indexing, English publication, analytics, purchases or external profile changes. Business/legal/credential/device blockers are recorded while independent authorized work continues.

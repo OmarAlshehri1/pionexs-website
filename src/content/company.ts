@@ -1,6 +1,7 @@
+import { canonicalOrigin } from '@/config/site';
 export const company = {
   displayName: { ar: 'رواد القانون والصحة', en: 'PIONEERS law & healthcare' },
-  canonicalOrigin: 'https://pionexs.com',
+  canonicalOrigin,
   source: 'https://pionexs.com/contact/',
   contacts: {
     phone: { display: '0504161167', href: 'tel:+966504161167', status: 'published-source' },

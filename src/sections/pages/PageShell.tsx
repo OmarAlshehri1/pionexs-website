@@ -1,8 +1,7 @@
 import { BrandPresentation } from '@/features/brand-presentation/BrandPresentation';
 import '@/styles/pages.css';
 import '@/styles/refinement.css';
-import { headers } from 'next/headers';
-import { pageStructuredData, serializeStructuredData } from '@/lib/seo/structured-data';
+import { PageStructuredData } from '@/components/seo/PageStructuredData';
 import type { ReactNode } from 'react';
 import { GlobalHeader } from '@/components/layout/GlobalHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
@@ -17,14 +16,9 @@ export async function PageShell({
   page: SecondaryPageId;
   children: ReactNode;
 }) {
-  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <div className={`home-opening secondary-page page-${page}`} key={page}>
-      <script
-        type="application/ld+json"
-        nonce={nonce}
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(pageStructuredData(page)) }}
-      />
+      <PageStructuredData page={page} />
       <HomeMotion key={`motion:${page}`} />
       <GlobalHeader current={page} />
       <main id="main-content" tabIndex={-1}>

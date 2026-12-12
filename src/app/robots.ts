@@ -1,5 +1,11 @@
 import type { MetadataRoute } from 'next';
-
+import { currentPublication } from '@/config/publication';
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: '*', disallow: '/' } };
+  const publication = currentPublication();
+  return publication.canIndex
+    ? {
+        rules: { userAgent: '*', allow: publication.paths, disallow: ['/dev/', '/en/'] },
+        sitemap: new URL('/sitemap.xml', publication.origin).href,
+      }
+    : { rules: { userAgent: '*', disallow: '/' } };
 }

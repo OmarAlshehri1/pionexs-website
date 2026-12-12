@@ -1,3 +1,4 @@
+import { canonicalOrigin } from './site';
 import { locales, type Locale } from './locales';
 
 export const routes = {
@@ -8,6 +9,8 @@ export const routes = {
     implemented: true,
     implementedLocales: ['ar'],
     published: false,
+    indexable: false,
+    contentApproved: false,
   },
   about: {
     ar: '/about/',
@@ -16,6 +19,8 @@ export const routes = {
     implemented: true,
     implementedLocales: ['ar'],
     published: false,
+    indexable: false,
+    contentApproved: false,
   },
   services: {
     ar: '/services/',
@@ -24,6 +29,8 @@ export const routes = {
     implemented: true,
     implementedLocales: ['ar'],
     published: false,
+    indexable: false,
+    contentApproved: false,
   },
   contact: {
     ar: '/contact/',
@@ -32,6 +39,8 @@ export const routes = {
     implemented: true,
     implementedLocales: ['ar'],
     published: false,
+    indexable: false,
+    contentApproved: false,
   },
   terms: {
     ar: '/1الشروط-والأحكام/',
@@ -40,6 +49,8 @@ export const routes = {
     implemented: true,
     implementedLocales: ['ar'],
     published: false,
+    indexable: false,
+    contentApproved: false,
   },
   privacy: {
     ar: '/1سياسة-الخصوصية/',
@@ -48,6 +59,8 @@ export const routes = {
     implemented: true,
     implementedLocales: ['ar'],
     published: false,
+    indexable: false,
+    contentApproved: false,
   },
 } as const;
 
@@ -64,7 +77,8 @@ export function publicPath(id: RouteId, locale: Locale): string | undefined {
   return locales[locale].contentApproved &&
     route.implemented &&
     route.implementedLocales.some((value) => value === locale) &&
-    route.published
+    route.published &&
+    route.contentApproved
     ? route[locale]
     : undefined;
 }
@@ -81,5 +95,5 @@ export function navigationHref(id: RouteId, locale: Locale = 'ar'): string | und
   if (!locales[locale].contentApproved) return undefined;
   const route = routes[id];
   if (!route.implementedLocales.some((value) => value === locale)) return undefined;
-  return route.implemented ? route[locale] : new URL(route[locale], 'https://pionexs.com').href;
+  return route.implemented ? route[locale] : new URL(route[locale], canonicalOrigin).href;
 }
