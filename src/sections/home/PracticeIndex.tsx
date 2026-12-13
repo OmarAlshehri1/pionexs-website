@@ -1,19 +1,25 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
+import { localizedContent } from '@/content/localized';
 import { navigationHref } from '@/config/routes';
-import { practiceAreas } from '@/content/ar/home';
 
-export function PracticeIndex({
-  destination = navigationHref('services'),
+export async function PracticeIndex({
+  destination,
   namespace = 'home',
 }: {
   destination?: string;
   namespace?: 'home' | 'services';
 }) {
+  const locale = await requestLocale();
+  const t = labels(locale);
+  const areas = localizedContent(locale).areas;
+  const target = destination ?? navigationHref('services', locale);
   const Heading = namespace === 'services' ? 'h2' : 'h3';
   return (
     <fieldset className="practice-index">
-      <legend className="visually-hidden">مجالات الممارسة</legend>
+      <legend className="visually-hidden">{t.practices}</legend>
       <div className="practice-choices">
-        {practiceAreas.value.map((area, index) => (
+        {areas.map((area, index) => (
           <div className="practice-option" key={area.id}>
             <input
               type="radio"
@@ -33,7 +39,7 @@ export function PracticeIndex({
         ))}
       </div>
       <div className="practice-details">
-        {practiceAreas.value.map((area, index) => (
+        {areas.map((area, index) => (
           <article
             className="practice-panel"
             data-practice={index}
@@ -47,8 +53,8 @@ export function PracticeIndex({
               {area.title}
             </Heading>
             <p id={`practice-${namespace}-${area.id}-description`}>{area.description}</p>
-            <a className="practice-entry" href={`${destination}#${area.id}`}>
-              <span>المزيد</span>
+            <a className="practice-entry" href={`${target}#${area.id}`}>
+              <span>{t.more}</span>
               <span aria-hidden="true">↖</span>
             </a>
           </article>

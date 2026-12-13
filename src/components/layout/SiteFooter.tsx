@@ -1,41 +1,45 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
+import { localizedContent } from '@/content/localized';
 import { FloatingReturn } from './FloatingReturn';
 import { SceneMotionControl } from '@/features/brand-3d/SceneMotionControl';
 import { company } from '@/content/company';
-import { homeFooter, practiceAreas } from '@/content/ar/home';
-import { globalNavigation, navigationHref, routes } from '@/config/routes';
+import { globalNavigation, navigationHref } from '@/config/routes';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 
-export function SiteFooter({ startId = 'introduction' }: { startId?: string }) {
-  const footer = homeFooter.value;
+export async function SiteFooter({ startId = 'introduction' }: { startId?: string }) {
+  const locale = await requestLocale();
+  const t = labels(locale);
+  const { footer, areas } = localizedContent(locale);
   return (
     <footer data-motion-section className="site-footer">
-      <FloatingReturn startId={startId} />
+      <FloatingReturn startId={startId} locale={locale} />
       <div className="footer-columns">
         <nav aria-labelledby="footer-pages-title">
-          <h2 id="footer-pages-title">{footer.pagesHeading}</h2>
+          <h2 id="footer-pages-title">{t.pages}</h2>
           <ul>
             {globalNavigation.map((id) => (
               <li key={id}>
-                <a href={navigationHref(id)}>{routes[id].label}</a>
+                <a href={navigationHref(id, locale)}>{t[id]}</a>
               </li>
             ))}
           </ul>
         </nav>
         <nav aria-labelledby="footer-practices-title">
-          <h2 id="footer-practices-title">{footer.practicesHeading}</h2>
+          <h2 id="footer-practices-title">{t.fields}</h2>
           <ul>
             {footer.practiceIds.map((id) => {
-              const area = practiceAreas.value.find((area) => area.id === id)!;
+              const area = areas.find((area) => area.id === id)!;
               return (
                 <li key={id}>
-                  <a href={`${navigationHref('services')}#${id}`}>{area.title}</a>
+                  <a href={`${navigationHref('services', locale)}#${id}`}>{area.title}</a>
                 </li>
               );
             })}
           </ul>
         </nav>
         <div className="footer-contact">
-          <h2>{footer.contactHeading}</h2>
+          <h2>{t.contact}</h2>
           <address>
             <a href={company.contacts.phone.href}>
               <bdi>{company.contacts.phone.display}</bdi>
@@ -44,10 +48,10 @@ export function SiteFooter({ startId = 'introduction' }: { startId?: string }) {
               <bdi>{company.contacts.email.address}</bdi>
             </a>
             <ExternalLink href={company.contacts.office.map}>
-              {company.contacts.office.city} — {company.contacts.office.description}
+              {t.city} — {t.office}
             </ExternalLink>
           </address>
-          <nav className="footer-social" aria-label="حسابات التواصل الاجتماعي">
+          <nav className="footer-social" aria-label={t.social}>
             <ExternalLink href={company.contacts.social.x}>
               <span lang="en">X</span>
             </ExternalLink>
@@ -57,15 +61,15 @@ export function SiteFooter({ startId = 'introduction' }: { startId?: string }) {
           </nav>
         </div>
       </div>
-      <SceneMotionControl />
+      <SceneMotionControl locale={locale} />
       <div className="opening-colophon footer-colophon">
         <p>{footer.copyright}</p>
-        <nav aria-label="الروابط القانونية">
-          <a href={navigationHref('terms')}>{routes.terms.label}</a>
-          <a href={navigationHref('privacy')}>{routes.privacy.label}</a>
+        <nav aria-label={t.legalLinks}>
+          <a href={navigationHref('terms', locale)}>{t.terms}</a>
+          <a href={navigationHref('privacy', locale)}>{t.privacy}</a>
         </nav>
         <p className="footer-credit">
-          {company.footerCredit.label.ar}{' '}
+          {company.footerCredit.label[locale]}{' '}
           <ExternalLink href={company.footerCredit.href} newTab>
             <span lang="en">{company.footerCredit.name}</span>
           </ExternalLink>

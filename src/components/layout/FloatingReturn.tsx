@@ -1,11 +1,13 @@
 'use client';
 
+import type { Locale } from '@/config/locales';
+import { labels } from '@/content/ui';
 import { useEffect, useRef } from 'react';
 import { subscribeScroll, type ScrollSample } from '@/motion/scroll';
 
 type ReadingBox = { left: number; right: number; top: number; bottom: number };
 
-export function FloatingReturn({ startId }: { startId: string }) {
+export function FloatingReturn({ startId, locale = 'ar' }: { startId: string; locale?: Locale }) {
   const link = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const anchor = link.current;
@@ -72,7 +74,7 @@ export function FloatingReturn({ startId }: { startId: string }) {
       hidden
       className="floating-return"
       href={`#${startId}`}
-      aria-label="العودة إلى البداية"
+      aria-label={locale === 'ar' ? 'العودة إلى البداية' : labels(locale).returnTop}
     >
       <span aria-hidden="true">↑</span>
     </a>

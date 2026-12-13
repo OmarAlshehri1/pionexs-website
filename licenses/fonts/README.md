@@ -1,12 +1,11 @@
 # Bundled font permissions and provenance
 
-Both selected families are SIL Open Font License 1.1, permitting self-hosting and format conversion under their accompanying terms. Keep the complete copyright/licence notices distributed with the fonts. Shamel has not been licensed or extracted.
+The active families are **IBM Plex Sans Arabic** and **IBM Plex Sans**, official unmodified WOFF2 files at weights 400, 500 and 600. They replace Tajawal and Manrope under the owner's final corporate refinement instruction. The original logo lettering is unchanged. Shamel binaries have never been extracted or bundled.
 
-| Family | Copyright/source | Selected derivative |
-| --- | --- | --- |
-| Tajawal | 2018 Boutros International; [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/tajawal) | Regular 400 and Bold 700, full glyph coverage, WOFF2 |
-| Manrope | 2018 The Manrope Project Authors; [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/manrope) | Variable 200–800, full glyph coverage, WOFF2 |
+Source: [IBM/plex](https://github.com/IBM/plex), revision `ba3013d72a8419a22c758cc51c44e04ac7ea565b`. Exact upstream URLs, SHA-256 hashes and byte counts for all six files are in [provenance.json](provenance.json). Arabic uses upstream complete WOFF2; Latin uses the upstream Latin1 subset. No local outlines, names, glyphs or font programs were modified. Keeping the official files also preserves the reserved font names under the licence.
 
-Downloaded the original TTF and licence from the Google Fonts repository on 11 December 2026, then converted losslessly to WOFF2 using FontTools 4.51.0 with Brotli. No outlines, names, glyph coverage or licence text were altered. No subsetting was performed. Font files are in `src/styles/fonts`; source originals remain outside Git. `provenance.json` records exact input/output SHA-256 values and bytes. These are intentional licensed exceptions to the restricted-font ignore rules.
+Both families are SIL Open Font License 1.1. Full IBM copyright and licence notices are distributed in [plex-sans-arabic-OFL.txt](ibm-plex/plex-sans-arabic-OFL.txt) and [plex-sans-OFL.txt](ibm-plex/plex-sans-OFL.txt). Licence text line endings are normalized; substantive notices are unchanged. Distribution must retain those notices.
 
-Tajawal is an interim digital adaptation selected by rendered comparison, not the official Shamel font or an assertion that the two are identical. See `docs/TYPOGRAPHY.md` for visual rationale and review status.
+The six source files total **290,588 bytes**. This is installed source size, not a claim that every page requests every file. Locale-specific CSS and font use determine actual requests; measured evidence is in the final review. Files are self-hosted through Next local-font, `display: swap`, explicit weights, adjusted Arial fallback and no synthetic weight. Preloading is disabled to avoid fetching unused language faces.
+
+The earlier Tajawal/Manrope OFL notices remain as historical attribution for preserved commits; those families are no longer delivered by the current application. Only the six IBM WOFF2 filenames are allowed through Git's restricted-font rules. Original identity files and restricted fonts remain excluded.

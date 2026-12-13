@@ -45,6 +45,15 @@ test('scene initializes under enforced CSP, remains bounded, interpolates and re
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await page.mouse.move(5, 150);
     await page.waitForTimeout(1700);
+    // Capture the actual paused resting pose after the approved cinematic scroll response.
+    // Keep the original return-to-pose precision and zero-idle-frame assertions below.
+    await expect
+      .poll(async () => {
+        const before = await canvas.getAttribute('data-frames');
+        await page.waitForTimeout(250);
+        return (await canvas.getAttribute('data-frames')) === before;
+      })
+      .toBe(true);
     const initial = await canvas.getAttribute('data-pose');
     const box = (await stage.boundingBox())!;
     await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.2);
@@ -155,6 +164,13 @@ test('mobile scene is touch-safe, pauses offscreen and resumes after returning',
     await page.locator('.scene-motion-control').click();
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await page.waitForTimeout(1700);
+    await expect
+      .poll(async () => {
+        const before = await canvas.getAttribute('data-frames');
+        await page.waitForTimeout(250);
+        return (await canvas.getAttribute('data-frames')) === before;
+      })
+      .toBe(true);
     const pose = await canvas.getAttribute('data-pose');
     await stage.dispatchEvent('pointermove', { pointerType: 'touch', clientX: 30, clientY: 300 });
     expect(await canvas.getAttribute('data-pose')).toBe(pose);

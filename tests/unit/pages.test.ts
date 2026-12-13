@@ -44,10 +44,10 @@ describe('six-page source preservation and publication', () => {
     expect(drafts.status).toBe('draft');
     expect(drafts.productionConfirmationRequired).toBe(true);
   });
-  it('registers meaningful per-page sections and local routes without publishing English or indexing', () => {
+  it('registers meaningful per-page sections and local routes while keeping review translations unapproved and indexing disabled', () => {
     for (const id of Object.keys(routes) as RouteId[]) {
       expect(navigationHref(id)).toBe(routes[id].ar);
-      expect(navigationHref(id, 'en')).toBeUndefined();
+      expect(navigationHref(id, 'en')).toBe(routes[id].en);
       expect(routes[id].published).toBe(false);
     }
     expect(pageSections.contact.map((s) => s.id)).toEqual(['channels', 'office']);

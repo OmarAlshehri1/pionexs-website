@@ -1,10 +1,15 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
+import { localizedContent } from '@/content/localized';
 import { SculptureSlot } from './SculptureSlot';
-import { arabicIntroduction } from '@/content/ar/home';
 import { navigationHref } from '@/config/routes';
 import { SectionHeading } from './SectionHeading';
 
-export function CompanyIntroduction() {
-  const paragraphs = arabicIntroduction.value.about.split(/(?<=\.)\s+/);
+export async function CompanyIntroduction() {
+  const locale = await requestLocale();
+  const t = labels(locale);
+  const content = localizedContent(locale);
+  const paragraphs = content.home.about.split(/(?<=\.)\s+/);
   return (
     <section
       data-motion-section
@@ -18,9 +23,9 @@ export function CompanyIntroduction() {
         <SectionHeading section="about" />
         <div className="company-editorial">
           <div className="company-values-composition">
-            <p>قيمنا</p>
-            <ul className="company-values" aria-label="قيمنا">
-              {arabicIntroduction.value.values.map((value) => (
+            <p>{t.values}</p>
+            <ul className="company-values" aria-label={t.values}>
+              {content.home.values.map((value) => (
                 <li data-motion-item="value" key={value}>
                   {value}
                 </li>
@@ -33,8 +38,8 @@ export function CompanyIntroduction() {
                 {paragraph}
               </p>
             ))}
-            <a href={navigationHref('about')} className="editorial-link">
-              <span>تعرف علينا</span>
+            <a href={navigationHref('about', locale)} className="editorial-link">
+              <span>{t.discover}</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>

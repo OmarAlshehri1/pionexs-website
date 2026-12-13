@@ -1,0 +1,32 @@
+{
+  "sourceName": "مكتب رواد القانون والصحة.png",
+  "sourceSha256": "2ee577a808daf59e90e636afc5933c4a0afe390c6a72f9989545c17faf9a556c",
+  "sourceDimensions": [2048, 512],
+  "authorization": "Owner explicitly approves this supplied image as a local visual design asset; not verified authentic office photography.",
+  "publicationRights": "Unresolved; owner confirmation required before public release. No synthetic replacement generated.",
+  "transformation": "Responsive resizing and the documented mobile focal crop; WebP encoding, automatic orientation, metadata stripping. No inpainting, retouching or pixel upscaling.",
+  "derivatives": [
+    {
+      "file": "hero-1920.webp",
+      "bytes": 118120,
+      "sha256": "d6523c4c8bb3e447a1babc89d4c454395e9437e4e5e71c6dde68e91d4d47e854"
+    },
+    {
+      "file": "hero-1280.webp",
+      "bytes": 59198,
+      "sha256": "741172a32e6978d885061dce7b488a8e3f1c77f756a1b139fe3951a2304ca31e"
+    },
+    {
+      "file": "hero-mobile.webp",
+      "bytes": 75964,
+      "sha256": "11b028ab80e8678e48dfa2d09de461bb1975dbd5c2a73ad95c23e8e8452d4a5d",
+      "crop": {
+        "left": 640,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "purpose": "Mobile focal crop from original resolution, avoiding the 768px-wide panorama derivative being enlarged to fill a tall hero."
+    }
+  ]
+}

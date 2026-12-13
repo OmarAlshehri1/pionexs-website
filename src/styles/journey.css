@@ -1,5 +1,6 @@
 /* Phase 07C. Physical sculpture columns remain independent of Arabic reading flow. */
 .home-journey {
+  position: relative;
   --chapter-gap: clamp(12rem, 20vw, 18rem);
   --section-space: clamp(3rem, 5vw, 5rem);
   --section-title: var(--ui-section);
@@ -61,7 +62,7 @@
 }
 [data-journey] .journey-layer {
   display: block;
-  position: fixed;
+  position: absolute;
   left: 0;
   top: 0;
   width: min(34vw, 32rem);

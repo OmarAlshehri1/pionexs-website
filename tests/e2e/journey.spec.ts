@@ -4,7 +4,7 @@ const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 test('single scene travels reversibly through six reserved compositions at all nine widths', async ({
   page,
 }) => {
-  test.setTimeout(90000);
+  test.setTimeout(180000);
   await page.goto('/');
   for (const width of widths) {
     await page.setViewportSize({ width, height: 1000 });
@@ -36,7 +36,12 @@ test('single scene travels reversibly through six reserved compositions at all n
         }),
       );
       await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', id);
-      await page.waitForTimeout(25);
+      // The approved cinematic choreography intentionally settles over roughly 1.5s.
+      await expect(page.locator('.brand-presentation')).toHaveAttribute(
+        'data-journey-transition',
+        'settled',
+        { timeout: 3000 },
+      );
       const box = (await page.locator('.journey-layer').boundingBox())!;
       expect(box.x).toBeGreaterThanOrEqual(-1);
       expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
@@ -113,4 +118,36 @@ test('static homepage symbols stay inside reserved slots without JavaScript', as
     expect(escaping).toEqual([]);
   }
   await context.close();
+});
+
+// A fixed decorative layer used to lag one compositor scroll frame and cross hero copy.
+// Verify the observable world position before any animation frame can repair it.
+test('native scroll moves the sculpture with its document before JavaScript can paint', async ({
+  page,
+}) => {
+  for (const locale of ['ar', 'en'])
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(locale === 'ar' ? '/' : '/en/');
+      await expect(page.locator('.brand-presentation')).toHaveAttribute(
+        'data-scene',
+        /ready|unavailable/,
+        { timeout: 25000 },
+      );
+      await expect(page.locator('.brand-presentation')).toHaveAttribute(
+        'data-journey-transition',
+        'settled',
+        { timeout: 4000 },
+      );
+      const observations = await page.evaluate(() => {
+        const layer = document.querySelector('.journey-layer')!;
+        const before = layer.getBoundingClientRect().top + scrollY;
+        return [350, 700, 200, 0].map((top) => {
+          scrollTo({ top, behavior: 'instant' });
+          return { delta: layer.getBoundingClientRect().top + scrollY - before, scroll: scrollY };
+        });
+      });
+      expect(observations.some((row) => row.scroll > 0)).toBe(true);
+      for (const observation of observations) expect(Math.abs(observation.delta)).toBeLessThan(0.1);
+    }
 });

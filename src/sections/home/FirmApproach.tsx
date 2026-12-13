@@ -1,10 +1,15 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
+import { localizedContent } from '@/content/localized';
 import { SculptureSlot } from './SculptureSlot';
-import { arabicIntroduction, publishedStatistics } from '@/content/ar/home';
 import { company } from '@/content/company';
 import { SectionHeading } from './SectionHeading';
 
-export function FirmApproach() {
-  const paragraphs = arabicIntroduction.value.whyChoose.split(/(?<=\.)\s+/);
+export async function FirmApproach() {
+  const locale = await requestLocale();
+  const t = labels(locale);
+  const content = localizedContent(locale);
+  const paragraphs = content.home.whyChoose.split(/(?<=\.)\s+/);
   return (
     <section
       data-motion-section
@@ -16,8 +21,8 @@ export function FirmApproach() {
       <SculptureSlot chapter="approach" />
       <div className="chapter-copy chapter-copy-right">
         <SectionHeading section="approach" />
-        <dl className="published-statistics" aria-label="خبرة رواد القانون والصحة">
-          {publishedStatistics.value.map(({ label, value }) => {
+        <dl className="published-statistics" aria-label={t.experience}>
+          {content.statistics.map(({ label, value }) => {
             const [number, unit] = value.split(' ');
             return (
               <div className="statistic" key={label}>
@@ -39,7 +44,7 @@ export function FirmApproach() {
             </p>
           ))}
           <a className="editorial-link" href={company.contacts.phone.href}>
-            <span>تواصل معنا</span>
+            <span>{t.contact}</span>
             <span aria-hidden="true">↖</span>
           </a>
         </div>

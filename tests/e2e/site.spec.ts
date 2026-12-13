@@ -71,6 +71,10 @@ for (const id of pages) {
       }, scale);
       for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
+        if (scale === 1 && (id === 'terms' || id === 'privacy') && width >= 1280)
+          expect(
+            (await page.locator('.legal-introduction').boundingBox())!.width,
+          ).toBeGreaterThanOrEqual(640);
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth),
           `${id} ${width}px ${scale * 100}%`,
@@ -173,12 +177,8 @@ test('encoded legal links, genuine 404s, English safeguards and legacy sitemap e
     encodeURI(encodeURI(routes.terms.ar)),
     encodeURI(encodeURI(routes.privacy.ar)),
     '/unknown/nested/',
-    '/en/',
-    '/en/about/',
-    '/en/services/',
-    '/en/contact/',
-    '/en/terms/',
-    '/en/privacy/',
+    '/en/unknown/',
+    '/en/about/unknown/',
     '/src/content/en/secondary.draft.json',
   ])
     expect((await request.get(path)).status()).toBe(404);

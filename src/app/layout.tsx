@@ -1,3 +1,5 @@
+import '@/styles/corporate.css';
+import { requestLocale } from '@/lib/i18n/request-locale';
 import { documentAttributes } from '@/config/locales';
 import { RouteFocus } from '@/components/navigation/RouteFocus';
 import { connection } from 'next/server';
@@ -6,18 +8,19 @@ import { arabicFont, englishFont } from '@/styles/fonts';
 import '@/styles/globals.css';
 import { foundationMetadata } from '@/lib/seo/metadata';
 
-export const generateMetadata = foundationMetadata;
+export const generateMetadata = async () => foundationMetadata(await requestLocale());
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Per-request CSP nonces cannot be shared through prerendered/cached HTML.
   await connection();
+  const locale = await requestLocale();
   return (
     <html
-      {...documentAttributes('ar')}
-      className={`${arabicFont.variable} ${englishFont.variable}`}
+      {...documentAttributes(locale)}
+      className={`corporate-site ${arabicFont.variable} ${englishFont.variable}`}
     >
       <body>
-        <SkipLink />
+        <SkipLink locale={locale} />
         <RouteFocus />
         {children}
       </body>

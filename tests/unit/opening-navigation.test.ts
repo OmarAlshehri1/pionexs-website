@@ -16,12 +16,12 @@ describe('opening content and navigation contracts', () => {
       'contact',
     ]);
   });
-  it('keeps all six rebuilt Arabic routes local and English drafts unavailable', () => {
+  it('keeps all six rebuilt Arabic routes local and English review routes available without publication', () => {
     expect(navigationHref('home')).toBe('/');
     expect(navigationHref('about')).toBe('/about/');
     expect(navigationHref('services')).toBe('/services/');
     expect(navigationHref('contact')).toBe('/contact/');
     expect(navigationHref('privacy')).toBe('/1سياسة-الخصوصية/');
-    expect(navigationHref('home', 'en')).toBeUndefined();
+    expect(navigationHref('home', 'en')).toBe('/en/');
   });
 });

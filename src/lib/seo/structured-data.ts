@@ -1,3 +1,6 @@
+import type { Locale } from '@/config/locales';
+import { labels } from '@/content/ui';
+import { englishPracticeDraft } from '@/content/en/practice.draft';
 import { routes, type RouteId } from '@/config/routes';
 import { company } from '@/content/company';
 import { servicePageAreas } from '@/content/ar/pages';
@@ -23,13 +26,13 @@ export function serializeStructuredData(value: unknown): string {
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
 }
-export function pageStructuredData(id: RouteId) {
-  const url = new URL(routes[id].ar, origin).href;
+export function pageStructuredData(id: RouteId, locale: Locale = 'ar') {
+  const url = new URL(routes[id][locale], origin).href;
   const page = {
     '@type': id === 'about' ? 'AboutPage' : id === 'contact' ? 'ContactPage' : 'WebPage',
     '@id': `${url}#webpage`,
-    name: id === 'home' ? company.displayName.ar : routes[id].label,
-    inLanguage: 'ar',
+    name: id === 'home' ? company.displayName[locale] : labels(locale)[id],
+    inLanguage: locale,
     url,
     isPartOf: { '@id': `${origin}/#website` },
     about: { '@id': `${origin}/#organization` },
@@ -45,9 +48,9 @@ export function pageStructuredData(id: RouteId) {
         '@type': 'WebSite',
         '@id': `${origin}/#website`,
         url: `${origin}/`,
-        name: company.displayName.ar,
+        name: company.displayName[locale],
         alternateName: company.displayName.en,
-        inLanguage: 'ar',
+        inLanguage: locale,
         publisher: { '@id': `${origin}/#organization` },
       },
       page,
@@ -58,13 +61,18 @@ export function pageStructuredData(id: RouteId) {
               '@type': 'BreadcrumbList',
               '@id': `${url}#breadcrumb`,
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: routes.home.label, item: `${origin}/` },
-                { '@type': 'ListItem', position: 2, name: routes[id].label, item: url },
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: labels(locale).home,
+                  item: new URL(routes.home[locale], origin).href,
+                },
+                { '@type': 'ListItem', position: 2, name: labels(locale)[id], item: url },
               ],
             },
           ]),
       ...(id === 'services'
-        ? servicePageAreas.map((area) => ({
+        ? (locale === 'en' ? englishPracticeDraft.value : servicePageAreas).map((area) => ({
             '@type': 'Service',
             '@id': `${url}#${area.id}-service`,
             url: `${url}#${area.id}`,

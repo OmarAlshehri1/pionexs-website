@@ -1,4 +1,6 @@
 'use client';
+import type { Locale } from '@/config/locales';
+import { labels } from '@/content/ui';
 import { useEffect, useSyncExternalStore } from 'react';
 import { motionPaused, setMotionPaused, subscribeMotionPreference } from './motion-preference';
 const serverPaused = () => false;
@@ -10,7 +12,7 @@ function subscribeReduced(listener: () => void) {
   return () => media.removeEventListener('change', listener);
 }
 const reducedSnapshot = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-export function SceneMotionControl() {
+export function SceneMotionControl({ locale = 'ar' }: { locale?: Locale }) {
   const hydrated = useSyncExternalStore(subscribeHydrated, hydratedSnapshot, serverPaused);
   const paused = useSyncExternalStore(subscribeMotionPreference, motionPaused, serverPaused);
   const reduced = useSyncExternalStore(subscribeReduced, reducedSnapshot, serverPaused);
@@ -20,19 +22,19 @@ export function SceneMotionControl() {
   }, [paused, reduced]);
   return (
     <details className="footer-preferences" hidden={!hydrated}>
-      <summary>تفضيلات العرض</summary>
+      <summary>{labels(locale).preferences}</summary>
       <button
         className="scene-motion-control"
         hidden={!hydrated}
         type="button"
-        aria-label="إيقاف الحركة التلقائية للمجسم"
+        aria-label={labels(locale).pause}
         aria-pressed={paused || reduced}
         disabled={reduced}
         onClick={() => setMotionPaused(!paused)}
       >
         <span className="motion-control-icon" aria-hidden="true" />
         <span className="motion-control-label" aria-hidden="true">
-          {reduced || paused ? 'الحركة متوقفة' : 'إيقاف الحركة'}
+          {reduced || paused ? labels(locale).paused : labels(locale).pauseLabel}
         </span>
       </button>
     </details>

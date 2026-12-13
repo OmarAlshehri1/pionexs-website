@@ -1,15 +1,19 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
 import { BrandPresentation } from '@/features/brand-presentation/BrandPresentation';
 import { PageShell } from './PageShell';
 import { company } from '@/content/company';
 import { ExternalLink } from '@/components/ui/ExternalLink';
-export function ContactPage() {
+export async function ContactPage() {
+  const locale = await requestLocale();
+  const t = labels(locale);
   return (
     <PageShell page="contact">
       <header id="page-top" className="contact-masthead" tabIndex={-1}>
         <span className="page-edition" aria-hidden="true">
           04 / 06
         </span>
-        <h1>تواصل معنا</h1>
+        <h1>{t.contact}</h1>
       </header>
       <div className="contact-arrival">
         <div className="contact-sculpture">
@@ -23,7 +27,7 @@ export function ContactPage() {
           data-motion-section
         >
           <h2 id="channels-title" data-motion-item="heading">
-            قنوات التواصل
+            {t.channels}
           </h2>
           <a className="directory-phone" href={company.contacts.phone.href}>
             <bdi>
@@ -37,7 +41,7 @@ export function ContactPage() {
             <bdi>{company.contacts.email.address}</bdi>
             <span aria-hidden="true">↖</span>
           </a>
-          <nav className="directory-social" aria-label="حسابات التواصل الاجتماعي">
+          <nav className="directory-social" aria-label={t.social}>
             <ExternalLink href={company.contacts.social.x}>
               <span lang="en">X</span>
             </ExternalLink>
@@ -55,15 +59,15 @@ export function ContactPage() {
         data-motion-section
       >
         <div>
-          <p className="office-city">{company.contacts.office.city}</p>
+          <p className="office-city">{t.city}</p>
           <h2 id="office-title" data-motion-item="heading">
-            موقعنا
+            {t.location}
           </h2>
         </div>
         <address>
-          {company.contacts.office.description}
+          {t.office}
           <ExternalLink href={company.contacts.office.map}>
-            الموقع على الخريطة <span aria-hidden="true">↗</span>
+            {t.map} <span aria-hidden="true">↗</span>
           </ExternalLink>
         </address>
       </section>

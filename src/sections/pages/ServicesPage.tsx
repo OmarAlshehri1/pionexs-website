@@ -1,16 +1,21 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
+import { localizedContent } from '@/content/localized';
 import { BrandPresentation } from '@/features/brand-presentation/BrandPresentation';
 import { PracticeIndex } from '@/sections/home/PracticeIndex';
 import { PageShell } from './PageShell';
-import { secondary, servicePageAreas } from '@/content/ar/pages';
-export function ServicesPage() {
+export async function ServicesPage() {
+  const locale = await requestLocale();
+  const t = labels(locale);
+  const content = localizedContent(locale);
   return (
     <PageShell page="services">
       <header id="page-top" className="services-masthead" tabIndex={-1}>
         <span className="page-edition" aria-hidden="true">
           03 / 06
         </span>
-        <h1>خدماتنا</h1>
-        <p>{secondary.servicesLead}</p>
+        <h1>{t.services}</h1>
+        <p>{content.secondary.servicesLead}</p>
       </header>
       <div className="services-atlas">
         <div className="services-sculpture">
@@ -18,7 +23,7 @@ export function ServicesPage() {
         </div>
         <PracticeIndex destination="" namespace="services" />
       </div>
-      {servicePageAreas.map((area, index) => (
+      {content.serviceAreas.map((area, index) => (
         <section
           key={area.id}
           id={area.id}

@@ -1,6 +1,6 @@
 import { canonicalOrigin } from './site';
 import { readEnvironment, type SiteEnvironment } from './environment';
-import { locales } from './locales';
+import { locales, type Locale } from './locales';
 import { routes, type RouteId } from './routes';
 
 /** Code-reviewed release gate. Environment variables alone can never enable indexing. */
@@ -41,13 +41,19 @@ export function publicationPolicy(
 export function currentPublication(env = readEnvironment()) {
   return publicationPolicy(
     env,
-    (Object.keys(routes) as RouteId[]).map((id) => ({
-      path: routes[id].ar,
-      implemented: routes[id].implemented,
-      published: routes[id].published,
-      indexable: routes[id].indexable,
-      contentApproved: locales.ar.contentApproved && routes[id].contentApproved,
-    })),
+    (Object.keys(routes) as RouteId[]).flatMap((id) =>
+      (Object.keys(locales) as Locale[]).map((locale) => ({
+        path: routes[id][locale],
+        implemented:
+          routes[id].implemented && routes[id].implementedLocales.some((value) => value === locale),
+        published: routes[id].published,
+        indexable: routes[id].indexable,
+        contentApproved:
+          locales[locale].contentApproved &&
+          routes[id].contentApproved &&
+          (locale === 'ar' || routes[id].translationApproved),
+      })),
+    ),
     indexingAuthorized,
   );
 }

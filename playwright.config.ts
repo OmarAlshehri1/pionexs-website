@@ -19,6 +19,7 @@ export default defineConfig({
         'autonomous.spec.ts',
         'refinement.spec.ts',
         'production.spec.ts',
+        'bilingual.spec.ts',
       ],
   fullyParallel: true,
   outputDir: development ? 'test-results/development' : 'test-results/production',

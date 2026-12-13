@@ -3,7 +3,8 @@ import type { SceneReview } from '@/features/brand-3d/art-direction';
 import { BrandEnhancement } from '@/features/brand-3d/BrandEnhancement';
 import { BrandSymbol } from '@/components/brand/BrandSymbol';
 
-/** Essential original symbol remains server-rendered underneath an optional lazy canvas. */
+/** The original visual fallback remains server-rendered. Localized accessible identity
+ * is provided by the header; the sculpture and its fallback are decorative. */
 export function BrandPresentation({
   review,
   profile = 'home',
@@ -14,6 +15,7 @@ export function BrandPresentation({
   return (
     <div
       className="brand-presentation"
+      aria-hidden="true"
       data-scene-profile={profile}
       data-brand-presentation="enhanced"
       data-scene="static"

@@ -1,0 +1,525 @@
+/* Owner-authorized corporate refinement. Physical art columns do not mirror with language. */
+.corporate-site {
+  --weight-bold: 600;
+}
+.corporate-site body {
+  font-size: var(--ui-body);
+  line-height: 1.9;
+}
+.corporate-site[lang='en'] body {
+  line-height: 1.7;
+}
+.corporate-site :is(h1, h2, h3) {
+  font-weight: 600;
+}
+.corporate-site[lang='ar'] :is(h1, h2, h3, p, li, dt, label, a, button) {
+  letter-spacing: normal;
+}
+.corporate-site .global-header {
+  --header-height: 6.5rem;
+}
+.corporate-site .header-line {
+  gap: 1.5rem;
+}
+.corporate-site .header-brand {
+  inline-size: 13rem;
+  block-size: 5.5rem;
+}
+.corporate-site .global-links {
+  gap: clamp(1.25rem, 2.2vw, 2.75rem);
+}
+.corporate-site .global-links a {
+  font-size: var(--ui-navigation);
+  font-weight: 500;
+}
+.language-switch {
+  display: flex;
+  direction: ltr;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.language-switch a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-underline-offset: 0.4em;
+}
+.language-switch [aria-current] {
+  color: var(--brand-sand);
+}
+.corporate-site .mobile-menu-panel > .language-switch {
+  margin-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--brand-paper) 24%, transparent);
+  padding-top: 0.75rem;
+}
+.corporate-site .home-journey .hero-opening {
+  margin: 0;
+  padding: clamp(3rem, 5vw, 5rem) var(--opening-gutter);
+  min-height: min(52rem, calc(100svh - 6.5rem));
+  min-block-size: min(52rem, calc(100svh - 6.5rem));
+  gap: 2rem 6vw;
+  align-content: center;
+  overflow: hidden;
+}
+.corporate-site .hero-photograph {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.corporate-site .hero-photograph img {
+  width: 100%;
+  height: 100%;
+  max-inline-size: none;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+.corporate-site .home-journey .hero-opening::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(14 37 28 / 90%) 0%,
+    rgb(20 47 39 / 77%) 36%,
+    rgb(20 47 39 / 35%) 73%,
+    rgb(20 47 39 / 28%) 100%
+  );
+}
+.corporate-site .home-journey .hero-title-group {
+  align-self: end;
+}
+.corporate-site .home-journey .hero-title {
+  line-height: 1.5;
+}
+.corporate-site .home-journey .hero-line-1 {
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+.corporate-site .home-journey :is(.hero-line-2, .hero-line-3) {
+  font-size: var(--ui-hero);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.corporate-site .home-journey .hero-line-3 {
+  margin-block: 0 1.25rem;
+}
+.corporate-site .home-journey .hero-line-4 {
+  font-size: var(--ui-body);
+  font-weight: 400;
+  line-height: 1.9;
+  max-width: 30em;
+}
+.corporate-site .home-journey .hero-details {
+  max-width: 38em;
+  justify-self: stretch;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+.corporate-site .home-journey .hero-details p {
+  max-width: 34em;
+}
+.corporate-site .hero-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.35em;
+  font-size: 0.875rem;
+}
+.corporate-site .home-journey .hero-contact-link {
+  font-weight: 500;
+  margin-block-start: 1.5rem;
+}
+.corporate-site .home-journey {
+  --chapter-gap: clamp(8rem, 11vw, 11rem);
+}
+.corporate-site .home-journey .homepage-section {
+  padding-block-end: clamp(4rem, 7vw, 7rem);
+}
+.corporate-site .home-journey .home-section-heading {
+  margin-bottom: 2rem;
+}
+.corporate-site .home-journey .home-section-number {
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.corporate-site .home-journey .home-section-title {
+  font-weight: 600;
+  font-size: clamp(1.875rem, 3vw, 3rem);
+  line-height: 1.55;
+}
+.corporate-site .home-journey .company-editorial {
+  gap: 2.5rem;
+}
+.corporate-site .home-journey .company-values-composition {
+  order: 0;
+  margin: 0;
+}
+.corporate-site .home-journey .company-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+.corporate-site .home-journey .company-values li {
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.corporate-site .home-journey .company-values li + li::before {
+  content: '/';
+  padding-inline-end: 1rem;
+  color: var(--tone-champagne);
+}
+.corporate-site .home-journey .company-copy {
+  order: 1;
+  max-width: 36em;
+  line-height: 2;
+}
+.corporate-site .home-journey .company-copy p + p {
+  font-size: 1em;
+}
+.corporate-site .home-journey .published-statistics {
+  margin-block: 2rem 2.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.corporate-site .home-opening.home-journey .statistic .statistic-number {
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.corporate-site .home-journey .statistic dt {
+  font-size: var(--ui-label);
+  line-height: 1.7;
+}
+.corporate-site .home-journey .approach-copy {
+  line-height: 2;
+}
+.corporate-site .home-journey .practice-areas {
+  border-block-end: 0;
+}
+.corporate-site .practice-option label {
+  font-weight: 400;
+  line-height: 1.8;
+}
+.corporate-site .practice-option input:checked + label {
+  font-weight: 600;
+}
+.corporate-site .practice-panel .practice-panel-title {
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+.corporate-site .practice-panel p {
+  max-width: 36em;
+  line-height: 1.9;
+}
+.corporate-site .home-journey .process-stages li {
+  padding-block: 1.5rem;
+}
+.corporate-site .home-journey .process-stages h3 {
+  font-size: var(--ui-step);
+  line-height: 1.65;
+  font-weight: 600;
+}
+.corporate-site .home-journey .process-stages p {
+  max-width: 34em;
+  line-height: 1.9;
+}
+.corporate-site .home-journey .contact-closing h3 {
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.7;
+}
+.corporate-site .site-footer {
+  line-height: 1.9;
+}
+.corporate-site .site-footer h2 {
+  font-weight: 500;
+}
+.corporate-site .secondary-page :is(.identity-masthead, .services-masthead, .contact-masthead) h1 {
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.corporate-site .secondary-page .page-section h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.65;
+}
+.corporate-site .secondary-page .page-prose {
+  max-width: 40em;
+  line-height: 2;
+}
+.corporate-site .secondary-page .founder-profile > p {
+  line-height: 2;
+}
+.corporate-site .secondary-page .founder-profile h3 {
+  font-size: clamp(1.375rem, 2.1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.8;
+}
+.corporate-site .secondary-page .service-items {
+  font-size: var(--ui-body);
+  line-height: 1.9;
+}
+.corporate-site .secondary-page .legal-document {
+  padding-inline: clamp(1.25rem, 6vw, 6rem);
+  max-width: 75rem;
+  margin-inline: auto;
+}
+.corporate-site .legal-document p {
+  line-height: 2.1;
+  max-width: 48em;
+}
+.corporate-site .legal-section h2 {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+}
+.corporate-site .legal-section {
+  padding-block: 2rem;
+}
+.corporate-site[lang='en']
+  :is(
+    .hero-title-group,
+    .hero-details,
+    .chapter-copy,
+    .global-links,
+    .page-prose,
+    .practice-index,
+    .service-chapter,
+    .legal-document,
+    .founder-profile,
+    .office-section
+  ) {
+  direction: ltr;
+}
+.corporate-site[lang='en'] .hero-title {
+  line-height: 1.2;
+}
+.corporate-site[lang='en'] .home-journey :is(.hero-line-2, .hero-line-3) {
+  line-height: 1.18;
+  font-size: clamp(2.5rem, 4vw, 4.25rem);
+}
+.corporate-site[lang='en'] .home-journey .hero-line-1 {
+  font-size: 1.125rem;
+}
+.corporate-site[lang='en'] .home-journey .hero-line-4 {
+  line-height: 1.65;
+}
+.corporate-site[lang='en'] .home-journey :is(.company-copy, .approach-copy, .closing-copy) {
+  line-height: 1.8;
+}
+.corporate-site[lang='en'] .home-journey .home-section-title {
+  line-height: 1.3;
+}
+.corporate-site[lang='en'] :is(.page-edition, .practice-position) {
+  text-align: left;
+}
+.corporate-site[lang='en'] .home-journey .statistic .statistic-number {
+  justify-self: left;
+}
+.corporate-site[lang='en'] :is(.page-prose, .founder-profile > p, .legal-document p) {
+  line-height: 1.8;
+}
+.corporate-site[lang='en'] .practice-option label {
+  line-height: 1.5;
+}
+@media (max-width: 1119px) {
+  .corporate-site .header-language {
+    display: none;
+  }
+  .corporate-site .global-header {
+    --header-height: 5.5rem;
+  }
+  .corporate-site .header-brand {
+    inline-size: 11rem;
+    block-size: 4.75rem;
+  }
+  .corporate-site .home-opening.home-journey .statistic .statistic-number {
+    font-size: clamp(1.75rem, 3.3vw, 3rem);
+  }
+}
+@media (min-width: 1120px) {
+  .corporate-site .header-language {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .corporate-site .global-header {
+    --header-height: 5rem;
+  }
+  .corporate-site .header-line {
+    gap: 1rem;
+  }
+  .corporate-site .header-brand {
+    inline-size: 10rem;
+    block-size: 4.5rem;
+  }
+  .corporate-site .home-journey .hero-opening {
+    min-height: 0;
+    min-block-size: 0;
+    padding: 2rem var(--opening-gutter) 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'sculpture' 'details';
+    gap: 1.5rem;
+  }
+  .corporate-site .hero-photograph img {
+    object-position: 50% center;
+  }
+  .corporate-site .home-journey .hero-opening::before {
+    background: linear-gradient(
+      180deg,
+      rgb(14 37 28 / 82%),
+      rgb(20 47 39 / 65%) 44%,
+      rgb(20 47 39 / 32%) 64%,
+      rgb(20 47 39 / 82%)
+    );
+  }
+  .corporate-site .home-journey :is(.hero-line-2, .hero-line-3) {
+    font-size: var(--ui-hero-mobile);
+  }
+  .corporate-site .home-journey .hero-line-1 {
+    font-size: 1rem;
+  }
+  .corporate-site .home-journey .hero-details {
+    font-size: 0.875rem;
+  }
+  .corporate-site .home-journey .homepage-section {
+    padding-block: 2.5rem 3.5rem;
+  }
+  .corporate-site .home-journey .home-section-heading {
+    margin-bottom: 1.5rem;
+  }
+  .corporate-site .home-journey .home-section-title {
+    font-size: clamp(1.625rem, 6.8vw, 2rem);
+  }
+  .corporate-site .home-journey .company-editorial {
+    gap: 1.5rem;
+  }
+  .corporate-site .home-journey .company-copy {
+    line-height: 1.95;
+  }
+  .corporate-site .home-journey .company-values {
+    gap: 0.5rem 1rem;
+  }
+  .corporate-site .home-journey .company-values li {
+    font-size: 1rem;
+  }
+  .corporate-site .home-journey .company-values li + li::before {
+    padding-inline-end: 0.75rem;
+  }
+  .corporate-site .home-journey .published-statistics {
+    gap: 0.75rem;
+    margin-block: 1.75rem;
+  }
+  .corporate-site .home-opening.home-journey .statistic .statistic-number {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+  .corporate-site .home-journey .process-stages li {
+    padding-block: 1.25rem;
+  }
+  .corporate-site .secondary-page .page-section h2 {
+    font-size: 1.625rem;
+    margin-bottom: 1.75rem;
+  }
+  .corporate-site .legal-document {
+    padding-inline: var(--opening-gutter);
+  }
+  .corporate-site .legal-section {
+    gap: 1rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+  .corporate-site[lang='en'] .home-journey :is(.hero-line-2, .hero-line-3) {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+  }
+  .corporate-site[lang='en'] .global-links {
+    direction: ltr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corporate-site .home-journey {
+    --chapter-gap: 3rem;
+  }
+}
+
+/* English follows its own reading flow while the art keeps its deliberate physical column. */
+.corporate-site[lang='en']
+  .secondary-page
+  :is(
+    .identity-masthead,
+    .services-masthead,
+    .contact-masthead,
+    .profile-composition > .page-prose,
+    .about-values,
+    .contact-directory,
+    .office-section,
+    .service-chapter,
+    .legal-document,
+    .page-opening-copy
+  ) {
+  direction: ltr;
+  text-align: start;
+}
+.corporate-site[lang='en'] .secondary-page :is(.identity-masthead, .services-masthead) h1 {
+  grid-column: 1;
+}
+.corporate-site[lang='en'] .secondary-page :is(.identity-masthead, .services-masthead) > p {
+  grid-column: 2;
+}
+.corporate-site[lang='en'] .footer-columns,
+.corporate-site[lang='en'] .footer-colophon {
+  direction: ltr;
+  text-align: start;
+}
+.corporate-site[lang='en'] .secondary-page .page-prose,
+.corporate-site[lang='en'] .secondary-page .founder-profile > p {
+  text-align: start;
+}
+@media (max-width: 767px) {
+  .corporate-site[lang='en'] .secondary-page :is(.identity-masthead, .services-masthead) > p {
+    grid-column: 1;
+  }
+}
+
+.corporate-site .hero-values span {
+  opacity: 1;
+  font-weight: 500;
+}
+/* The language action stays fully reachable in short native menu viewports. */
+@media (max-width: 1119px) and (max-height: 499px) {
+  .corporate-site .mobile-menu[open] .mobile-menu-panel {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+    background: var(--brand-forest);
+  }
+  .corporate-site .mobile-menu-panel .global-links {
+    gap: 0.125rem;
+  }
+  .corporate-site .mobile-menu-panel .global-links a {
+    font-size: 1.125rem;
+    line-height: 1.35;
+    min-block-size: 44px;
+    padding: 0;
+  }
+  .corporate-site .mobile-menu-panel > .language-switch {
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+  }
+}
+
+.corporate-site[lang='en'] bdi[lang='ar'] {
+  font-family: var(--font-arabic), Arial, sans-serif;
+}

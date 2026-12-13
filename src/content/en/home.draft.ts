@@ -1,6 +1,6 @@
 import type { HomeCopy, SourcedContent } from '../types';
 
-// Unapproved editorial translation. Never import this file into a public route.
+// Owner authorizes local/staging review rendering; production publication remains unapproved.
 export const englishIntroductionDraft = {
   locale: 'en',
   status: 'draft',

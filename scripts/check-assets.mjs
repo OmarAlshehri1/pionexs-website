@@ -15,6 +15,15 @@ for (const { file, sha256 } of manifest.derivatives) {
     throw new Error(`Asset differs from reviewed provenance: ${file}`);
   }
 }
+const media = JSON.parse(readFileSync('public/media/provenance.json', 'utf8'));
+for (const { file, sha256 } of media.derivatives) {
+  if (
+    createHash('sha256')
+      .update(readFileSync(`public/media/${file}`))
+      .digest('hex') !== sha256
+  )
+    throw new Error(`Media differs from approved local provenance: ${file}`);
+}
 for (const file of readdirSync('public/brand').filter((file) => file.endsWith('.svg'))) {
   const svg = readFileSync(`public/brand/${file}`, 'utf8');
   if (

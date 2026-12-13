@@ -1,8 +1,11 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { localizedContent } from '@/content/localized';
 import { SourceText } from '@/components/ui/SourceText';
-import { secondary } from '@/content/ar/pages';
 import { PageShell, PageOpening } from './PageShell';
-export function LegalPage({ document }: { document: 'terms' | 'privacy' }) {
-  const data = secondary.legal[document];
+export async function LegalPage({ document }: { document: 'terms' | 'privacy' }) {
+  const locale = await requestLocale();
+  const content = localizedContent(locale);
+  const data = content.secondary.legal[document];
   return (
     <PageShell page={document}>
       <PageOpening profile="legal" number={document === 'terms' ? '05' : '06'} title={data.title} />

@@ -1,13 +1,15 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
+import { localizedContent } from '@/content/localized';
 import { SculptureSlot } from './SculptureSlot';
-import { arabicIntroduction, homepageClosingTitle } from '@/content/ar/home';
 import { company } from '@/content/company';
 import { SectionHeading } from './SectionHeading';
 
-export function ContactClosing() {
-  const prefix = homepageClosingTitle.slice(
-    0,
-    homepageClosingTitle.indexOf(company.displayName.ar),
-  );
+export async function ContactClosing() {
+  const locale = await requestLocale();
+  const t = labels(locale);
+  const content = localizedContent(locale);
+  const prefix = t.closingPrefix;
   return (
     <section
       data-motion-section
@@ -22,9 +24,9 @@ export function ContactClosing() {
         <div className="closing-copy" data-motion-item="heading">
           <h3>
             <span className="closing-prefix">{prefix}</span>
-            <span>{company.displayName.ar}</span>
+            <span>{company.displayName[locale]}</span>
           </h3>
-          <p>{arabicIntroduction.value.closing}</p>
+          <p>{content.home.closing}</p>
         </div>
         <a data-motion-item="copy" className="contact-number" href={company.contacts.phone.href}>
           <bdi>

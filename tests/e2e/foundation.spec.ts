@@ -171,7 +171,7 @@ test('preview cannot index or advertise unimplemented/localized routes', async (
   expect(html).not.toContain('Bringing together specialist');
   expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('<loc>');
-  for (const path of ['/en/', '/definitely-missing/', '/dev/typography/']) {
+  for (const path of ['/en/unknown/', '/definitely-missing/', '/dev/typography/']) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });

@@ -1,3 +1,5 @@
+import englishReview from '@/content/en/secondary.draft.json';
+import { labels } from '@/content/ui';
 import type { Metadata } from 'next';
 import { readEnvironment } from '@/config/environment';
 import { locales, type Locale } from '@/config/locales';
@@ -21,10 +23,13 @@ export function canonicalFor(id: RouteId, locale: Locale, env = readEnvironment(
     : undefined;
 }
 
-export function foundationMetadata(): Metadata {
+export function foundationMetadata(locale: Locale = 'ar'): Metadata {
   const env = readEnvironment();
-  const title = company.displayName.ar;
-  const description = 'الموقع التعريفي لرواد القانون والصحة في الطائف.';
+  const title = company.displayName[locale];
+  const description =
+    locale === 'ar'
+      ? 'الموقع التعريفي لرواد القانون والصحة في الطائف.'
+      : 'The PIONEERS law & healthcare website in Taif.';
   return {
     metadataBase: new URL(env.origin),
     title,
@@ -34,17 +39,17 @@ export function foundationMetadata(): Metadata {
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
     openGraph: {
       type: 'website',
-      locale: 'ar_SA',
+      locale: locale === 'ar' ? 'ar_SA' : 'en_GB',
       title,
       description,
-      siteName: company.displayName.ar,
+      siteName: company.displayName[locale],
     },
     // No canonical/alternates/share image for an unpublished design study.
   };
 }
 
-export function homeMetadata(): Metadata {
-  return pageMetadata('home');
+export function homeMetadata(locale: Locale = 'ar'): Metadata {
+  return pageMetadata('home', locale);
 }
 
 export const pageDescriptions: Record<RouteId, string> = {
@@ -57,18 +62,21 @@ export const pageDescriptions: Record<RouteId, string> = {
   terms: 'الشروط والأحكام المنشورة لاستخدام موقع رواد القانون والصحة.',
   privacy: 'سياسة الخصوصية المنشورة وبيانات التواصل الخاصة بموقع رواد القانون والصحة.',
 };
-export function pageMetadata(id: RouteId): Metadata {
+export function pageMetadata(id: RouteId, locale: Locale = 'ar'): Metadata {
   const title =
-    id === 'home'
-      ? 'رواد القانون والصحة | المحاماة والاستشارات القانونية'
-      : `${routes[id].label} | ${company.displayName.ar}`;
-  const description = pageDescriptions[id];
+    locale === 'en'
+      ? englishReview.metadataTitles[id]
+      : id === 'home'
+        ? 'رواد القانون والصحة | المحاماة والاستشارات القانونية'
+        : `${labels(locale)[id]} | ${company.displayName[locale]}`;
+  const description =
+    locale === 'en' ? englishReview.metadata[id].replace(/^Published /, '') : pageDescriptions[id];
   const env = readEnvironment();
   const publication = currentPublication(env);
-  const canonical = canonicalFor(id, 'ar', env);
-  const index = publication.paths.includes(routes[id].ar);
+  const canonical = canonicalFor(id, locale, env);
+  const index = publication.paths.includes(routes[id][locale]);
   return {
-    ...foundationMetadata(),
+    ...foundationMetadata(locale),
     title,
     description,
     robots: { index, follow: index, googleBot: { index, follow: index } },
@@ -78,10 +86,10 @@ export function pageMetadata(id: RouteId): Metadata {
     twitter: { card: 'summary', title, description },
     openGraph: {
       type: 'website',
-      locale: 'ar_SA',
+      locale: locale === 'ar' ? 'ar_SA' : 'en_GB',
       title,
       description,
-      siteName: company.displayName.ar,
+      siteName: company.displayName[locale],
     },
   };
 }

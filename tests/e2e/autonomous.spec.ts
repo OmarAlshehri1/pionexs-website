@@ -39,7 +39,16 @@ test('keyboard pause freezes persistent motion and lighting, survives reload, an
   await page.keyboard.press('Enter');
   await expect(control).toHaveAttribute('aria-pressed', 'true');
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.mouse.move(5, 130);
   await page.waitForTimeout(2000);
+  // Navigation/pointer settling is independent of the paused autonomous clock.
+  await expect
+    .poll(async () => {
+      const before = (await canvasData(page)).frames;
+      await page.waitForTimeout(250);
+      return (await canvasData(page)).frames === before;
+    })
+    .toBe(true);
   const a = await canvasData(page);
   await page.mouse.move(5, 130);
   await page.mouse.move(6, 135);

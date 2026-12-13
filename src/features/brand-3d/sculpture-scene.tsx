@@ -189,13 +189,13 @@ function Sculpture({
           y:
             base.y +
             choreography.y +
-            (journey ? travel * 0.34 : 0) +
+            (journey ? travel * 0.17 : 0) +
             idle.y +
             (profile.yaw + controls.selection * profile.selectionYaw),
           z:
             base.z +
             choreography.z +
-            (journey ? Math.sin(controls.scroll * Math.PI * 4) * 0.045 : 0) +
+            (journey ? Math.sin(controls.scroll * Math.PI * 4) * 0.025 : 0) +
             idle.z,
           offsetY: journey ? idle.offsetY : choreography.offsetY,
           scale: journey ? 1 - Math.sin(controls.scroll * Math.PI * 3) * 0.035 : choreography.scale,
@@ -445,6 +445,12 @@ export async function mountSculpture(
           : Math.max(0, Math.min(1, (scrollY - heroTop) / (heroHeight * 0.8)));
     wake();
   };
+  const journeyUpdate = () => {
+    const next = Number(stage.dataset.journeyProgress ?? 0);
+    const changed = Math.abs(next - controls.scroll) > 0.0001;
+    controls.scroll = next;
+    if (changed && controls.active && controls.paused) wake();
+  };
   let unsubscribeScroll = () => {};
   const heroResize = new ResizeObserver(measureHero);
   async function configure() {
@@ -492,6 +498,7 @@ export async function mountSculpture(
     document.removeEventListener('change', selectPractice);
     document.removeEventListener('pointermove', pointer);
     stage.removeEventListener('pointerleave', leave);
+    stage.removeEventListener('brandjourneyupdate', journeyUpdate);
     unsubscribeScroll();
     heroResize.disconnect();
     document.removeEventListener('visibilitychange', active);
@@ -607,6 +614,7 @@ export async function mountSculpture(
     document.addEventListener('change', selectPractice);
     document.addEventListener('pointermove', pointer, { passive: true });
     stage.addEventListener('pointerleave', leave, { passive: true });
+    if (stage.closest('.home-journey')) stage.addEventListener('brandjourneyupdate', journeyUpdate);
     measureHero();
     heroResize.observe(stage.closest('.hero-opening') ?? stage);
     unsubscribeScroll = subscribeScroll(scroll);

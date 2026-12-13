@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('global navigation uses implemented internal destinations without exposing English', async ({
+test('global navigation preserves Arabic destinations and exposes the approved English review switch', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -21,7 +21,8 @@ test('global navigation uses implemented internal destinations without exposing 
       `/${slug}/`,
     );
   }
-  await expect(page.getByRole('link', { name: 'English', exact: true })).toHaveCount(0);
+  await expect(page.locator('.header-language a')).toHaveAttribute('href', '/en/');
+  await expect(page.locator('.header-language [aria-current]')).toHaveText('AR');
   await expect(navigation.getByRole('link', { name: 'الرئيسية', exact: true })).toHaveAttribute(
     'aria-current',
     'page',

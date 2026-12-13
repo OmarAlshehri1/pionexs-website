@@ -1,8 +1,13 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { labels } from '@/content/ui';
+import { routes } from '@/config/routes';
 import '@/styles/pages.css';
 import Link from 'next/link';
 import { GlobalHeader } from '@/components/layout/GlobalHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-export default function NotFound() {
+export default async function NotFound() {
+  const locale = await requestLocale();
+  const t = labels(locale);
   return (
     <div className="home-opening secondary-page page-not-found">
       <GlobalHeader current={null} />
@@ -11,11 +16,11 @@ export default function NotFound() {
           <p className="chapter-index" aria-hidden="true">
             404
           </p>
-          <h1>الصفحة غير موجودة</h1>
-          <p>يمكنك العودة إلى الصفحة الرئيسية أو تصفح خدماتنا.</p>
-          <nav className="directory-social" aria-label="استعادة التصفح">
-            <Link href="/">الصفحة الرئيسية</Link>
-            <Link href="/services/">خدماتنا</Link>
+          <h1>{t.notFound}</h1>
+          <p>{t.notFoundText}</p>
+          <nav className="directory-social" aria-label={t.recovery}>
+            <Link href={routes.home[locale]}>{t.home}</Link>
+            <Link href={routes.services[locale]}>{t.services}</Link>
           </nav>
         </section>
       </main>

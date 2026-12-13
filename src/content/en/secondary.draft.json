@@ -3,7 +3,7 @@
   "status": "draft",
   "productionConfirmationRequired": true,
   "reviewNotes": [
-    "Company prose and legal translations require owner approval; legal translations also require specialist review and are not approved legal documents. The previously approved English display name and VelonWeb credit retain their approval, without enabling an English locale.",
+    "Company prose and legal translations require owner approval; legal translations also require specialist review and are not approved legal documents. The previously approved English display name and VelonWeb credit retain their approval, without approving public English publication. Local/staging rendering is authorized for review.",
     "Partner names remain in Arabic pending owner-approved transliteration. Published qualifications, experience periods and conference counts remain unsubstantiated.",
     "British Institute identity, unusual service categorization, legal identity names, cookies, automatic login, comments, payments and advertising provisions require owner/legal review.",
     "Street rendering and office/map consistency require owner review.",
@@ -157,7 +157,7 @@
       ]
     }
   },
-  "servicesLead": "We provide comprehensive legal services in Taif based on professionalism, speed and precision in handling all types of cases.",
+  "servicesLead": "We provide comprehensive legal services in Taif, with professionalism, efficiency and careful attention to every case.",
   "contact": {
     "title": "Contact us",
     "channels": "Contact us",

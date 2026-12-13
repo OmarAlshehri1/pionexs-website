@@ -1,9 +1,11 @@
 'use client';
 
+import type { Locale } from '@/config/locales';
+import { labels } from '@/content/ui';
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Native nonmodal disclosure: useful without JS, no misleading dialog/focus trap. */
-export function MobileMenu({ children }: { children: ReactNode }) {
+export function MobileMenu({ children, locale = 'ar' }: { children: ReactNode; locale?: Locale }) {
   const details = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   const focusWithin = useRef(false);
@@ -66,8 +68,12 @@ export function MobileMenu({ children }: { children: ReactNode }) {
         }
       }}
     >
-      <summary ref={summary} aria-label="القائمة الرئيسية" aria-controls="mobile-global-navigation">
-        <span className="menu-toggle-label">القائمة</span>
+      <summary
+        ref={summary}
+        aria-label={labels(locale).menuName}
+        aria-controls="mobile-global-navigation"
+      >
+        <span className="menu-toggle-label">{labels(locale).menu}</span>
         <span className="menu-toggle-lines" aria-hidden="true" />
       </summary>
       <div
@@ -78,7 +84,7 @@ export function MobileMenu({ children }: { children: ReactNode }) {
             details.current.open = false;
         }}
       >
-        <nav aria-label="التنقل الرئيسي للجوال">{children}</nav>
+        <nav aria-label={labels(locale).mobileNavigation}>{children}</nav>
       </div>
     </details>
   );

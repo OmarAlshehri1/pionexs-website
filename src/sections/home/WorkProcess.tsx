@@ -1,8 +1,11 @@
+import { requestLocale } from '@/lib/i18n/request-locale';
+import { localizedContent } from '@/content/localized';
 import { SculptureSlot } from './SculptureSlot';
-import { arabicIntroduction } from '@/content/ar/home';
 import { SectionHeading } from './SectionHeading';
 
-export function WorkProcess() {
+export async function WorkProcess() {
+  const locale = await requestLocale();
+  const content = localizedContent(locale);
   return (
     <section
       data-motion-section
@@ -15,7 +18,7 @@ export function WorkProcess() {
       <div className="chapter-copy chapter-copy-right">
         <SectionHeading section="process" />
         <ol className="process-stages">
-          {arabicIntroduction.value.process.map((step, index) => (
+          {content.home.process.map((step, index) => (
             <li key={step.title}>
               <span className="process-number" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
