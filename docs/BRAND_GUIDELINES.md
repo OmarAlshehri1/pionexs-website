@@ -57,3 +57,7 @@ Tajawal/Manrope are licensed interim website adaptations, not official identity 
 ## Phase 03 identity application
 
 The prepared symbol is unchanged. The supplied expanded lockup is displayed as a warm-white CSS mask preserving its original alpha and proportions, a one-color digital adaptation without retyped lettering. No new asset licence, photo or font was introduced. Tajawal/Manrope remain after rendered hero evaluation. The cast shadow mixes 65% forest with 35% black; inverse hairlines use 18% warm white. These derived presentation values are not new official palette entries. Official sand text on forest retains 5.91:1 contrast; decorative shadow does not carry information.
+
+## Final corporate refinement — current override
+
+Owner explicitly replaces the interim body/display fonts with official IBM Plex Sans Arabic and IBM Plex Sans (400/500/600). Logo typography, proportions, official colors and sculpture source geometry remain unchanged. See [typography](TYPOGRAPHY.md) and [font licence/provenance](../licenses/fonts/README.md). The source hero visual is owner-approved for local design review with responsive WebP crops; it is not verified authentic office photography. Public-use rights remain unresolved. This supersedes historical statements above that no image is delivered or that Tajawal/Manrope are current.

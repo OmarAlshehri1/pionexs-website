@@ -1,4 +1,6 @@
-# Production approval register — Phase 09A
+> Current final refinement: twelve AR/EN local/staging pages and IBM Plex are authorized for review. Owner visual approval is pending; new commits must not be pushed or redeployed. Hero visual is specifically approved for local design use, with no authenticity claim; public-use rights remain unresolved. English business/legal translations, original identity/claims/contact/media decisions, physical-device/AT and production/indexing approval remain separate gates.
+
+# Production approval register
 
 12 December 2026, Asia/Riyadh. Local implementation and observed publication are distinct from approval to publish or proof of a claim. The owner visually approves Phase 07D and accepts Phase 08 for hosted staging. GitHub/CI/preparation are authorized; Vercel, domain configuration and Search Console are owner-managed. Hosted acceptance, production business decisions and Phase 09B remain gated.
 
@@ -36,3 +38,14 @@ The old WordPress Contact form is not migrated: the authorized rebuilt applicati
 ## Phase 09A owner steering
 
 07D visual approval and 08 staging-baseline acceptance are explicit; they do not approve registered identity, statistics/credentials, contact preferences, office/map, policy wording, telephone/email form replacement, asset/lockup/media rights, final fonts or manual-device/accessibility outcomes. Owner took over Vercel/domain/Search Console. GitHub CI success does not approve domain cutover, indexing or 09B. Exact deployment/release checklist: [Phase 09A handoff](PHASE_09A_HANDOFF.md).
+
+## Final refinement decisions
+
+| Item                     | Authorized now                                                                                 | Remaining gate                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Typography               | Official IBM Plex Sans Arabic / Sans 400/500/600; OFL and hashes retained                      | Owner visual acceptance; original Shamel remains excluded                                          |
+| Hero visual              | Owner-approved supplied library/desk scene; optimized responsive local derivatives             | Public-use rights; never present as verified office photography                                    |
+| Additional photography   | Read-only inspection; no uncertain additional asset shipped                                    | Original authentic company photographs and owner clearance                                         |
+| Bilingual implementation | Six English local/staging routes, server HTML, native AR/EN switches, complete review register | Legal/business terminology, transliterations, registered form and translation publication approval |
+| Git/deployment           | Preserve 46 commits, meaningful validated local increments                                     | Owner final visual approval before push/redeployment; no account/DNS/WordPress changes             |
+| Indexing                 | Noindex, empty sitemap, closed publication flags                                               | Explicit production release and approved locale/route/translation/indexing changes together        |

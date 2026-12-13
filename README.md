@@ -1,3 +1,5 @@
+> Current work: final corporate/bilingual refinement is local only, pending owner visual approval. Twelve AR/EN review routes, IBM Plex typography and an owner-approved hero design asset are implemented. No push/redeployment/indexing is authorized. See [final review](docs/FINAL_BILINGUAL_REVIEW.md) for current evidence and limitations; earlier phase records remain historical.
+
 # Pionexs — PIONEERS law & healthcare
 
 Arabic-first Next.js website for **رواد القانون والصحة** in Taif. The owner visually approves Phase 07D and accepts Phase 08 as the engineering baseline for staging. Phase 09A covers verified GitHub publication, actual hosted CI and deployment preparation. **Vercel deployment, domain configuration and Search Console are now owner-managed. Stop before Phase 09B.** No production-domain connection, DNS/WordPress change, indexing, English publication, tracking or purchase is authorized.

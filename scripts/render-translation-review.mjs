@@ -1,7 +1,8 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import ts from 'typescript';
-// Offline content-only compilation. No draft module is imported by a website route.
-async function content(file) {
+import { format, resolveConfig } from 'prettier';
+// Offline review export; the website separately gates draft rendering by environment and approval.
+async function content(file, bindings = {}) {
   const source = await readFile(file, 'utf8');
   const code = ts
     .transpileModule(source, {
@@ -9,7 +10,11 @@ async function content(file) {
     })
     .outputText.replace(/^import .*;\s*$/gm, '');
   return import(
-    `data:text/javascript;base64,${Buffer.from(`const defineSections = value => value;\n${code}`).toString('base64')}`
+    `data:text/javascript;base64,${Buffer.from(
+      `const defineSections = value => value;\n${Object.entries(bindings)
+        .map(([key, value]) => `const ${key}=${JSON.stringify(value)};`)
+        .join('\n')}\n${code}`,
+    ).toString('base64')}`
   );
 }
 const [ar, en, ha, he, pe] = await Promise.all([
@@ -19,12 +24,30 @@ const [ar, en, ha, he, pe] = await Promise.all([
   content('src/content/en/home.draft.ts'),
   content('src/content/en/practice.draft.ts'),
 ]);
+const { ui } = await content('src/content/ui.ts');
+const opening = await content('src/content/ar/opening.ts', {
+  arabicIntroduction: ha.arabicIntroduction,
+});
+const { localizedContent } = await content('src/content/localized.ts', {
+  arabicIntroduction: ha.arabicIntroduction,
+  practiceAreas: ha.practiceAreas,
+  homeSections: ha.homeSections,
+  publishedStatistics: ha.publishedStatistics,
+  homeFooter: ha.homeFooter,
+  secondary: ar,
+  servicesOrder: ['commercial', 'civil', 'criminal', 'administrative', 'medical', 'personal'],
+  ...opening,
+  englishIntroductionDraft: he.englishIntroductionDraft,
+  englishPracticeDraft: pe.englishPracticeDraft,
+  englishSecondary: en,
+});
+const rendered = localizedContent('en');
 const groups = [];
 const add = (title, source, rows, legal = false) => groups.push({ title, source, rows, legal });
 const home = ha.arabicIntroduction.value,
   draft = he.englishIntroductionDraft.value;
 add('Home', 'https://pionexs.com/', [
-  ['Hero', home.hero, draft.hero],
+  ['Rendered hero', home.hero, rendered.heroLines.join(' ')],
   ['Introduction', home.about, draft.about],
   ...home.values.map((v, i) => ['Value', v, draft.values[i]]),
   ['Rationale', home.whyChoose, draft.whyChoose],
@@ -44,7 +67,7 @@ add('Home', 'https://pionexs.com/', [
     ['Process title', s.title, draft.process[i].title],
     ['Process description', s.description, draft.process[i].description],
   ]),
-  ['Closing heading', ha.homepageClosingTitle, 'Learn about PIONEERS law & healthcare'],
+  ['Closing heading', ha.homepageClosingTitle, `${ui.en.closingPrefix}PIONEERS law & healthcare`],
   ['Closing', home.closing, draft.closing],
 ]);
 add('About', 'https://pionexs.com/about/', [
@@ -95,7 +118,7 @@ add('Contact and shared navigation/footer', 'https://pionexs.com/contact/', [
   ['Footer heading', 'أهم الصفحات', en.footer.pages],
   ['Footer heading', 'مجالاتنا', en.footer.practices],
   ['Return', 'العودة إلى البداية', en.footer.return],
-  ['Copyright', ha.homeFooter.value.copyright, en.footer.copyright],
+  ['Copyright', ha.homeFooter.value.copyright, rendered.footer.copyright],
   ['Approved credit wording', 'تصميم وتطوير VelonWeb', en.footer.credit],
   [
     'Social / map destinations',
@@ -155,7 +178,31 @@ add('Page headings and proposed metadata', 'https://pionexs.com/', [
   ...Object.entries(en.metadata).map(([id, value]) => [
     'Meta description',
     awaitedMetadata[id],
-    value,
+    value.replace(/^Published /, ''),
+  ]),
+]);
+add(
+  'Interface and recovery',
+  'Localized interface; translation approval pending',
+  Object.entries(ui.ar).map(([key, value]) => [key, value, ui.en[key]]),
+);
+add(
+  'Rendered metadata titles',
+  'Local/staging metadata; publication approval pending',
+  Object.entries(en.metadataTitles).map(([id, title]) => [
+    'Title',
+    id === 'home'
+      ? 'رواد القانون والصحة | المحاماة والاستشارات القانونية'
+      : `${ui.ar[id]} | رواد القانون والصحة`,
+    title,
+  ]),
+);
+add('Rendered section labels and hero support', 'https://pionexs.com/', [
+  ['Hero support', `${opening.heroSupport}.`, rendered.heroSupport],
+  ...ha.homeSections.map((section, i) => [
+    'Section label',
+    section.label,
+    rendered.sections[i].label,
   ]),
 ]);
 const md = (value) => String(value).replaceAll('|', '\\|').replaceAll('\n', ' ');
@@ -166,16 +213,22 @@ const escape = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 const notice =
-  'DRAFT — COMPANY/LEGAL TRANSLATIONS REQUIRE OWNER APPROVAL. Prior English display-name/credit wording approval is retained; locale publication remains disabled. Legal translations require specialist review and are not approved legal documents. Published facts/qualifications/statistics are not independently substantiated. Arabic wording remains authoritative for review. No public English routes, language switch, sitemap or hreflang.';
-let markdown = `# Complete bilingual content review — Phase 07\n\n${notice}\n\n${en.reviewNotes.map((n) => `- ${n}`).join('\n')}\n`;
+  'DRAFT — COMPANY/LEGAL TRANSLATIONS REQUIRE OWNER APPROVAL. Prior English display-name/credit wording approval is retained; locale publication remains disabled. Legal translations require specialist review and are not approved legal documents. Published facts/qualifications/statistics are not independently substantiated. Arabic wording remains authoritative for review. English routes and equivalent-page switches are enabled for local/staging review only. Actual production English, public indexing, canonical, sitemap and hreflang publication remain gated.';
+let markdown = `# Complete bilingual content review — final corporate refinement\n\n${notice}\n\n${en.reviewNotes.map((n) => `- ${n}`).join('\n')}\n`;
 for (const g of groups)
   markdown += `\n## ${g.title}${g.legal ? ' — LEGAL DRAFT' : ''}\n\nSource: ${g.source}\n\n| Item | Arabic source | Proposed English draft |\n| --- | --- | --- |\n${g.rows.map(([label, a, e]) => `| ${md(label)} | ${md(a)} | ${md(e)} |`).join('\n')}\n`;
-await writeFile('docs/BILINGUAL_REVIEW.md', markdown);
-await mkdir('artifacts/phase07/drafts', { recursive: true });
 await writeFile(
-  'artifacts/phase07/drafts/index.html',
+  'docs/BILINGUAL_REVIEW.md',
+  await format(markdown, {
+    ...(await resolveConfig('docs/BILINGUAL_REVIEW.md')),
+    parser: 'markdown',
+  }),
+);
+await mkdir('artifacts/final-bilingual/drafts', { recursive: true });
+await writeFile(
+  'artifacts/final-bilingual/drafts/index.html',
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNAPPROVED bilingual review</title><style>body{overflow-wrap:anywhere;font:18px/1.9 system-ui;margin:0;background:#fff9f7;color:#224d3d}main{max-width:1400px;margin:auto;padding:32px}h1{font-size:36px}aside{background:#e3c7a7;padding:24px}article{padding:24px 0;border-bottom:1px solid #224d3d}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}small{display:block;margin-top:16px}@media(max-width:700px){.pair{grid-template-columns:1fr}main{padding:20px}}</style><main><h1>Bilingual review · UNAPPROVED DRAFT</h1><aside>${escape(notice)}</aside>${groups.map((g) => `<section><h2>${escape(g.title)}${g.legal ? ' · LEGAL DRAFT' : ''}</h2><p>${escape(g.source)}</p>${g.rows.map(([label, a, e]) => `<article><small>${escape(label)} · ${label === 'Approved credit wording' ? 'APPROVED WORDING / LOCALE UNPUBLISHED' : label === 'Company display name' ? 'APPROVED DISPLAY NAME / REGISTRATION UNVERIFIED' : 'DRAFT'}</small><div class="pair"><div lang="ar" dir="rtl">${escape(a)}</div><div lang="en" dir="ltr">${escape(e)}</div></div></article>`).join('')}</section>`).join('')}</main></html>`,
 );
 console.log(
-  `Prepared ${groups.length} groups, ${groups.reduce((n, g) => n + g.rows.length, 0)} paired review rows. No public imports/routes.`,
+  `Prepared ${groups.length} groups, ${groups.reduce((n, g) => n + g.rows.length, 0)} paired review rows. Local/staging review only; production approval gates remain closed.`,
 );

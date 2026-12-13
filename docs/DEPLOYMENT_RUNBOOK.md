@@ -1,6 +1,8 @@
+> Current boundary: final refinement is local only. Do not push or redeploy until owner visual approval; Vercel, DNS, WordPress and Search Console remain owner-managed. Use the Phase 09A manual settings only after the new local commit set is approved. English review is implemented but production translation/publication/indexing gates remain closed.
+
 # Deployment, migration, monitoring and rollback preparation
 
-**Current boundary: Phase 09A GitHub push, actual CI and deployment preparation are authorized. The owner visually approved 07D and accepted 08 for staging, then took over Vercel deployment, domain configuration and Search Console manually. Do not attempt further Vercel authentication/deployment or start 09B.** No domain/DNS/WordPress/indexing/tracking change is authorized. The Phase 08 sequence below remains the baseline release preparation; the [Phase 09A handoff](PHASE_09A_HANDOFF.md) supplies current exact manual hosting/indexing settings and actual GitHub evidence.
+**Historical Phase 09A boundary: Phase 09A GitHub push, actual CI and deployment preparation are authorized. The owner visually approved 07D and accepted 08 for staging, then took over Vercel deployment, domain configuration and Search Console manually. Do not attempt further Vercel authentication/deployment or start 09B.** No domain/DNS/WordPress/indexing/tracking change is authorized. The Phase 08 sequence below remains the baseline release preparation; the [Phase 09A handoff](PHASE_09A_HANDOFF.md) supplies current exact manual hosting/indexing settings and actual GitHub evidence.
 
 ## Release prerequisites and evidence
 
@@ -47,4 +49,4 @@ Potential future events: `telephone_click`, `email_click`, `practice_selected`, 
 
 ## Future English activation
 
-Follow the exact implementation/approval sequence in [SEO strategy](SEO_STRATEGY.md). Current English drafts are not route imports, indexable pages or an English layout. Do not enable a language switch or hreflang until real localized counterparts exist and legal/translation approval is explicit.
+Follow the exact implementation/approval sequence in [SEO strategy](SEO_STRATEGY.md). The twelve localized review pages and equivalent-page switches now exist. English drafts render only for authorized local/staging review and are guarded in actual production. Before public English activation obtain legal/business/translation approval, then review locale approval, per-route translation/publication flags and indexing authorization together. Keep previews noindex and access-protected; release only approved counterparts into reciprocal hreflang/sitemap. See [English boundary](ENGLISH_DRAFTS.md).

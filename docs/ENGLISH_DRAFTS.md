@@ -1,20 +1,22 @@
-# English draft review scope
+# English content and publication boundary
 
-The owner authorizes translation preparation, not publication. English display naming **PIONEERS law & healthcare** is approved; all translated company prose remains unapproved.
+The owner explicitly authorizes **complete English rendering for local and staging review** across all six pages. Arabic remains default and authoritative. Display name **PIONEERS law & healthcare** is approved; registration, company terminology and legal translations remain unapproved.
 
-Implemented draft records:
+Server-only `src/content/localized.ts` adapts the source-backed home/practice drafts and `secondary.draft.json`. `src/content/ui.ts` supplies navigation, footer, labels and recovery text. All six English pages use the same server-first section components as Arabic. Draft imports remain restricted in authored route/component layers; the central adapter is the deliberate review boundary.
 
-- `src/content/en/home.draft.ts`: hero/introduction, three values, published rationale, four process steps and closing CTA narrative, translated from the Arabic homepage source.
-- `src/content/en/practice.draft.ts`: six practice families, homepage descriptions and all 30 published services. Unusual water-damage wording remains in the source criminal category with an explicit review note.
+| Arabic               | English review  |
+| -------------------- | --------------- |
+| `/`                  | `/en/`          |
+| `/about/`            | `/en/about/`    |
+| `/services/`         | `/en/services/` |
+| `/contact/`          | `/en/contact/`  |
+| `/1الشروط-والأحكام/` | `/en/terms/`    |
+| `/1سياسة-الخصوصية/`  | `/en/privacy/`  |
 
-Records carry `locale: en`, `status: draft`, source URL and `productionConfirmationRequired: true`. No public route imports them; ESLint restricts draft imports into routes/components, English content availability is false, and there are no `/en/` pages or English sitemap/hreflang entries. The foundation's neutral English type-study sentence is a specimen, not a translated company claim.
+Native AR/EN links preserve the equivalent page and reload the root document so language/direction are correct. The proxy derives locale from the actual URL, overriding supplied locale headers. English review is available only outside actual production; production recovery falls back to available Arabic. No English page becomes publicly approved through a review-availability flag.
 
-Proposed navigation translations for review: Home / About us / Our services / Contact us; Terms and conditions / Privacy policy. Preserve the approved brand name as supplied. Telephone numbers, the published `inf@pionexs.com`, statistics (800+, 200+, 8+ years) and source address must not be altered or extrapolated during translation. Exact registered English naming, an English street-address rendering, and English transliterations of partner names require owner review; they are not invented here.
+`en.contentApproved`, every English route's `translationApproved`, route publication/indexability and the global indexing authorization remain closed. Review output has noindex headers/meta, empty sitemap and no canonical/hreflang. Future approval requires coordinated environment, locale, route, translation and indexing gates; reciprocal alternates include only genuinely approved implemented pages. Do not enable indexing by changing only a Vercel variable. Follow [deployment runbook](DEPLOYMENT_RUNBOOK.md) and the final review before release.
 
-Detailed about biographies, contact form labels/validation and legal notices require a later page-specific bilingual/legal review before those pages can become English production content. The Phase 02 draft records establish the homepage/services translation architecture; they are not an assertion that the entire six-page site has approved English coverage. Retain the Arabic source inventory as the factual baseline and review any shortening or terminology changes before publication.
+The complete paired [bilingual register](BILINGUAL_REVIEW.md) includes legal provisions, services, metadata and interface strings. Regenerate with `scripts/render-translation-review.mjs`; offline HTML is `artifacts/final-bilingual/drafts/index.html`. It is a review artifact, not a publication approval.
 
-## Phase 07 complete review draft
-
-All six source pages and shared navigation/footer now have paired English drafts in [BILINGUAL_REVIEW.md](BILINGUAL_REVIEW.md), 151 review rows including complete legal provisions and proposed metadata. Source records: `src/content/en/home.draft.ts`, `practice.draft.ts`, and `secondary.draft.json`. Regenerate with `scripts/render-translation-review.mjs`; the additional readable HTML review is ignored at `artifacts/phase07/drafts/index.html`, opened directly as a local file. It is a review document, not an English app route. No production component imports draft data.
-
-Partner names remain Arabic pending approved transliteration; biographies/qualifications/experience counts need owner confirmation. Legal translations require specialist review and are not approved legal documents. Privacy/terms retain differing source identity names and unverified processing provisions. Locale helpers cover RTL/LTR, route paths and availability; explicit implemented locales list Arabic only. English app routes/templates remain unavailable until approved translation and implementation, not merely a language-switch toggle. Production metadata/alternate/sitemap guards remain closed.
+Preserve `inf@pionexs.com`, telephone, source address, 800+/200+/8+ and all 30 service descriptions. Partner names remain Arabic pending approved transliteration. Unusual source water-damage wording remains in its published criminal category. Owner review is needed for biographies/qualifications, claims, English address and registered entity form. Legal/privacy wording needs specialist approval and operational accuracy review before public publication. No new contact form, unverified hours, person, credential or English legal entity has been invented.

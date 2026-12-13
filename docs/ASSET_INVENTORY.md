@@ -56,3 +56,11 @@ No source brand/font asset was added or modified. The process echo masks with th
 ## Phase 07 asset status
 
 Original approved brand geometry/lockup and the three licensed OFL font exceptions are unchanged; integrity checks pass. No new photo, portrait, stock, restricted font, source identity original or reference capture entered Git. Secondary pages use typography and existing identity only. Generated 89 screenshots/two recordings/offline bilingual HTML and the verified 95-file ZIP remain ignored local evidence. Complete legacy-media migration and pending Shamel/photography/expanded-vector rights/exports remain production gates; see [production register](PRODUCTION_APPROVAL_REGISTER.md).
+
+## Final refinement asset register — current
+
+Six official, unmodified IBM WOFF2 files replace the three earlier font files in current delivery. IBM revision, source URL, size, SHA-256 and full OFL notices are in `licenses/fonts`; original logo/symbol hashes are unchanged. Original source identity files, restricted fonts and private client documents remain excluded.
+
+Owner specifically approves the supplied wide library/desk image as a **visual design asset**, not verified authentic office photography. Source SHA-256, 2048×512 dimensions, authorization boundary and derivative hashes/crop are recorded in `public/media/provenance.json`. Desktop uses 1920/1280 WebP, mobile a 768×512 crop from the original. The image appeared on the official WordPress homepage during read-only inspection, which proves observed publication only. No rights assignment or authenticity inference follows. Original source files were not modified.
+
+The other library image appears rendered; the branded-wall photo appears photographed but has no explicit publication clearance. Neither is shipped. No extra stock, invented office, AI replacement, portrait or reference artwork was introduced. Additional authentic photography and public-use rights remain owner gates. Reference captures stay private under ignored discovery and are excluded from Git and the delivery archive.

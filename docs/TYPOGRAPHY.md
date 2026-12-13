@@ -1,6 +1,18 @@
-# Phase 02 typography selection
+# Current corporate typography — 12 December 2026
 
-Status: licensed interim implementation for local foundation review; official Shamel web licensing remains a production decision. The owner explicitly authorized a close licensed substitute, so it does not block Phase 02.
+Owner explicitly selects IBM Plex Sans Arabic and IBM Plex Sans for the final bilingual refinement. This supersedes the earlier Tajawal/Manrope visual choice recorded below. Exact official source revision, SHA-256 hashes and full OFL notices are in [font permissions](../licenses/fonts/README.md).
+
+Use 400 body, 500 navigation/actions and 600 headings; no artificial bold or Arabic letter spacing. Body leading is 1.9, responsive headline sizing is recalculated for Plex, prose widths are controlled, and English reading flow is explicit without mirroring the physical right sculpture. Original logo artwork is untouched. The 800+, 200+ and 8+ figures retain indivisible number/suffix layout. Arabic proper names within English biographies retain Arabic shaping while approved transliterations remain pending.
+
+Six unmodified upstream WOFF2 files total 290,588 bytes (previous source set: 95,544). Arabic keeps complete upstream coverage; English uses IBM's own Latin1 files. No local font subsetting or embedded-program extraction. Next local-font uses swap, adjusted Arial fallback, explicit weights, no synthesized styles and no preload of unused language faces. Actual per-route font requests and layout shifts are measured separately; source size is not transfer size or a zero-CLS guarantee.
+
+Review covers all twelve local/staging pages, seven widths, joined Arabic forms, paragraphs, legal documents, navigation, English/Arabic direction and mixed-script names. The current local preview is port 3100; development-only specimens remain absent from production builds. Final owner visual approval and translated legal/business approval are still pending. See [final review](FINAL_BILINGUAL_REVIEW.md) for executed evidence.
+
+---
+
+# Typography system
+
+Historical Phase 02 status: licensed interim implementation for local foundation review; official Shamel web licensing remains a production decision. The owner explicitly authorized a close licensed substitute, so it does not block Phase 02.
 
 ## Rendered comparison
 

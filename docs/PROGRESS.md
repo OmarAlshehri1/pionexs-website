@@ -1,3 +1,17 @@
+# Final corporate and bilingual refinement — local review complete
+
+Updated: **13 December 2026, Asia/Riyadh**. All twelve Arabic/English review pages, equivalent-page language switching, official self-hosted IBM Plex (400/500/600), responsive approved hero imagery, corporate section hierarchy and continuous desktop/mobile sculpture choreography are implemented and locally validated. The supplied image is a visual design asset, **not verified authentic office photography**; public-use rights remain open. Original Arabic routes, wording, statistics, brand geometry and all 46 baseline commits are preserved.
+
+Strict checks and production build pass; **47 unit/component, 381 full production-browser, six development and 171 final focused browser checks pass**. The final focused run follows the decorative accessibility correction. Dependency audit reports zero vulnerabilities. Actual production raw HTML blocks all six unapproved English routes with real localized 404 recovery; previews stay noindex. Hosted CI for these new changes has not run because pushing is withheld.
+
+Actual visual review covers **190 final screenshots at seven widths**, twelve baseline comparisons, eight browsing recordings and a 206-pair translation register. **28 complete final Lighthouse audits: mobile 92–98, desktop 100, accessibility/best practices 100; SEO 63 from deliberate noindex.** Maximum lab LCP is 3.122s, so the 2.5s target is not met uniformly on mobile homepages. Official Plex increases font bytes above the earlier budget; exact costs and limitations are recorded rather than hidden.
+
+[Final review report](FINAL_BILINGUAL_REVIEW.md) contains route inventory, sources/licences, corrections, complete measurements, test evidence and owner-operated deployment settings. Local preview: <http://127.0.0.1:3100/> / <http://127.0.0.1:3100/en/>. Curated archive: `artifacts/final-bilingual/pionexs-final-bilingual-visual-review.zip`; offline gallery: `artifacts/final-bilingual/review/index.html`.
+
+**Stop for owner visual approval. No push, redeployment, Vercel authentication, DNS/WordPress/Search Console change or indexing.** Translation/legal/business, public-image rights, contact/claim, migration/backup and physical-device/assistive-technology/hosted performance gates remain. Local implementation `c49037b` and the separate evidence/tooling/documentation increment bring the history to **48 commits**; exact final hashes are in the delivery summary and Git history. The offline gallery loads all 206 image elements and all eight recordings; links, filter behavior and exported private paths are verified.
+
+## Preserved Phase 09A record
+
 # Project progress — Phase 09A GitHub engineering and manual deployment handoff
 
 Updated: **12 December 2026, Asia/Riyadh**. Owner visually approves 07D and accepts 08 as the engineering baseline for staging. The owner subsequently takes over Vercel authentication/deployment, domain configuration and Search Console. Agent scope is GitHub audit/push, actual CI/fixes and repository/manual deployment readiness. **Stop before Phase 09B.** All 44 baseline commits are preserved; two genuine increments bring the handoff to **46**. No Vercel project/deployment, domain/DNS/WordPress/indexing/tracking/English-publication change.
