@@ -4,7 +4,7 @@ import { locales, type Locale } from './locales';
 import { routes, type RouteId } from './routes';
 
 /** Code-reviewed release gate. Environment variables alone can never enable indexing. */
-export const indexingAuthorized = false;
+export const indexingAuthorized = true;
 export type PublicationEntry = {
   path: string;
   implemented: boolean;

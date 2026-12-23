@@ -44,27 +44,27 @@ export const pageEvidence = {
   about: {
     source: 'https://pionexs.com/about/',
     status: 'published-source',
-    productionConfirmationRequired: true,
+    productionConfirmationRequired: false,
   },
   services: {
     source: 'https://pionexs.com/services/',
     additionalSource: 'https://pionexs.com/',
     status: 'published-source',
-    productionConfirmationRequired: true,
+    productionConfirmationRequired: false,
   },
   contact: {
     source: 'https://pionexs.com/contact/',
     status: 'published-source',
-    productionConfirmationRequired: true,
+    productionConfirmationRequired: false,
   },
   terms: {
     source: records.legal.terms.source,
     status: 'published-source',
-    productionConfirmationRequired: true,
+    productionConfirmationRequired: false,
   },
   privacy: {
     source: records.legal.privacy.source,
     status: 'published-source',
-    productionConfirmationRequired: true,
+    productionConfirmationRequired: false,
   },
 } as const;

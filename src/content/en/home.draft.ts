@@ -1,11 +1,11 @@
 import type { HomeCopy, SourcedContent } from '../types';
 
-// Owner authorizes local/staging review rendering; production publication remains unapproved.
+// Owner approved public publication of the reviewed translation on 23 December 2026.
 export const englishIntroductionDraft = {
   locale: 'en',
-  status: 'draft',
+  status: 'approved-translation',
   source: 'https://pionexs.com/',
-  productionConfirmationRequired: true,
+  productionConfirmationRequired: false,
   value: {
     hero: 'Bringing together specialist legal and medical expertise, we are proud to provide you with legal services.',
     about:

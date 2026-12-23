@@ -39,7 +39,7 @@ export const publishedStatistics = {
   locale: 'ar',
   status: 'published-source',
   source: 'https://pionexs.com/',
-  productionConfirmationRequired: true,
+  productionConfirmationRequired: false,
   value: [
     { label: 'استشارة قانونية', value: '800+' },
     { label: 'قضية ناجحة', value: '200+' },
@@ -62,7 +62,7 @@ export const practiceAreas = {
   status: 'published-source',
   source: 'https://pionexs.com/services/',
   additionalSources: ['https://pionexs.com/'],
-  productionConfirmationRequired: true,
+  productionConfirmationRequired: false,
   value: [
     {
       id: 'civil',

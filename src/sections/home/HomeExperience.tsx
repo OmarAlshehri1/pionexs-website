@@ -25,8 +25,10 @@ export function HomeExperience({
     <div className="home-opening home-journey">
       <HomeMotion {...(concept ? { concept } : {})} />
       <GlobalHeader />
-      <div className="journey-layer">
-        <BrandPresentation {...(review ? { review } : {})} />
+      <div className="journey-viewport">
+        <div className="journey-layer">
+          <BrandPresentation {...(review ? { review } : {})} />
+        </div>
       </div>
       <SculptureJourney />
       <main id="main-content" tabIndex={-1}>

@@ -28,7 +28,7 @@ describe('production release contract', () => {
     ).toEqual([]);
     for (const key of ['implemented', 'published', 'indexable', 'contentApproved'] as const)
       expect(publicationPolicy(environment, [{ ...entry, [key]: false }], true).paths).toEqual([]);
-    expect(currentPublication(environment).canIndex).toBe(false);
+    expect(currentPublication(environment).paths).toHaveLength(12);
   });
   it('generates reciprocal canonical-language pairs only for indexable equivalents', () => {
     const environment = { stage: 'production', origin: 'https://pionexs.com' } as const;
@@ -43,6 +43,7 @@ describe('production release contract', () => {
       const expected = {
         ar: new URL(route.ar, environment.origin).href,
         en: new URL(route.en, environment.origin).href,
+        'x-default': new URL(route.ar, environment.origin).href,
       };
       expect(approvedAlternates(id, environment.origin, publication.paths)).toEqual(expected);
       expect(approvedAlternates(id, environment.origin, [route.ar])).toEqual({ ar: expected.ar });
@@ -60,7 +61,7 @@ describe('production release contract', () => {
     expect(
       currentPublication(
         readEnvironment({
-          SITE_ENV: 'production',
+          SITE_ENV: 'preview',
           APP_ORIGIN: 'https://pionexs.com',
           INDEXING_AUTHORIZED: 'true',
           NEXT_PUBLIC_INDEXING: 'true',

@@ -190,3 +190,7 @@ Raw HTTP verification also revealed the installed framework's page-thrown `notFo
 ## 23 December 2026 — final visual acceptance and manual launch preparation
 
 Owner confirms final visual approval and authorizes production-readiness checks, GitHub push and Actions verification. The owner retains all Vercel, DNS, Bluehost, WordPress and Search Console operations. The release contract remains gated pending explicit content/translation decisions, asset rights, legacy media disposition and operational verification. Hreflang now uses the same indexable path set as the canonical sitemap. Fresh public DNS confirms Cloudflare authority and an apex-dependent SPF mechanism. See [production launch readiness](PRODUCTION_LAUNCH.md).
+
+## 23 December 2026 — explicit production content and image approval
+
+Owner confirms all six Arabic pages and six English translations are approved for public publication, including legal policies, medical/legal terminology, names, statistics and contact details. Owner confirms the supplied hero image is cleared for public commercial use and accepts telephone/email/map contact actions replacing the WordPress enquiry form. Enable the twelve route publication/indexability flags and production-only SEO at the verified canonical origin. Preserve source wording and record owner approval independently of external factual/credential substantiation. Remaining media, backup, email and hosted validation gates continue to block traffic cutover.

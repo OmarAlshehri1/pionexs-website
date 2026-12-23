@@ -43,6 +43,14 @@ for (const id of ids) {
           nodes.every((n) => n instanceof HTMLImageElement && n.complete && n.naturalWidth > 0),
         ),
     ).toBe(true);
+    if (id === 'home') {
+      // Exercise immediate shrink from a positioned desktop scene before remeasurement.
+      await expect(page.locator('.home-journey')).toHaveAttribute('data-journey', 'desktop');
+      await expect(page.locator('.brand-presentation')).toHaveAttribute(
+        'data-journey-transition',
+        'settled',
+      );
+    }
     for (const width of [320, 390, 430, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       if ((id === 'terms' || id === 'privacy') && width >= 1024)

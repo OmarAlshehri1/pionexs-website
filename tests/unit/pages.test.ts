@@ -41,20 +41,20 @@ describe('six-page source preservation and publication', () => {
     expect(secondary.about.partners).toHaveLength(2);
     expect(secondary.about).not.toHaveProperty('mission');
     expect(drafts.about.paragraphs.length).toBe(secondary.about.paragraphs.length);
-    expect(drafts.status).toBe('draft');
-    expect(drafts.productionConfirmationRequired).toBe(true);
+    expect(drafts.status).toBe('approved-translation');
+    expect(drafts.productionConfirmationRequired).toBe(false);
   });
-  it('registers meaningful per-page sections and local routes while keeping review translations unapproved and indexing disabled', () => {
+  it('registers meaningful section definitions and owner-approved publication routes', () => {
     for (const id of Object.keys(routes) as RouteId[]) {
       expect(navigationHref(id)).toBe(routes[id].ar);
       expect(navigationHref(id, 'en')).toBe(routes[id].en);
-      expect(routes[id].published).toBe(false);
+      expect(routes[id].published).toBe(true);
     }
     expect(pageSections.contact.map((s) => s.id)).toEqual(['channels', 'office']);
     expect(pageSections.services.map((s) => s.id)).toEqual(servicePageAreas.map((a) => a.id));
     expect(documentAttributes('ar')).toEqual({ lang: 'ar', dir: 'rtl' });
     expect(documentAttributes('en')).toEqual({ lang: 'en', dir: 'ltr' });
-    expect(indexingAuthorized).toBe(false);
+    expect(indexingAuthorized).toBe(true);
   });
   it('allows only implemented, published, indexable, approved entries in a future authorized sitemap', () => {
     const eligible = {

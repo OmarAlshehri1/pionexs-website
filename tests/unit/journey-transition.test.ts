@@ -39,20 +39,23 @@ describe('interruptible sculpture response', () => {
   });
 });
 describe('English review and production boundary', () => {
-  it('allows English review only outside production until language approval', () => {
+  it('allows both approved locales in production and review', () => {
     for (const stage of ['local', 'test', 'preview'] as const)
       expect(localeAvailable('en', stage)).toBe(true);
-    expect(localeAvailable('en', 'production')).toBe(false);
+    expect(localeAvailable('en', 'production')).toBe(true);
     expect(localeAvailable('ar', 'production')).toBe(true);
   });
-  it('keeps every translation unapproved, without production canonicals or sitemap publication', () => {
+  it('publishes every approved equivalent only in the production indexing policy', () => {
     for (const id of Object.keys(routes) as (keyof typeof routes)[]) {
-      expect(routes[id].translationApproved).toBe(false);
-      expect(publicPath(id, 'en')).toBeUndefined();
+      expect(routes[id].translationApproved).toBe(true);
+      expect(publicPath(id, 'en')).toBe(routes[id].en);
     }
-    expect(publishedRoutes('en')).toEqual([]);
+    expect(publishedRoutes('en')).toHaveLength(6);
     expect(
       currentPublication({ stage: 'production', origin: 'https://pionexs.com' }).paths,
-    ).toEqual([]);
+    ).toHaveLength(12);
+    expect(currentPublication({ stage: 'preview', origin: 'https://pionexs.com' }).paths).toEqual(
+      [],
+    );
   });
 });

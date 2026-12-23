@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Final corporate/bilingual visual approval was granted on 23 December 2026. Production launch preparation, local validation, verified non-force GitHub push and GitHub Actions verification are authorized, preserving all 48 existing commits. Public publication/indexing remains subject to outstanding content, rights, migration and operational approvals in `docs/PRODUCTION_LAUNCH.md`.** Vercel, DNS, WordPress and Search Console remain owner-managed; no account/infrastructure changes.
+Current status: **Final corporate/bilingual visual approval was granted on 23 December 2026. Production launch preparation, local validation, verified non-force GitHub push and GitHub Actions verification are authorized, preserving all 48 existing commits. Owner explicitly approved public publication of all twelve pages, including claims, terminology, policies and contact details, public commercial hero use and replacement of the WordPress enquiry form. Production indexing implementation is authorized; domain cutover remains subject to legacy media and operational gates in `docs/PRODUCTION_LAUNCH.md`.** Vercel, DNS, WordPress and Search Console remain owner-managed; no account/infrastructure changes.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Replace the superseded hero-only threshold with the authorized continuous homepage sculpture journey; preserve source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.
@@ -13,7 +13,7 @@ Current status: **Final corporate/bilingual visual approval was granted on 23 De
 ## Content and brand
 
 - Preserve verified Arabic meaning, factual claims, practice areas, names, contact details and URLs. Read `docs/CONTENT_INVENTORY.md` and `docs/URL_MIGRATION.md` before changing content or routing.
-- Record source URL and evidence status. Separate observed publication from independent substantiation. Never invent statistics, qualifications, awards, testimonials, people, locations or opening hours. English drafts may render on the twelve authorized local/staging review pages. Keep legal/business terminology unapproved, noindex, and unavailable in actual production until per-language/per-route approval; never infer publication approval from review availability.
+- Record source URL and evidence status. Separate observed publication from independent substantiation. Never invent statistics, qualifications, awards, testimonials, people, locations or opening hours. The owner explicitly approved the twelve Arabic/English publication routes on 23 December 2026. Preserve the source wording and approved translations. Keep local/staging noindex and require production stage and canonical origin for indexing.
 - Resolve conflicting identity with the owner. Do not silently substitute Pionexs for PIONEERS, or infer a registered English company name.
 - Respect official geometry, colors and typography in `docs/BRAND_GUIDELINES.md`. Do not extract embedded font programs or assume web licensing. The owner authorizes a properly licensed close substitute for Shamel while its web rights are pending.
 - Keep originals, Illustrator/PDF identity books, client documents, restricted fonts, private paths and copyrighted reference captures outside Git.

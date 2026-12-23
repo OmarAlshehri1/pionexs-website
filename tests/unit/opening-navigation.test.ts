@@ -16,7 +16,7 @@ describe('opening content and navigation contracts', () => {
       'contact',
     ]);
   });
-  it('keeps all six rebuilt Arabic routes local and English review routes available without publication', () => {
+  it('keeps all six rebuilt Arabic and approved English routes local', () => {
     expect(navigationHref('home')).toBe('/');
     expect(navigationHref('about')).toBe('/about/');
     expect(navigationHref('services')).toBe('/services/');

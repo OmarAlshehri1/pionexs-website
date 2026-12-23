@@ -13,7 +13,7 @@ import { englishIntroductionDraft } from './en/home.draft';
 import { englishPracticeDraft } from './en/practice.draft';
 import englishSecondary from './en/secondary.draft.json';
 
-/** Owner-authorized local/staging translations; publication approval remains separate. */
+/** Owner-approved bilingual content; publication remains controlled by the environment and route policy. */
 export function localizedContent(locale: Locale) {
   const english = locale === 'en';
   const areas = english ? englishPracticeDraft.value : practiceAreas.value;

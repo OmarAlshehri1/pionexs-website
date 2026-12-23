@@ -1,6 +1,6 @@
 import { readEnvironment } from './environment';
 export type Locale = 'ar' | 'en';
-export type ReviewStatus = 'published-source' | 'draft';
+export type ReviewStatus = 'published-source' | 'draft' | 'approved-translation';
 
 export const locales = {
   ar: {
@@ -14,7 +14,7 @@ export const locales = {
     language: 'en',
     direction: 'ltr',
     label: 'English',
-    contentApproved: false,
+    contentApproved: true,
     reviewAvailable: true,
   },
 } as const;
@@ -23,7 +23,7 @@ export function documentAttributes(locale: Locale) {
   return { lang: locales[locale].language, dir: locales[locale].direction };
 }
 
-/** English is available for authorized review, never silently promoted to production. */
+/** Production locales require explicit content approval; review locales can render outside production. */
 export function localeAvailable(locale: Locale, stage = readEnvironment().stage) {
   return (
     locales[locale].contentApproved || (stage !== 'production' && locales[locale].reviewAvailable)

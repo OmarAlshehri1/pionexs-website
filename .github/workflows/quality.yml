@@ -35,6 +35,11 @@ jobs:
       - run: npm run check
       - run: npm audit --audit-level=moderate
       - run: npm run build
+      - run: npm run build
+        env:
+          SITE_ENV: production
+          APP_ORIGIN: https://pionexs.com
+      - run: node scripts/check-production-release.mjs
 
   browsers:
     env:

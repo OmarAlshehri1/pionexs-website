@@ -1,4 +1,4 @@
-> 23 December 2026: owner confirms final corporate/bilingual visual approval and authorizes launch preparation, verified GitHub push and Actions. Outstanding publication, rights, media and operational gates are tracked in [production launch readiness](PRODUCTION_LAUNCH.md).
+> 23 December 2026: owner confirms final corporate/bilingual visual approval and authorizes launch preparation, verified GitHub push and Actions. The owner subsequently approved all twelve pages for public publication, including legal policies, terminology, names, claims and contacts; confirmed public commercial hero rights and accepted direct contact channels replacing the WordPress form. Historical decisions below preserve the original review record. Remaining media and operational gates are tracked in [production launch readiness](PRODUCTION_LAUNCH.md).
 
 # Production approval register
 

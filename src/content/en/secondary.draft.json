@@ -1,8 +1,9 @@
 {
   "locale": "en",
-  "status": "draft",
-  "productionConfirmationRequired": true,
+  "status": "approved-translation",
+  "productionConfirmationRequired": false,
   "reviewNotes": [
+    "Owner approved all six Arabic pages and all six English translations for public publication on 23 December 2026, including names, policies, terminology, statistics and contact details. The following notes record the original review concerns and source provenance.",
     "Company prose and legal translations require owner approval; legal translations also require specialist review and are not approved legal documents. The previously approved English display name and VelonWeb credit retain their approval, without approving public English publication. Local/staging rendering is authorized for review.",
     "Partner names remain in Arabic pending owner-approved transliteration. Published qualifications, experience periods and conference counts remain unsubstantiated.",
     "British Institute identity, unusual service categorization, legal identity names, cookies, automatic login, comments, payments and advertising provisions require owner/legal review.",

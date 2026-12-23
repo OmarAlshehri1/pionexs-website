@@ -1,11 +1,11 @@
 import type { PracticeArea, SourcedContent } from '../types';
 
-// Unapproved translations preserve unusual source claims; they are not public offerings yet.
+// Owner approved this translation on 23 December 2026; source claims remain preserved.
 export const englishPracticeDraft = {
   locale: 'en',
-  status: 'draft',
+  status: 'approved-translation',
   source: 'https://pionexs.com/services/',
-  productionConfirmationRequired: true,
+  productionConfirmationRequired: false,
   value: [
     {
       id: 'civil',

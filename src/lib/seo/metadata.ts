@@ -12,12 +12,13 @@ export function approvedAlternates(
   origin: string,
   paths: readonly string[] = currentPublication().paths,
 ) {
-  return Object.fromEntries(
+  const languages = Object.fromEntries(
     (Object.keys(locales) as Locale[]).flatMap((locale) => {
       const path = routes[id][locale];
       return paths.includes(path) ? [[locale, new URL(path, origin).href]] : [];
     }),
   );
+  return languages.ar && languages.en ? { ...languages, 'x-default': languages.ar } : languages;
 }
 
 export function canonicalFor(id: RouteId, locale: Locale, env = readEnvironment()) {

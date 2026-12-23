@@ -56,6 +56,14 @@
   height: min(46vh, 28rem);
   object-fit: contain;
 }
+/* A resize can briefly retain the previous viewport's decorative transform. */
+.journey-viewport {
+  position: absolute;
+  inset: 0;
+  overflow-x: clip;
+  pointer-events: none;
+  z-index: 3;
+}
 .journey-layer {
   display: none;
   pointer-events: none;
