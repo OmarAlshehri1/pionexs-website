@@ -1,4 +1,4 @@
-// Run after a production-origin build. All requests remain on loopback.
+// Run after a production-origin build, or pass --live to verify the public canonical domain.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -7,6 +7,8 @@ import { JSDOM } from 'jsdom';
 
 const canonical = 'https://pionexs.com';
 const loopback = 'http://127.0.0.1:3120';
+const live = process.argv.includes('--live');
+const target = live ? canonical : loopback;
 const pairs = [
   ['/', '/en/'],
   ['/about/', '/en/about/'],
@@ -21,32 +23,37 @@ const expectedLanguages = ([ar, en]) => ({
   en: absolute(en),
   'x-default': absolute(ar),
 });
-const request = (path) => fetch(new URL(path, loopback), { redirect: 'manual' });
-const server = spawn(
-  process.execPath,
-  ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', '3120'],
-  {
-    env: {
-      ...process.env,
-      SITE_ENV: 'production',
-      APP_ORIGIN: canonical,
-      NEXT_TELEMETRY_DISABLED: '1',
-    },
-    stdio: 'inherit',
-  },
-);
+const request = (path) =>
+  fetch(new URL(path, target), { redirect: 'manual', signal: AbortSignal.timeout(20000) });
+const server = live
+  ? null
+  : spawn(
+      process.execPath,
+      ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', '3120'],
+      {
+        env: {
+          ...process.env,
+          SITE_ENV: 'production',
+          APP_ORIGIN: canonical,
+          NEXT_TELEMETRY_DISABLED: '1',
+        },
+        stdio: 'inherit',
+      },
+    );
 try {
-  let ready = false;
-  for (let attempt = 0; attempt < 60 && server.exitCode === null; attempt++) {
-    try {
-      ready = (await request('/')).status === 200;
-      if (ready) break;
-    } catch {
-      // Next has not opened the local listener yet.
+  if (server) {
+    let ready = false;
+    for (let attempt = 0; attempt < 60 && server.exitCode === null; attempt++) {
+      try {
+        ready = (await request('/')).status === 200;
+        if (ready) break;
+      } catch {
+        // Next has not opened the local listener yet.
+      }
+      await setTimeout(250);
     }
-    await setTimeout(250);
+    assert.ok(ready, 'Production server did not become reachable.');
   }
-  assert.ok(ready, 'Production server did not become reachable.');
   for (const pair of pairs) {
     for (const [locale, path] of [
       ['ar', pair[0]],
@@ -64,6 +71,12 @@ try {
         [absolute(path)],
         path,
       );
+      const equivalent = absolute(locale === 'ar' ? pair[1] : pair[0]);
+      for (const selector of ['.header-language', '.mobile-menu-panel']) {
+        const link = document.querySelector(`${selector} .language-switch a`);
+        assert.ok(link, `${path}: missing language link in ${selector}`);
+        assert.equal(new URL(link.getAttribute('href'), canonical).href, equivalent, path);
+      }
       const alternates = Object.fromEntries(
         Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]'), (link) => [
           link.hreflang,
@@ -130,7 +143,7 @@ try {
     'Production robots, 12 sitemap entries with reciprocal alternates, legacy redirects and 404s passed.',
   );
 } finally {
-  if (server.exitCode === null) {
+  if (server && server.exitCode === null) {
     server.kill('SIGTERM');
     await once(server, 'exit');
   }

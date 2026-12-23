@@ -194,3 +194,7 @@ Owner confirms final visual approval and authorizes production-readiness checks,
 ## 23 December 2026 — explicit production content and image approval
 
 Owner confirms all six Arabic pages and six English translations are approved for public publication, including legal policies, medical/legal terminology, names, statistics and contact details. Owner confirms the supplied hero image is cleared for public commercial use and accepts telephone/email/map contact actions replacing the WordPress enquiry form. Enable the twelve route publication/indexability flags and production-only SEO at the verified canonical origin. Preserve source wording and record owner approval independently of external factual/credential substantiation. Remaining media, backup, email and hosted validation gates continue to block traffic cutover.
+
+## Production incident verification — 23 December 2026
+
+Public Vercel responses demonstrate a stale Arabic-only release. Retain approved publication gates and manual deployment ownership; verify the actual canonical domain using `node scripts/check-production-release.mjs --live` after owner redeployment. This is a read-only HTTP check and does not change hosting or DNS.
