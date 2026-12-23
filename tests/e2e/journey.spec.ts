@@ -79,7 +79,11 @@ test('direct fragment, disclosure resize, route return and enlarged text keep sc
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/#practice');
-  await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', 'practice');
+  const presentation = page.locator('.brand-presentation');
+  // The native fragment scroll and font measurement precede the intentional scene transition.
+  await expect(presentation).toHaveAttribute('data-journey-target', 'practice');
+  await expect(presentation).toHaveAttribute('data-chapter', 'practice');
+  await expect(presentation).toHaveAttribute('data-journey-transition', 'settled');
   await page.locator('.practice-option label').last().click();
   await page.locator('#contact .chapter-copy').scrollIntoViewIfNeeded();
   await expect(page.locator('.brand-presentation')).toHaveAttribute('data-chapter', 'contact');

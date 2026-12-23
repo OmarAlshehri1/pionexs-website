@@ -1,4 +1,4 @@
-> Current boundary: final refinement is local only. Do not push or redeploy until owner visual approval; Vercel, DNS, WordPress and Search Console remain owner-managed. Use the Phase 09A manual settings only after the new local commit set is approved. English review is implemented but production translation/publication/indexing gates remain closed.
+> 23 December 2026: final visual approval and GitHub push/CI authorization received. See [production launch readiness](PRODUCTION_LAUNCH.md) for the current owner-managed release settings, DNS findings and remaining gates.
 
 # Deployment, migration, monitoring and rollback preparation
 

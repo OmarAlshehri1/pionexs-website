@@ -358,3 +358,7 @@ Linux headless Firefox reports WebGL2 unavailable in the pending-context navigat
 ## Phase 09A — owner-managed hosting handoff
 
 Owner instruction supersedes Vercel execution authorization; do not authenticate/deploy further or configure domain/Search Console. Pending device-login result had already completed when collected, but no Vercel project/deployment API action followed. Retain all production gates. Add a validated generated HTTPS origin only for preview-stage Vercel environments, with explicit-origin precedence, malformed-host rejection and no production inference/indexing authorization; two unit tests verify these boundaries. Current official schema excludes legacy top-level public visibility configuration, so log/source protection stays an owner project setting. Automatic Git deployment is off to prevent subsequent verified pushes from publishing without an owner action. Source/asset hashes, exact app lockfile and the approved 07D composition are unchanged.
+
+## 23 December 2026 — launch preparation
+
+Final bilingual visual approval received, with GitHub push and hosted CI authorized. Production release preparation records fresh sitemap/media/DNS observations, exact Vercel variables, mail dependencies and manual cutover/rollback steps in [PRODUCTION_LAUNCH.md](PRODUCTION_LAUNCH.md). Indexable alternates now share the canonical publication set; public English and indexing remain gated by publication decisions. Domain readiness is blocked pending the listed approvals, media preservation, mail/backup and hosted validation evidence.

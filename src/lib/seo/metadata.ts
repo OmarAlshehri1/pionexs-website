@@ -7,11 +7,15 @@ import { routes, publicPath, type RouteId } from '@/config/routes';
 import { currentPublication } from '@/config/publication';
 import { company } from '@/content/company';
 
-export function approvedAlternates(id: RouteId, origin: string) {
+export function approvedAlternates(
+  id: RouteId,
+  origin: string,
+  paths: readonly string[] = currentPublication().paths,
+) {
   return Object.fromEntries(
     (Object.keys(locales) as Locale[]).flatMap((locale) => {
-      const path = publicPath(id, locale);
-      return path ? [[locale, new URL(path, origin).href]] : [];
+      const path = routes[id][locale];
+      return paths.includes(path) ? [[locale, new URL(path, origin).href]] : [];
     }),
   );
 }
@@ -81,7 +85,12 @@ export function pageMetadata(id: RouteId, locale: Locale = 'ar'): Metadata {
     description,
     robots: { index, follow: index, googleBot: { index, follow: index } },
     ...(canonical
-      ? { alternates: { canonical, languages: approvedAlternates(id, env.origin) } }
+      ? {
+          alternates: {
+            canonical,
+            languages: approvedAlternates(id, env.origin, publication.paths),
+          },
+        }
       : {}),
     twitter: { card: 'summary', title, description },
     openGraph: {

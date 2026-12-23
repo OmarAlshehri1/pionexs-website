@@ -134,3 +134,7 @@ Owner subsequently instructs the agent to stop Vercel authorization/deployment a
 ## Final corporate/bilingual refinement authorization — current
 
 Owner authorizes targeted local refinement after the 46-commit hosted baseline: complete bilingual local/staging routes, IBM Plex typography, revised desktop/mobile sculpture transitions, owner-approved hero visual, section hierarchy, production-build/browser/performance/visual review and meaningful local commits. The supplied hero is approved as a visual asset without authenticity claims. **Do not push or redeploy until final owner visual approval.** No Vercel authentication, DNS/WordPress/Search Console change, English public/legal approval, indexing or Phase 09B authorization follows. Preserve all 46 commits and stop after local review delivery.
+
+## Production launch preparation authorization — 23 December 2026
+
+Owner confirms final bilingual visual approval and authorizes launch verification, non-force GitHub push and actual Actions verification. The owner handles Vercel, DNS, Bluehost, WordPress and Search Console. Prepare canonical production indexing and full migration/rollback instructions. Publication approval and operational evidence remain separately tracked in [production launch readiness](PRODUCTION_LAUNCH.md).

@@ -2,7 +2,7 @@
 
 ## Phase and authorization
 
-Current status: **Final corporate/bilingual refinement is authorized for local and staging review, preserving all 46 baseline commits. English rendering and IBM Plex typography are explicitly authorized; final visual approval is pending. Stop after local implementation/validation. Do not push or redeploy these changes before owner visual approval.** Vercel, DNS, WordPress and Search Console remain owner-managed; no account/infrastructure changes.
+Current status: **Final corporate/bilingual visual approval was granted on 23 December 2026. Production launch preparation, local validation, verified non-force GitHub push and GitHub Actions verification are authorized, preserving all 48 existing commits. Public publication/indexing remains subject to outstanding content, rights, migration and operational approvals in `docs/PRODUCTION_LAUNCH.md`.** Vercel, DNS, WordPress and Search Console remain owner-managed; no account/infrastructure changes.
 
 - Never advance to an unapproved phase. Obtain explicit owner approval for each gate in `docs/ROADMAP.md`.
 - Implement expanded Phase 07: all six verified Arabic pages, page-specific navigation, protected bilingual drafts, responsive/accessibility/SEO refinement. Replace the superseded hero-only threshold with the authorized continuous homepage sculpture journey; preserve source wording. Do not publish English, enable indexing or proceed to Phase 08 without explicit approval.

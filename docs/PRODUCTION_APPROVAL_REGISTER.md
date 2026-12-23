@@ -1,4 +1,4 @@
-> Current final refinement: twelve AR/EN local/staging pages and IBM Plex are authorized for review. Owner visual approval is pending; new commits must not be pushed or redeployed. Hero visual is specifically approved for local design use, with no authenticity claim; public-use rights remain unresolved. English business/legal translations, original identity/claims/contact/media decisions, physical-device/AT and production/indexing approval remain separate gates.
+> 23 December 2026: owner confirms final corporate/bilingual visual approval and authorizes launch preparation, verified GitHub push and Actions. Outstanding publication, rights, media and operational gates are tracked in [production launch readiness](PRODUCTION_LAUNCH.md).
 
 # Production approval register
 

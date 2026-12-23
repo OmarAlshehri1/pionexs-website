@@ -10,7 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
     return {
       url: new URL(path, publication.origin).href,
-      ...(id ? { alternates: { languages: approvedAlternates(id, publication.origin) } } : {}),
+      ...(id
+        ? {
+            alternates: {
+              languages: approvedAlternates(id, publication.origin, publication.paths),
+            },
+          }
+        : {}),
     };
   });
 }
